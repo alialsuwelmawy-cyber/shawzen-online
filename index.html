@@ -14,29 +14,29 @@
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --royal-bg: radial-gradient(ellipse at 50% 30%, #11241c 0%, #07110d 55%, #030605 100%);
-      --royal-felt: radial-gradient(ellipse at 50% 45%, #133125 0%, #0b1f17 62%, #06120d 100%);
-      --royal-glass: linear-gradient(160deg, rgba(16, 26, 22, 0.88) 0%, rgba(7, 13, 10, 0.95) 100%);
-      --royal-border: rgba(207, 163, 73, 0.34);
-      --royal-gold: #d4af37;
-      --royal-gold-bright: #f5d77f;
-      --royal-gold-dark: #7d5d1e;
+      --royal-bg: radial-gradient(ellipse at 50% 18%, #240c59 0%, #120630 52%, #070214 100%);
+      --royal-felt: radial-gradient(ellipse at 50% 45%, #1d0c47 0%, #11062b 65%, #080217 100%);
+      --royal-glass: linear-gradient(160deg, rgba(33, 16, 74, 0.86) 0%, rgba(15, 7, 36, 0.95) 100%);
+      --royal-border: rgba(168, 85, 247, 0.36);
+      --royal-gold: #fbbf24;
+      --royal-gold-bright: #fde047;
+      --royal-gold-dark: #d97706;
     }
 
     * {
-      font-family: 'IBM Plex Sans Arabic', 'Cairo', sans-serif;
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
       user-select: none;
     }
 
     .font-royal {
-      font-family: 'Amiri', 'Cairo', serif;
+      font-family: 'Cairo', 'Amiri', sans-serif;
     }
 
     body {
-      background: radial-gradient(circle at center, #0e1e17 0%, #030605 100%);
-      color: #f8f5ec;
+      background: radial-gradient(circle at center, #1a0942 0%, #060211 100%);
+      color: #f8f5ff;
       margin: 0;
       min-height: 100vh;
       display: flex;
@@ -55,15 +55,15 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 28px 80px -15px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(207, 163, 73, 0.28);
+      box-shadow: 0 28px 80px -15px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(168, 85, 247, 0.32);
     }
 
     @media (min-width: 480px) {
       .phone-frame {
         height: 92vh;
         border-radius: 38px;
-        border: 5px solid #2b1d10;
-        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.95), 0 0 40px rgba(207, 163, 73, 0.14);
+        border: 5px solid #1e1042;
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.95), 0 0 45px rgba(168, 85, 247, 0.22);
       }
     }
 
@@ -72,26 +72,63 @@
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--royal-border);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 232, 179, 0.14);
+      box-shadow: 0 10px 28px rgba(4, 1, 14, 0.72), inset 0 1px 0 rgba(216, 180, 254, 0.16);
     }
 
-    .btn-royal-gold {
-      background: linear-gradient(145deg, #e5bf5e 0%, #b88a28 58%, #7d5d1e 100%);
-      border: 1.5px solid rgba(255, 238, 179, 0.6);
-      color: #0b0e0c;
-      box-shadow: 0 6px 20px rgba(207, 163, 73, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    .btn-royal-gold, .btn-neon-gold {
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 65%, #d97706 100%);
+      border: 2px solid #fef08a;
+      color: #120726;
+      box-shadow: 0 8px 28px rgba(245, 158, 11, 0.55), 0 0 18px rgba(253, 224, 71, 0.45), inset 0 2px 2px rgba(255, 255, 255, 0.65);
+    }
+
+    .neon-play-halo {
+      position: relative;
+    }
+    .neon-play-halo::before {
+      content: '';
+      position: absolute;
+      inset: -6px -14px;
+      border-radius: 999px;
+      border: 2px solid rgba(251, 191, 36, 0.55);
+      box-shadow: 0 0 22px rgba(245, 158, 11, 0.45), inset 0 0 14px rgba(253, 224, 71, 0.25);
+      pointer-events: none;
+    }
+
+    .card-neon-blue {
+      background: linear-gradient(145deg, #0ea5e9 0%, #1d4ed8 58%, #1e1b4b 100%);
+      border: 1.5px solid rgba(125, 211, 252, 0.55);
+      box-shadow: 0 10px 26px rgba(14, 165, 233, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .card-neon-purple {
+      background: linear-gradient(145deg, #a855f7 0%, #7e22ce 55%, #2e1065 100%);
+      border: 1.5px solid rgba(216, 180, 254, 0.55);
+      box-shadow: 0 10px 26px rgba(168, 85, 247, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    }
+
+    .card-neon-bot {
+      background: linear-gradient(135deg, rgba(38, 18, 84, 0.92) 0%, rgba(19, 9, 44, 0.95) 60%, rgba(88, 28, 135, 0.65) 100%);
+      border: 1.5px solid rgba(192, 132, 252, 0.42);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(216, 180, 254, 0.18);
     }
 
     .btn-royal-crimson {
-      background: linear-gradient(145deg, #b91c1c 0%, #7f1d1d 60%, #450a0a 100%);
-      border: 1.5px solid rgba(252, 165, 165, 0.42);
-      box-shadow: 0 6px 20px rgba(185, 28, 28, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      background: linear-gradient(145deg, #e11d48 0%, #9f1239 60%, #4c0519 100%);
+      border: 1.5px solid rgba(253, 164, 175, 0.48);
+      box-shadow: 0 6px 22px rgba(225, 29, 72, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.25);
     }
 
     .btn-royal-sapphire {
-      background: linear-gradient(145deg, #0284c7 0%, #075985 60%, #082f49 100%);
-      border: 1.5px solid rgba(186, 230, 253, 0.42);
-      box-shadow: 0 6px 20px rgba(2, 132, 199, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      background: linear-gradient(145deg, #06b6d4 0%, #0284c7 60%, #082f49 100%);
+      border: 1.5px solid rgba(165, 243, 252, 0.48);
+      box-shadow: 0 6px 22px rgba(6, 182, 212, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .nav-active-glow {
+      background: radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.48) 0%, rgba(88, 28, 135, 0.18) 70%, transparent 100%);
+      border-top: 2px solid #c084fc;
+      color: #ffffff !important;
     }
 
     .streak-fire-aura {
@@ -287,15 +324,15 @@
     /* Royal Oval High-Table (Matching Reference Screenshot) */
     .royal-oval-rim {
       border-radius: 999px;
-      padding: 7px;
-      background: linear-gradient(145deg, #3b2314 0%, #1c0f08 50%, #2c180d 100%);
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.9), 0 0 35px rgba(207, 163, 73, 0.2), inset 0 2px 3px rgba(255, 230, 170, 0.22);
+      padding: 6px;
+      background: linear-gradient(145deg, #6d28d9 0%, #1e1042 50%, #0284c7 100%);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.9), 0 0 38px rgba(168, 85, 247, 0.35), inset 0 2px 3px rgba(233, 213, 255, 0.3);
     }
     .royal-oval-felt {
       border-radius: 999px;
-      background: radial-gradient(ellipse at 50% 45%, #133125 0%, #0b1f17 65%, #06120d 100%);
-      border: 1.5px solid #cfa349;
-      box-shadow: inset 0 0 48px rgba(0, 0, 0, 0.88), inset 0 0 14px rgba(207, 163, 73, 0.18);
+      background: radial-gradient(ellipse at 50% 45%, #1e0b4b 0%, #100529 65%, #070214 100%);
+      border: 1.5px solid rgba(251, 191, 36, 0.55);
+      box-shadow: inset 0 0 48px rgba(0, 0, 0, 0.88), inset 0 0 18px rgba(168, 85, 247, 0.25);
     }
     .royal-weapon-pedestal {
       width: 146px;
@@ -375,78 +412,147 @@
       </svg>
     </div>
 
-    <!-- Top Status Bar (Clean Royal High-Table) -->
-    <header class="px-4 pt-3 pb-2.5 flex items-center justify-between border-b border-amber-500/20 bg-[#07110d]/95 backdrop-blur-md z-30">
-      <div class="flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-400 via-amber-600 to-amber-900 flex items-center justify-center shadow-lg shadow-amber-900/40 border border-amber-300/50">
-          <span class="text-base text-zinc-950 font-black">♛</span>
-        </div>
-        <div>
-          <h1 class="font-royal text-base font-bold tracking-wide text-amber-100 leading-none">SHAWZEN <span class="text-amber-400">ONLINE</span></h1>
-          <p id="serverStatusText" class="text-[10px] text-amber-300/85 font-semibold mt-0.5">جاري الاتصال بالسيرفر...</p>
+    <!-- Top Status Bar (Neon Purple Gaming Style) -->
+    <header class="px-3.5 pt-3 pb-2 flex items-center justify-between bg-[#0c0521]/85 backdrop-blur-md z-30 border-b border-purple-500/20">
+      <!-- Player Avatar + Name + Coins Pill -->
+      <div class="flex items-center gap-2 min-w-0">
+        <button type="button" onclick="switchMainTab('profile')" class="relative w-11 h-11 rounded-full bg-gradient-to-br from-purple-500 via-indigo-700 to-cyan-500 p-[2px] shrink-0 cursor-pointer shadow-[0_0_14px_rgba(168,85,247,0.55)]">
+          <div id="headerProfileAvatar" class="w-full h-full rounded-full bg-[#150833] flex items-center justify-center text-xl">😎</div>
+          <span class="absolute -bottom-1 -left-1 text-xs drop-shadow-[0_0_6px_rgba(250,204,21,0.9)]">👑</span>
+        </button>
+
+        <div class="min-w-0 text-right">
+          <div class="flex items-center gap-1.5">
+            <span id="headerProfileName" class="text-xs font-black text-white truncate max-w-[95px]">لاعب</span>
+            <span id="onlineStatusDot" class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] shrink-0"></span>
+          </div>
+          <button type="button" onclick="openRewardModal('ticket')" class="mt-0.5 inline-flex items-center gap-1.5 bg-[#1b0c42] hover:bg-[#27125c] border border-amber-400/40 px-2 py-0.5 rounded-full transition cursor-pointer">
+            <span class="text-amber-400 text-[11px]">🪙</span>
+            <span id="ticketCount" class="text-[11px] font-black text-white">5</span>
+            <span class="w-4 h-4 rounded-full bg-amber-400 text-zinc-950 text-[11px] font-black flex items-center justify-center leading-none">+</span>
+          </button>
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <button type="button" onclick="openRewardModal('ticket')" class="flex items-center gap-1.5 bg-[#0c1c15] hover:bg-[#132b21] border border-amber-400/45 px-2.5 py-1 rounded-full transition cursor-pointer">
-          <span class="text-amber-400 text-xs">🎟️</span>
-          <span id="ticketCount" class="text-xs font-extrabold text-amber-300">5</span>
-          <span class="w-4 h-4 rounded-full bg-amber-400 text-zinc-950 text-[11px] font-black flex items-center justify-center">+</span>
+      <!-- Notification Bell & Audio/Rules Controls -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="openQuestsModal()" class="relative w-9 h-9 rounded-full bg-[#180a3d] hover:bg-[#241059] border border-purple-500/35 flex items-center justify-center text-white transition cursor-pointer shadow-md" title="الإشعارات والمهام">
+          <span class="text-sm">🔔</span>
+          <span id="headerNotifBadge" class="hidden absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-red-600 text-white text-[9px] font-black flex items-center justify-center shadow">1</span>
         </button>
 
-        <button type="button" id="muteBtn" onclick="toggleMute()" class="w-8 h-8 rounded-full bg-[#0c1c15] border border-amber-500/30 flex items-center justify-center text-amber-200 hover:text-white transition cursor-pointer text-xs" title="كتم / تشغيل الصوت">
+        <button type="button" id="muteBtn" onclick="toggleMute()" class="w-9 h-9 rounded-full bg-[#180a3d] hover:bg-[#241059] border border-purple-500/35 flex items-center justify-center text-purple-200 hover:text-white transition cursor-pointer text-sm shadow-md" title="كتم / تشغيل الصوت">
           🔊
+        </button>
+
+        <button type="button" onclick="toggleModal('rulesModal', true)" class="w-9 h-9 rounded-full bg-[#180a3d] hover:bg-[#241059] border border-purple-500/35 flex items-center justify-center text-purple-200 hover:text-white transition cursor-pointer text-sm shadow-md" title="القوانين والأدوات">
+          ⚙️
         </button>
       </div>
     </header>
 
-    <!-- ==================== SCREEN 1: CLEAN ROYAL MAIN MENU ==================== -->
-    <main id="screen-menu" class="flex-1 flex flex-col items-center justify-between px-5 py-6 overflow-y-auto relative z-10">
-      <!-- Top Title & Status -->
-      <div class="text-center space-y-1.5 mt-1">
-        <span id="onlineStatusBadge" class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-black/45 border border-amber-500/35 text-amber-300 text-[10px] font-bold">
-          <span id="onlineStatusDot" class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
-          <span id="onlineStatusLabel">الطاولة الملكية • أونلاين</span>
-        </span>
-        <h2 class="font-royal text-3xl font-bold text-amber-100 tracking-wide drop-shadow-[0_2px_12px_rgba(212,175,55,0.28)]">الطاولة الملكية</h2>
-        <p class="text-[11px] text-amber-100/65 font-medium">العب .. تواصل .. استمتع</p>
-      </div>
-
-      <!-- Centerpiece: Equipped Weapon Showcase on Royal Pedestal -->
-      <div class="relative flex flex-col items-center justify-center my-3 w-full">
-        <div class="royal-oval-rim w-full max-w-[320px] h-[175px] flex items-center justify-center">
-          <div class="royal-oval-felt w-full h-full relative flex flex-col items-center justify-center overflow-hidden">
-            <div class="royal-weapon-pedestal flex items-center justify-center">
-              <div id="menuWeaponPreviewStage" class="w-48 h-20 flex items-center justify-center"></div>
-            </div>
-            <div class="absolute bottom-2.5 px-3 py-0.5 rounded-full bg-black/55 border border-amber-500/35 text-[10px] font-bold text-amber-200">
-              <span id="menuEquippedBadge">شوتكن • الفولاذ الكلاسيكي</span>
-            </div>
+    <!-- ==================== SCREEN 1: NEON GAMING MAIN MENU ==================== -->
+    <main id="screen-menu" class="flex-1 flex flex-col justify-between px-4 py-3 overflow-y-auto relative z-10">
+      <!-- Hero Showcase: Controller/Weapon + Shawzen Online Logo -->
+      <div class="relative flex items-center justify-between gap-2 pt-1 pb-2">
+        <!-- Brand Title (Right in RTL) -->
+        <div class="flex-1 text-right z-10">
+          <h2 class="text-[28px] font-black italic tracking-tight text-white leading-none drop-shadow-[0_4px_14px_rgba(168,85,247,0.6)]">
+            Shawzen
+          </h2>
+          <div class="text-[26px] font-black italic text-amber-400 leading-none mt-0.5 drop-shadow-[0_3px_12px_rgba(245,158,11,0.5)]">
+            Online
           </div>
+          <div class="h-[2px] w-28 bg-gradient-to-l from-amber-400 via-yellow-200 to-transparent rounded-full mt-1"></div>
+          <p class="text-[11px] font-bold text-purple-100/90 mt-1.5">العب .. تواصل .. استمتع</p>
+          <p id="serverStatusText" class="text-[9px] text-emerald-400 font-bold mt-0.5">متصل بالسيرفر الأونلاين ✓</p>
         </div>
 
-        <!-- Anti-Tilt Notice (Only appears if triggered) -->
-        <div id="antiTiltMenuBanner" class="hidden mt-3 w-full max-w-[320px] p-2.5 rounded-2xl bg-amber-500/15 border border-amber-400/50 text-[10px] font-bold text-amber-200 text-center">
-          ⚡ مهمة تعويضية نشطة: استخدم أداتين في مباراتك القادمة لربح <b class="text-emerald-300">+70 XP</b>!
+        <!-- Glowing Neon Weapon/Controller Stage with Crown (Left in RTL) -->
+        <div class="relative w-36 h-28 flex flex-col items-center justify-center shrink-0">
+          <div class="absolute inset-0 rounded-full bg-purple-600/25 blur-2xl pointer-events-none"></div>
+          <div class="text-2xl -mb-2 z-20 drop-shadow-[0_0_12px_rgba(250,204,21,0.85)] animate-bounce" style="animation-duration: 2.8s;">👑</div>
+          <div class="relative w-36 h-16 rounded-2xl bg-gradient-to-br from-[#230e57]/80 to-[#0e0526]/90 border border-purple-400/50 shadow-[0_0_24px_rgba(168,85,247,0.45)] flex items-center justify-center p-1.5">
+            <div id="menuWeaponPreviewStage" class="w-full h-full flex items-center justify-center"></div>
+          </div>
+          <span id="menuEquippedBadge" class="mt-1 px-2 py-0.5 rounded-full bg-black/50 border border-purple-400/35 text-[8px] font-bold text-purple-200 truncate max-w-[140px]">شوتكن • كلاسيكي</span>
+          <span id="onlineStatusLabel" class="hidden"></span>
         </div>
       </div>
 
-      <!-- Primary Single Play CTA + Subtle Utility Links -->
-      <div class="w-full max-w-[320px] space-y-3 mb-1">
-        <button type="button" onclick="openPlayModesModal()" class="btn-3d btn-royal-gold w-full py-4 px-5 rounded-2xl flex items-center justify-center gap-3 text-base font-black tracking-wide">
-          <span class="text-xl">♛</span>
+      <!-- Anti-Tilt Compensation Banner (Hidden unless triggered) -->
+      <div id="antiTiltMenuBanner" class="hidden mb-2 p-2 rounded-2xl bg-amber-500/15 border border-amber-400/60 text-[10px] font-bold text-amber-200 text-center">
+        ⚡ مهمة تعويضية نشطة: استخدم أداتين في مباراتك القادمة لربح <b class="text-emerald-300">+70 XP</b>!
+      </div>
+
+      <!-- MAIN GLOWING GOLDEN PLAY CTA -->
+      <div class="px-3 my-1.5">
+        <button type="button" onclick="startQuickMatch()" class="btn-3d btn-neon-gold neon-play-halo w-full py-3.5 px-6 rounded-full flex items-center justify-center gap-3 text-lg font-black tracking-wide">
+          <span class="text-base">‹</span>
           <span>العب الآن</span>
-          <span class="text-lg">◀</span>
+          <span class="text-xl">⚡</span>
+        </button>
+      </div>
+
+      <!-- TWO VIBRANT SIDE-BY-SIDE CARDS: CREATE ROOM (BLUE) & JOIN BY CODE (PURPLE) -->
+      <div class="grid grid-cols-2 gap-3 my-2">
+        <button type="button" onclick="openCreateRoom()" class="btn-3d card-neon-blue rounded-3xl p-3.5 text-center flex flex-col items-center justify-between min-h-[126px] relative overflow-hidden">
+          <div class="w-12 h-12 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-2xl mb-1.5 shadow-inner relative">
+            <span>👥</span>
+            <span class="absolute -bottom-1 -left-1 w-5 h-5 rounded-full bg-amber-400 text-zinc-950 text-xs font-black flex items-center justify-center shadow">+</span>
+          </div>
+          <div>
+            <div class="text-xs font-black text-white leading-tight">إنشاء غرفة خاصة</div>
+            <div class="text-[10px] text-sky-100/85 font-semibold mt-0.5">مع أصدقائك</div>
+          </div>
+          <span class="absolute bottom-2.5 left-2.5 w-5 h-5 rounded-full bg-white/15 flex items-center justify-center text-xs text-white font-black">‹</span>
         </button>
 
-        <div class="flex items-center justify-center gap-2.5">
-          <button type="button" onclick="toggleModal('rulesModal', true)" class="flex-1 py-2 px-3 rounded-xl bg-[#0c1c15]/90 hover:bg-[#132b21] border border-amber-500/25 text-[11px] font-bold text-amber-200/90 transition cursor-pointer">
-            📖 شرح القوانين والأدوات
-          </button>
-          <button type="button" onclick="openRewardModal('ticket')" class="py-2 px-3 rounded-xl bg-[#0c1c15]/90 hover:bg-[#132b21] border border-amber-500/25 text-[11px] font-bold text-amber-300 transition cursor-pointer">
-            🎬 +3 🎟️
-          </button>
+        <button type="button" onclick="openJoinRoom()" class="btn-3d card-neon-purple rounded-3xl p-3.5 text-center flex flex-col items-center justify-between min-h-[126px] relative overflow-hidden">
+          <div class="w-12 h-12 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-2xl mb-1.5 shadow-inner">
+            <span>🚪</span>
+          </div>
+          <div>
+            <div class="text-xs font-black text-white leading-tight">الانضمام إلى غرفة</div>
+            <div class="text-[10px] text-purple-100/85 font-semibold mt-0.5">باستخدام الكود</div>
+          </div>
+          <span class="absolute bottom-2.5 left-2.5 w-5 h-5 rounded-full bg-white/15 flex items-center justify-center text-xs text-white font-black">‹</span>
+        </button>
+      </div>
+
+      <!-- FULL-WIDTH PLAY VS COMPUTER (BOT) CARD -->
+      <button type="button" onclick="openBotSetupModal()" class="btn-3d card-neon-bot w-full rounded-3xl p-3 flex items-center justify-between text-right my-1">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-400/20 to-purple-600/30 border border-cyan-300/40 flex items-center justify-center text-3xl shadow-[0_0_16px_rgba(34,211,238,0.28)]">
+            🤖
+          </div>
+          <div>
+            <div class="text-sm font-black text-white">اللعب ضد الكمبيوتر</div>
+            <div class="text-[10px] text-purple-200/80 font-semibold mt-0.5">اختبر مهاراتك (1 إلى 5 بوتات)</div>
+          </div>
         </div>
+        <span class="w-8 h-8 rounded-full bg-purple-600/80 border border-purple-300/40 flex items-center justify-center text-white text-sm font-black shadow">‹</span>
+      </button>
+
+      <!-- QUICK SUMMARY STRIP: DAILY REWARDS | YOUR LEVEL | YOUR STATS -->
+      <div class="mt-2 rounded-2xl royal-panel p-2.5 grid grid-cols-3 gap-1.5 items-center text-center">
+        <button type="button" onclick="openRewardModal('ticket')" class="flex flex-col items-center justify-center gap-0.5 hover:opacity-90 transition cursor-pointer">
+          <span class="text-xl leading-none">🎁</span>
+          <span class="text-[10px] font-black text-white mt-0.5">مكافآت يومية</span>
+          <span class="text-[9px] text-purple-200/75 font-semibold">لا تفوتها</span>
+        </button>
+
+        <button type="button" onclick="openQuestsModal()" class="flex flex-col items-center justify-center gap-0.5 border-x border-purple-500/25 px-1 hover:opacity-90 transition cursor-pointer">
+          <span class="text-xl leading-none">⭐</span>
+          <span class="text-[10px] font-black text-white mt-0.5">مستواك</span>
+          <span id="quickStripLevelText" class="text-[9px] text-amber-300 font-bold truncate max-w-[95px]">المستوى 1</span>
+        </button>
+
+        <button type="button" onclick="switchMainTab('profile')" class="flex flex-col items-center justify-center gap-0.5 hover:opacity-90 transition cursor-pointer">
+          <span class="text-xl leading-none">🏆</span>
+          <span class="text-[10px] font-black text-white mt-0.5">إحصائياتك</span>
+          <span id="quickStripStatsText" class="text-[9px] text-purple-200/80 font-semibold">0 فوز • 0 خسارة</span>
+        </button>
       </div>
     </main>
 
@@ -847,23 +953,23 @@
       </div>
     </section>
 
-    <!-- ==================== BOTTOM NAVIGATION BAR (4 ROYAL TABS) ==================== -->
-    <nav id="bottomNavBar" class="grid grid-cols-4 gap-1.5 px-2.5 py-2 border-t border-amber-500/25 bg-[#060f0b]/95 backdrop-blur-md z-30">
-      <button type="button" id="navTabPlay" onclick="switchMainTab('play')" class="py-1.5 px-1 rounded-2xl bg-amber-500/20 border border-amber-400/55 text-amber-200 font-black text-[10px] flex flex-col items-center justify-center gap-0.5 transition cursor-pointer">
-        <span class="text-base leading-none">♛</span>
-        <span>اللعب</span>
+    <!-- ==================== BOTTOM NAVIGATION BAR (NEON PURPLE 4 TABS) ==================== -->
+    <nav id="bottomNavBar" class="grid grid-cols-4 gap-1 px-2 py-1.5 border-t border-purple-500/25 bg-[#0c0521]/95 backdrop-blur-md z-30">
+      <button type="button" id="navTabPlay" onclick="switchMainTab('play')" class="nav-active-glow py-1.5 px-1 rounded-2xl text-white font-black text-[10px] flex flex-col items-center justify-center gap-0.5 transition cursor-pointer">
+        <span class="text-base leading-none">🏠</span>
+        <span>الرئيسية</span>
       </button>
-      <button type="button" id="navTabQuests" onclick="openQuestsModal()" class="relative py-1.5 px-1 rounded-2xl bg-black/40 border border-amber-500/15 text-amber-100/70 hover:text-amber-200 font-bold text-[10px] flex flex-col items-center justify-center gap-0.5 transition cursor-pointer">
+      <button type="button" id="navTabQuests" onclick="openQuestsModal()" class="relative py-1.5 px-1 rounded-2xl text-purple-200/70 hover:text-white font-bold text-[10px] flex flex-col items-center justify-center gap-0.5 transition cursor-pointer">
         <span class="text-base leading-none">🏆</span>
         <span>المهام</span>
-        <span id="questsReadyDot" class="hidden absolute top-1 left-2.5 w-2.5 h-2.5 rounded-full bg-red-500 border border-black animate-pulse"></span>
+        <span id="questsReadyDot" class="hidden absolute top-1 left-3 w-2.5 h-2.5 rounded-full bg-red-500 border border-black animate-pulse"></span>
       </button>
-      <button type="button" id="navTabArmory" onclick="openArmoryModal('weapons')" class="py-1.5 px-1 rounded-2xl bg-black/40 border border-amber-500/15 text-amber-100/70 hover:text-amber-200 font-bold text-[10px] flex flex-col items-center justify-center gap-0.5 transition cursor-pointer">
+      <button type="button" id="navTabArmory" onclick="openArmoryModal('weapons')" class="py-1.5 px-1 rounded-2xl text-purple-200/70 hover:text-white font-bold text-[10px] flex flex-col items-center justify-center gap-0.5 transition cursor-pointer">
         <span class="text-base leading-none">🎨</span>
         <span>المظاهر</span>
       </button>
-      <button type="button" id="navTabProfile" onclick="switchMainTab('profile')" class="relative py-1.5 px-1 rounded-2xl bg-black/40 border border-amber-500/15 text-amber-100/70 hover:text-amber-200 font-bold text-[10px] flex flex-col items-center justify-center gap-0.5 transition cursor-pointer">
-        <span id="navProfileAvatar" class="text-base leading-none">😎</span>
+      <button type="button" id="navTabProfile" onclick="switchMainTab('profile')" class="relative py-1.5 px-1 rounded-2xl text-purple-200/70 hover:text-white font-bold text-[10px] flex flex-col items-center justify-center gap-0.5 transition cursor-pointer">
+        <span id="navProfileAvatar" class="text-base leading-none">👤</span>
         <span id="navProfileName" class="truncate max-w-[68px]">ملفي</span>
         <span id="navFriendReqBadge" class="hidden absolute top-0.5 left-2 min-w-[15px] h-3.5 px-1 rounded-full bg-red-600 text-white text-[8px] font-black flex items-center justify-center shadow">0</span>
       </button>
@@ -3054,8 +3160,8 @@
       const tabPlay = document.getElementById('navTabPlay');
       const tabProf = document.getElementById('navTabProfile');
       if (!tabPlay || !tabProf) return;
-      const activeCls = 'relative py-1.5 px-1 rounded-2xl bg-amber-500/20 border border-amber-400/55 text-amber-200 font-black text-[10px] flex flex-col items-center justify-center gap-0.5 transition cursor-pointer';
-      const idleCls = 'relative py-1.5 px-1 rounded-2xl bg-black/40 border border-amber-500/15 text-amber-100/70 hover:text-amber-200 font-bold text-[10px] flex flex-col items-center justify-center gap-0.5 transition cursor-pointer';
+      const activeCls = 'nav-active-glow relative py-1.5 px-1 rounded-2xl text-white font-black text-[10px] flex flex-col items-center justify-center gap-0.5 transition cursor-pointer';
+      const idleCls = 'relative py-1.5 px-1 rounded-2xl text-purple-200/70 hover:text-white font-bold text-[10px] flex flex-col items-center justify-center gap-0.5 transition cursor-pointer';
       if (activeScreenId === 'screen-profile') {
         tabPlay.className = idleCls;
         tabProf.className = activeCls;
@@ -3140,6 +3246,13 @@
       const antiTiltEl = document.getElementById('antiTiltMenuBanner');
 
       if (lvlEl) lvlEl.textContent = `المستوى ${AppState.level}`;
+      const qLvlEl = document.getElementById('quickStripLevelText');
+      if (qLvlEl) qLvlEl.textContent = `Lv.${AppState.level} • ${AppState.equippedTitle || 'مبتدئ'}`;
+      const qStatsEl = document.getElementById('quickStripStatsText');
+      if (qStatsEl) {
+        const losses = Math.max(0, (AppState.matches || 0) - (AppState.wins || 0));
+        qStatsEl.textContent = `${AppState.wins || 0} فوز • ${losses} خسارة`;
+      }
       if (titleEl) titleEl.textContent = AppState.equippedTitle || 'منافس جديد';
       if (xpTxt) xpTxt.textContent = `${AppState.xp} / ${reqXp} XP`;
       if (xpFill) xpFill.style.width = `${Math.min(100, Math.round((AppState.xp / Math.max(1, reqXp)) * 100))}%`;
@@ -6649,7 +6762,12 @@
       const displayAvatar = AppState.profileAvatar || '😎';
       const displayBio = AppState.profileBio || 'جاهز للتحدي 🔥';
 
-      // Bottom Nav Tab (Player Personal Name + Avatar)
+      // Top Header & Bottom Nav Tab (Player Personal Name + Avatar)
+      const hAvatar = document.getElementById('headerProfileAvatar');
+      const hName = document.getElementById('headerProfileName');
+      if (hAvatar) hAvatar.textContent = displayAvatar;
+      if (hName) hName.textContent = displayName;
+
       const navAvatar = document.getElementById('navProfileAvatar');
       const navName = document.getElementById('navProfileName');
       if (navAvatar) navAvatar.textContent = displayAvatar;
@@ -7230,10 +7348,27 @@
 
     function updateQuestsReadyDot() {
       const dot = document.getElementById('questsReadyDot');
-      if (!dot || !AppState.dailyQuests) return;
-      const hasClaimable = (AppState.dailyQuests.items || []).some(q => !q.claimed && q.progress >= q.goal);
-      if (hasClaimable) dot.classList.remove('hidden');
-      else dot.classList.add('hidden');
+      const bellBadge = document.getElementById('headerNotifBadge');
+      const claimableCount = AppState.dailyQuests
+        ? (AppState.dailyQuests.items || []).filter(q => !q.claimed && q.progress >= q.goal).length
+        : 0;
+      const reqCount = (typeof FriendsState !== 'undefined' && FriendsState.incomingRequests)
+        ? FriendsState.incomingRequests.length
+        : 0;
+      const totalNotifs = claimableCount + reqCount;
+
+      if (dot) {
+        if (claimableCount > 0) dot.classList.remove('hidden');
+        else dot.classList.add('hidden');
+      }
+      if (bellBadge) {
+        if (totalNotifs > 0) {
+          bellBadge.textContent = String(totalNotifs);
+          bellBadge.classList.remove('hidden');
+        } else {
+          bellBadge.classList.add('hidden');
+        }
+      }
     }
 
     function openQuestsModal() {
@@ -7355,8 +7490,8 @@
       function loop() {
         ctx.clearRect(0, 0, w, h);
         const spot = ctx.createRadialGradient(w * 0.5, h * 0.12, 10, w * 0.5, h * 0.45, Math.max(w, h) * 0.65);
-        spot.addColorStop(0, 'rgba(245, 215, 127, 0.11)');
-        spot.addColorStop(0.5, 'rgba(207, 163, 73, 0.03)');
+        spot.addColorStop(0, 'rgba(168, 85, 247, 0.16)');
+        spot.addColorStop(0.5, 'rgba(56, 189, 248, 0.05)');
         spot.addColorStop(1, 'rgba(0, 0, 0, 0)');
         ctx.fillStyle = spot;
         ctx.fillRect(0, 0, w, h);
@@ -7370,7 +7505,7 @@
           if (m.x > w + 6) m.x = -6;
           ctx.beginPath();
           ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(245, 222, 179, ${m.alpha * (0.6 + 0.4 * Math.sin(m.phase))})`;
+          ctx.fillStyle = `rgba(216, 180, 254, ${m.alpha * (0.65 + 0.35 * Math.sin(m.phase))})`;
           ctx.fill();
         }
         requestAnimationFrame(loop);
