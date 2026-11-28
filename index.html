@@ -11,18 +11,32 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --royal-bg: radial-gradient(ellipse at 50% 30%, #11241c 0%, #07110d 55%, #030605 100%);
+      --royal-felt: radial-gradient(ellipse at 50% 45%, #133125 0%, #0b1f17 62%, #06120d 100%);
+      --royal-glass: linear-gradient(160deg, rgba(16, 26, 22, 0.88) 0%, rgba(7, 13, 10, 0.95) 100%);
+      --royal-border: rgba(207, 163, 73, 0.34);
+      --royal-gold: #d4af37;
+      --royal-gold-bright: #f5d77f;
+      --royal-gold-dark: #7d5d1e;
+    }
+
     * {
-      font-family: 'Cairo', sans-serif;
+      font-family: 'IBM Plex Sans Arabic', 'Cairo', sans-serif;
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
       user-select: none;
     }
 
+    .font-royal {
+      font-family: 'Amiri', 'Cairo', serif;
+    }
+
     body {
-      background: radial-gradient(circle at center, #18181b 0%, #09090b 100%);
-      color: #f4f4f5;
+      background: radial-gradient(circle at center, #0e1e17 0%, #030605 100%);
+      color: #f8f5ec;
       margin: 0;
       min-height: 100vh;
       display: flex;
@@ -36,20 +50,62 @@
       max-width: 430px;
       height: 100vh;
       max-height: 880px;
-      background: linear-gradient(180deg, #121316 0%, #0b0c0e 100%);
+      background: var(--royal-bg);
       position: relative;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 25px 70px -15px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      box-shadow: 0 28px 80px -15px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(207, 163, 73, 0.28);
     }
 
     @media (min-width: 480px) {
       .phone-frame {
         height: 92vh;
         border-radius: 38px;
-        border: 6px solid #27272a;
+        border: 5px solid #2b1d10;
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.95), 0 0 40px rgba(207, 163, 73, 0.14);
       }
+    }
+
+    .royal-panel {
+      background: var(--royal-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--royal-border);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 232, 179, 0.14);
+    }
+
+    .btn-royal-gold {
+      background: linear-gradient(145deg, #e5bf5e 0%, #b88a28 58%, #7d5d1e 100%);
+      border: 1.5px solid rgba(255, 238, 179, 0.6);
+      color: #0b0e0c;
+      box-shadow: 0 6px 20px rgba(207, 163, 73, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-royal-crimson {
+      background: linear-gradient(145deg, #b91c1c 0%, #7f1d1d 60%, #450a0a 100%);
+      border: 1.5px solid rgba(252, 165, 165, 0.42);
+      box-shadow: 0 6px 20px rgba(185, 28, 28, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-royal-sapphire {
+      background: linear-gradient(145deg, #0284c7 0%, #075985 60%, #082f49 100%);
+      border: 1.5px solid rgba(186, 230, 253, 0.42);
+      box-shadow: 0 6px 20px rgba(2, 132, 199, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    .streak-fire-aura {
+      box-shadow: 0 0 0 1.5px #f5d77f, 0 0 18px rgba(245, 158, 11, 0.55) !important;
+    }
+
+    @keyframes urgencyHeartbeat {
+      0%, 100% { opacity: 0.18; }
+      20% { opacity: 0.85; }
+      40% { opacity: 0.3; }
+      60% { opacity: 0.72; }
+    }
+    .urgency-vignette-active {
+      animation: urgencyHeartbeat 1s infinite;
     }
 
     ::-webkit-scrollbar {
@@ -119,25 +175,26 @@
     }
 
     .tactical-card {
-      background: rgba(24, 24, 27, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(10px);
+      background: var(--royal-glass);
+      border: 1px solid var(--royal-border);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 232, 179, 0.12);
     }
 
     .btn-3d {
-      transition: all 0.15s ease;
-      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.55);
+      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.6);
       cursor: pointer;
     }
     .btn-3d:active:not(:disabled) {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.55);
+      transform: translateY(2px) scale(0.98);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
     }
 
     .table-felt {
-      background: radial-gradient(ellipse at center, #1e2229 0%, #111317 75%, #090a0d 100%);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.85);
+      background: var(--royal-felt);
+      border: 2px solid rgba(207, 163, 73, 0.45);
+      box-shadow: inset 0 0 55px rgba(0, 0, 0, 0.88), 0 0 28px rgba(207, 163, 73, 0.15);
     }
 
     @keyframes floatHpPopup {
@@ -232,6 +289,11 @@
 
   <!-- Mobile App Container -->
   <div id="appFrame" class="phone-frame">
+    <!-- Subtle Royal Gold Dust & Spotlight Canvas -->
+    <canvas id="royalFxCanvas" class="pointer-events-none absolute inset-0 w-full h-full z-0 opacity-75"></canvas>
+    <!-- 10-Second Heartbeat Tension Vignette -->
+    <div id="urgencyVignette" class="hidden pointer-events-none absolute inset-0 z-30"
+      style="box-shadow: inset 0 0 90px 28px rgba(220, 38, 38, 0.72);"></div>
     <!-- Hidden container for WebRTC remote audio streams -->
     <div id="voiceAudioContainer" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden;" aria-hidden="true"></div>
 
@@ -271,31 +333,37 @@
       </svg>
     </div>
 
-    <!-- Top Status Bar -->
-    <header class="px-4 pt-3 pb-2 flex items-center justify-between border-b border-zinc-800/80 bg-zinc-950/90 z-30">
+    <!-- Top Status Bar (Royal High-Table) -->
+    <header class="px-3.5 pt-3 pb-2 flex items-center justify-between border-b border-amber-500/25 bg-[#07110d]/95 backdrop-blur-md z-30">
       <div class="flex items-center gap-2">
-        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-red-600 to-amber-600 flex items-center justify-center shadow-lg shadow-red-900/30">
-          <span class="text-base">🔫</span>
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-400 via-amber-600 to-amber-900 flex items-center justify-center shadow-lg shadow-amber-900/40 border border-amber-300/50">
+          <span class="text-base text-zinc-950 font-black">♛</span>
         </div>
         <div>
-          <h1 class="text-sm font-black tracking-wide text-white leading-none">SHAWZEN <span class="text-red-500">ONLINE</span></h1>
-          <p id="serverStatusText" class="text-[10px] text-amber-400 font-semibold">جاري الاتصال بالسيرفر...</p>
+          <h1 class="font-royal text-base font-bold tracking-wide text-amber-100 leading-none">SHAWZEN <span class="text-amber-400">ONLINE</span></h1>
+          <p id="serverStatusText" class="text-[10px] text-amber-300/90 font-semibold mt-0.5">جاري الاتصال بالسيرفر...</p>
         </div>
       </div>
 
       <div class="flex items-center gap-1.5">
-        <button type="button" onclick="openArmoryModal('weapons')" class="flex items-center gap-1 bg-zinc-900 hover:bg-zinc-800 border border-purple-500/40 px-2.5 py-1 rounded-full transition cursor-pointer" title="مستودع الأسلحة والمظاهر">
-          <span class="text-xs">🎨</span>
-          <span class="text-[10px] font-extrabold text-purple-300">المظاهر</span>
+        <button type="button" onclick="openQuestsModal()" class="relative flex items-center gap-1 bg-[#0c1c15] hover:bg-[#132b21] border border-amber-500/40 px-2 py-1 rounded-full transition cursor-pointer" title="المهام اليومية ومسار الإتقان">
+          <span class="text-xs">🏆</span>
+          <span class="text-[10px] font-extrabold text-amber-200">المهام</span>
+          <span id="questsReadyDot" class="hidden absolute -top-0.5 -left-0.5 w-2.5 h-2.5 rounded-full bg-red-500 border border-black animate-pulse"></span>
         </button>
 
-        <button type="button" onclick="openRewardModal('ticket')" class="flex items-center gap-1.5 bg-zinc-900 hover:bg-zinc-800 border border-amber-500/30 px-2.5 py-1 rounded-full transition cursor-pointer">
+        <button type="button" onclick="openArmoryModal('weapons')" class="flex items-center gap-1 bg-[#0c1c15] hover:bg-[#132b21] border border-amber-500/35 px-2 py-1 rounded-full transition cursor-pointer" title="مستودع الأسلحة والمظاهر">
+          <span class="text-xs">🎨</span>
+          <span class="text-[10px] font-extrabold text-amber-200">المظاهر</span>
+        </button>
+
+        <button type="button" onclick="openRewardModal('ticket')" class="flex items-center gap-1 bg-[#0c1c15] hover:bg-[#132b21] border border-amber-400/50 px-2 py-1 rounded-full transition cursor-pointer">
           <span class="text-amber-400 text-xs">🎟️</span>
           <span id="ticketCount" class="text-xs font-extrabold text-amber-300">5</span>
-          <span class="w-4 h-4 rounded-full bg-amber-500 text-zinc-950 text-[11px] font-black flex items-center justify-center">+</span>
+          <span class="w-4 h-4 rounded-full bg-amber-400 text-zinc-950 text-[11px] font-black flex items-center justify-center">+</span>
         </button>
 
-        <button type="button" id="muteBtn" onclick="toggleMute()" class="w-8 h-8 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-300 hover:text-white transition cursor-pointer" title="كتم / تشغيل الصوت">
+        <button type="button" id="muteBtn" onclick="toggleMute()" class="w-7 h-7 rounded-full bg-[#0c1c15] border border-amber-500/30 flex items-center justify-center text-amber-200 hover:text-white transition cursor-pointer text-xs" title="كتم / تشغيل الصوت">
           🔊
         </button>
       </div>
@@ -303,24 +371,43 @@
 
     <!-- ==================== SCREEN 1: MAIN MENU ==================== -->
     <main id="screen-menu" class="flex-1 flex flex-col justify-between p-4 overflow-y-auto">
-      <!-- Hero Banner -->
-      <div class="relative rounded-3xl overflow-hidden border border-zinc-800 bg-gradient-to-b from-zinc-900 via-zinc-950 to-black p-4 text-center shadow-xl">
-        <div class="absolute -top-12 -right-12 w-36 h-36 bg-red-600/15 rounded-full blur-2xl pointer-events-none"></div>
-        <div class="absolute -bottom-12 -left-12 w-36 h-36 bg-amber-500/10 rounded-full blur-2xl pointer-events-none"></div>
+      <!-- Hero Banner (Royal High-Table VIP) -->
+      <div class="relative rounded-3xl overflow-hidden border border-amber-500/35 bg-gradient-to-b from-[#133125] via-[#0b1f17] to-[#06100c] p-3.5 text-center shadow-2xl">
+        <div class="absolute -top-12 -right-12 w-36 h-36 bg-amber-500/15 rounded-full blur-2xl pointer-events-none"></div>
+        <div class="absolute -bottom-12 -left-12 w-36 h-36 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none"></div>
 
-        <span id="onlineStatusBadge" class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-red-500/10 border border-red-500/30 text-red-400 text-[10px] font-bold mb-1.5">
+        <span id="onlineStatusBadge" class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-black/40 border border-amber-500/35 text-amber-300 text-[10px] font-bold mb-1.5">
           <span id="onlineStatusDot" class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
-          <span id="onlineStatusLabel">الاتصال بالسيرفر • 5 أسلحة • 6 مظاهر • 10 أدوات</span>
+          <span id="onlineStatusLabel">الطاولة الملكية • 5 أسلحة • 6 مظاهر • 10 أدوات</span>
         </span>
 
-        <h2 class="text-xl font-black text-white">الشوتكن والتحدي</h2>
-        <p class="text-[11px] text-zinc-400 leading-relaxed max-w-xs mx-auto mt-0.5">
-          جهّز سلاحك المفضل بلمسة حضارية، اخفِ وسادتك بذكاء، واسرق أدوات خصومك للبقاء حياً!
-        </p>
+        <h2 class="font-royal text-2xl font-bold text-amber-100 leading-tight">الطاولة الملكية للتحدي</h2>
+
+        <!-- Level & XP Progress Bar + Streak Shield -->
+        <div class="mt-2 p-2 rounded-2xl bg-black/45 border border-amber-500/25 text-right">
+          <div class="flex items-center justify-between text-[10px] font-bold mb-1">
+            <div class="flex items-center gap-1.5">
+              <span id="menuLevelBadge" class="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-300 font-black">المستوى 1</span>
+              <span id="menuPlayerTitle" class="text-emerald-300/90 text-[9px] font-bold">منافس جديد</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="menuStreakShieldPill" class="px-1.5 py-0.5 rounded-full bg-sky-500/15 border border-sky-400/40 text-sky-300 text-[9px] font-bold" title="يحمي سلسلتك من الانقطاع عند الخسارة">🛡️ درع السلسلة: 1</span>
+              <span id="menuXpText" class="font-mono text-amber-200/90 text-[10px]">0 / 100 XP</span>
+            </div>
+          </div>
+          <div class="w-full h-2 rounded-full bg-black/70 border border-amber-500/20 overflow-hidden">
+            <div id="menuXpBarFill" class="h-full bg-gradient-to-l from-amber-300 via-amber-500 to-emerald-400 transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Anti-Tilt Compensation Quest Banner (Hidden unless triggered) -->
+        <div id="antiTiltMenuBanner" class="hidden mt-2 p-2 rounded-xl bg-amber-500/15 border border-amber-400/50 text-[10px] font-bold text-amber-200 flex items-center justify-between gap-2">
+          <span>⚡ مهمة تعويضية نشطة: استخدم أداتين في مباراتك القادمة لربح <b class="text-emerald-300">+70 XP</b>!</span>
+        </div>
 
         <!-- Current Equipped Loadout Pill -->
-        <div class="mt-2.5 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900/90 border border-purple-500/30">
-          <span class="text-[10px] text-zinc-400 font-bold">تجهيزك الحالي:</span>
+        <div class="mt-2 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/45 border border-amber-500/30">
+          <span class="text-[10px] text-amber-200/70 font-bold">تجهيزك الحالي:</span>
           <span id="menuEquippedBadge" class="text-[11px] font-black text-amber-300">شوتكن • الفولاذ الكلاسيكي</span>
         </div>
 
@@ -386,15 +473,15 @@
 
       <!-- Primary Game Modes -->
       <div class="space-y-2 my-2">
-        <button type="button" onclick="startQuickMatch()" class="btn-3d w-full rounded-2xl bg-gradient-to-l from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 p-3.5 flex items-center justify-between text-right border border-red-400/30">
+        <button type="button" onclick="startQuickMatch()" class="btn-3d btn-royal-gold w-full rounded-2xl p-3.5 flex items-center justify-between text-right">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-black/30 flex items-center justify-center text-xl">⚡</div>
+            <div class="w-10 h-10 rounded-xl bg-black/20 flex items-center justify-center text-xl">♛</div>
             <div>
-              <div class="text-sm font-black text-white">لعب عشوائي (Quick Match)</div>
-              <div class="text-[10px] text-red-100/80">مطابقة فورية ضد لاعبين أونلاين • مجاني</div>
+              <div class="text-sm font-black text-zinc-950">العب الآن (مطابقة فورية)</div>
+              <div class="text-[10px] text-zinc-900/80 font-bold">دخول سريع إلى الطاولة الملكية • مجاني</div>
             </div>
           </div>
-          <span class="text-white/80 text-base font-bold">←</span>
+          <span class="text-zinc-950 text-base font-black">←</span>
         </button>
 
         <div class="grid grid-cols-2 gap-2.5">
@@ -739,13 +826,13 @@
         <!-- SHOOT ACTION BUTTONS -->
         <div id="shootControls" class="w-full grid grid-cols-2 gap-2 z-10">
           <button type="button" id="btnShootOpponent" onclick="handlePlayerShoot('opponent')" disabled
-            class="btn-3d py-2.5 px-2.5 rounded-2xl bg-gradient-to-t from-red-700 to-red-600 disabled:opacity-40 disabled:pointer-events-none text-white font-black text-xs flex items-center justify-center gap-1.5 border border-red-400/40">
+            class="btn-3d btn-royal-crimson py-2.5 px-2.5 rounded-2xl disabled:opacity-40 disabled:pointer-events-none text-white font-black text-xs flex items-center justify-center gap-1.5">
             <span>🎯</span>
             <span id="btnShootOpponentText">أطلق على الخصم</span>
           </button>
 
           <button type="button" id="btnShootSelf" onclick="handlePlayerShoot('self')" disabled
-            class="btn-3d py-2.5 px-2.5 rounded-2xl bg-gradient-to-t from-zinc-800 to-zinc-700 disabled:opacity-40 disabled:pointer-events-none text-amber-300 font-black text-xs flex items-center justify-center gap-1.5 border border-amber-500/30">
+            class="btn-3d btn-royal-sapphire py-2.5 px-2.5 rounded-2xl disabled:opacity-40 disabled:pointer-events-none text-sky-100 font-black text-xs flex items-center justify-center gap-1.5">
             <span>🔄</span>
             <span>أطلق على نفسك</span>
           </button>
@@ -905,20 +992,38 @@
         <h2 id="endTitle" class="text-2xl font-black text-white">انتصار ساحق!</h2>
         <p id="endSubtitle" class="text-xs text-zinc-400 mt-1">لقد تغلبت على خصومك بذكاء تكتيكي</p>
 
-        <div class="my-4 p-3 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-1.5 text-xs">
+        <!-- Fair Attribution (العدالة الظاهرة) -->
+        <div id="endDecisiveMoveBox" class="hidden mt-2.5 p-2 rounded-xl bg-black/50 border border-amber-500/30 text-[10px] text-amber-200/95 font-semibold">
+          اللحظة الحاسمة: <span id="endDecisiveMoveText"></span>
+        </div>
+
+        <div class="my-3 p-3 rounded-2xl bg-[#07110d] border border-amber-500/30 space-y-1.5 text-xs">
           <div class="flex justify-between">
-            <span class="text-zinc-400">عدد الجولات:</span>
-            <span id="statRounds" class="font-bold text-white">3</span>
+            <span class="text-zinc-400">عدد الجولات / الأدوات:</span>
+            <span class="font-bold text-white"><span id="statRounds">3</span> جولات • <span id="statItems" class="text-amber-400">4</span> أدوات</span>
           </div>
           <div class="flex justify-between">
-            <span class="text-zinc-400">الأدوات المستخدمة:</span>
-            <span id="statItems" class="font-bold text-amber-400">4</span>
+            <span class="text-zinc-400">نقاط الخبرة المكتسبة:</span>
+            <span id="statXpEarned" class="font-black text-sky-300">+100 XP</span>
           </div>
           <div class="flex justify-between">
-            <span class="text-zinc-400">المكافأة:</span>
+            <span class="text-zinc-400">التذاكر:</span>
             <span id="statReward" class="font-bold text-emerald-400">+2 تذاكر 🎟️</span>
           </div>
+          <!-- Pity / Luck Meter -->
+          <div class="pt-1.5 border-t border-white/10">
+            <div class="flex justify-between text-[10px] mb-1">
+              <span class="text-amber-300 font-bold">🎲 عداد الحظ (صندوق نادر):</span>
+              <span id="statPityPct" class="font-mono text-amber-200 font-bold">5%</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-black/70 overflow-hidden">
+              <div id="statPityBar" class="h-full bg-gradient-to-l from-amber-300 to-purple-400 transition-all duration-500" style="width: 5%"></div>
+            </div>
+          </div>
         </div>
+
+        <!-- Dynamic Badges: Rare Chest / Level Up / Streak Shield / Anti-Tilt -->
+        <div id="endSpecialNotice" class="hidden mb-3 p-2.5 rounded-xl bg-amber-500/15 border border-amber-400/50 text-[11px] font-black text-amber-200"></div>
 
         <div class="space-y-2">
           <button type="button" id="doubleOrNothingBtn" onclick="triggerDoubleOrNothing()" class="hidden btn-3d w-full py-2.5 rounded-xl bg-gradient-to-l from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-zinc-950 font-black text-xs border border-amber-300/50">
@@ -1270,6 +1375,40 @@
       </div>
     </div>
 
+    <!-- 14. DAILY QUESTS & MASTERY TRACK MODAL -->
+    <div id="questsModal" class="hidden absolute inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="w-full max-w-sm max-h-[86vh] flex flex-col rounded-3xl royal-panel p-4 text-right shadow-2xl">
+        <div class="flex items-center justify-between pb-2.5 border-b border-amber-500/25">
+          <div class="flex items-center gap-2">
+            <span class="text-lg">🏆</span>
+            <h3 class="font-royal text-base font-bold text-amber-200">المهام اليومية ومسار الإتقان</h3>
+          </div>
+          <button type="button" onclick="toggleModal('questsModal', false)" class="w-7 h-7 rounded-full bg-black/50 border border-amber-500/30 text-amber-200 text-xs font-bold cursor-pointer">✕</button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto py-3 space-y-3 pr-0.5">
+          <!-- Daily Quests -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-black text-amber-300">📅 المهام اليومية (تتجدد كل 24 ساعة)</span>
+              <span id="questsPitySummary" class="text-[10px] font-mono text-sky-300 font-bold">الحظ: 5%</span>
+            </div>
+            <div id="dailyQuestsList" class="space-y-2"></div>
+          </div>
+
+          <!-- Mastery Track -->
+          <div class="pt-2 border-t border-amber-500/20">
+            <div class="text-xs font-black text-emerald-300 mb-2">👑 مسار الإتقان (ألقاب دائمة للمحترفين)</div>
+            <div id="masteryTrackList" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <button type="button" onclick="toggleModal('questsModal', false)" class="mt-2 w-full py-2.5 rounded-xl bg-black/60 border border-amber-500/30 text-amber-200 font-bold text-xs cursor-pointer">
+          إغلاق
+        </button>
+      </div>
+    </div>
+
   </div>
 
   <!-- ==================== COMPLETE GAME ENGINE + ONLINE SERVER INTEGRATION ==================== -->
@@ -1323,6 +1462,9 @@
         bio: AppState.profileBio || '',
         wins: AppState.wins || 0,
         matches: AppState.matches || 0,
+        level: AppState.level || 1,
+        streak: AppState.streak || 0,
+        title: AppState.equippedTitle || '',
         weaponId: AppState.equippedWeapon,
         skinId: AppState.equippedSkin,
         effectId: AppState.equippedEffect || null
@@ -1350,6 +1492,9 @@
         bio: AppState.profileBio || '',
         wins: AppState.wins || 0,
         matches: AppState.matches || 0,
+        level: AppState.level || 1,
+        streak: AppState.streak || 0,
+        title: AppState.equippedTitle || '',
         weaponId: AppState.equippedWeapon,
         skinId: AppState.equippedSkin,
         effectId: AppState.equippedEffect || null
@@ -1767,7 +1912,7 @@
       socket.on('match_ended', (data) => {
         OnlineSession.isOnlineMatch = false;
         const won = Boolean(data && (data.winnerId === socket.id || data.won));
-        endMatch(won);
+        endMatch(won, data || {});
       });
     }
 
@@ -2138,6 +2283,10 @@
         bloodHit: () => {
           playNoise(0.28, 650, 0.35);
           playTone(150, 'sine', 0.25, 0.3, 55);
+        },
+        heartbeat: () => {
+          playTone(62, 'sine', 0.14, 0.25, 28);
+          setTimeout(() => playTone(50, 'sine', 0.14, 0.16, 24), 180);
         },
         lightningZap: () => {
           vibrate([45, 25, 70, 25, 110]);
@@ -2557,6 +2706,20 @@
       wins: 0,
       matches: 0,
       streak: 0,
+      maxStreak: 0,
+      level: 1,
+      xp: 0,
+      streakShields: 1,
+      lastWeeklyShieldAt: 0,
+      pityCounter: 0,
+      consecutiveLosses: 0,
+      antiTiltActive: false,
+      totalItemsUsed: 0,
+      totalClutchSurvivals: 0,
+      equippedTitle: 'منافس جديد',
+      dailyQuests: null,
+      claimedMasteries: [],
+      lastMatchEndedAt: 0,
       unlockedWeapons: ['shotgun'],
       equippedWeapon: 'shotgun',
       unlockedSkins: ['classic'],
@@ -2590,6 +2753,8 @@
         turnTimerInterval: null,
         doubleDamage: false,
         itemsUsedCount: 0,
+        clutchSurvived: false,
+        lastDecisiveMove: '',
         isBusy: false,
         bannerHoldUntil: 0,
         bannerQueueTimer: null,
@@ -2611,6 +2776,19 @@
         if (typeof data.wins === 'number') AppState.wins = data.wins;
         if (typeof data.matches === 'number') AppState.matches = data.matches;
         if (typeof data.streak === 'number') AppState.streak = data.streak;
+        if (typeof data.maxStreak === 'number') AppState.maxStreak = data.maxStreak;
+        if (typeof data.level === 'number') AppState.level = Math.max(1, data.level);
+        if (typeof data.xp === 'number') AppState.xp = Math.max(0, data.xp);
+        if (typeof data.streakShields === 'number') AppState.streakShields = Math.max(0, data.streakShields);
+        if (typeof data.lastWeeklyShieldAt === 'number') AppState.lastWeeklyShieldAt = data.lastWeeklyShieldAt;
+        if (typeof data.pityCounter === 'number') AppState.pityCounter = Math.max(0, data.pityCounter);
+        if (typeof data.consecutiveLosses === 'number') AppState.consecutiveLosses = Math.max(0, data.consecutiveLosses);
+        if (typeof data.antiTiltActive === 'boolean') AppState.antiTiltActive = data.antiTiltActive;
+        if (typeof data.totalItemsUsed === 'number') AppState.totalItemsUsed = Math.max(0, data.totalItemsUsed);
+        if (typeof data.totalClutchSurvivals === 'number') AppState.totalClutchSurvivals = Math.max(0, data.totalClutchSurvivals);
+        if (typeof data.equippedTitle === 'string' && data.equippedTitle.trim()) AppState.equippedTitle = data.equippedTitle.trim();
+        if (data.dailyQuests && typeof data.dailyQuests === 'object') AppState.dailyQuests = data.dailyQuests;
+        if (Array.isArray(data.claimedMasteries)) AppState.claimedMasteries = data.claimedMasteries;
         if (Array.isArray(data.unlockedWeapons) && data.unlockedWeapons.length > 0) {
           AppState.unlockedWeapons = data.unlockedWeapons;
         }
@@ -2641,6 +2819,19 @@
         wins: AppState.wins,
         matches: AppState.matches,
         streak: AppState.streak,
+        maxStreak: AppState.maxStreak,
+        level: AppState.level,
+        xp: AppState.xp,
+        streakShields: AppState.streakShields,
+        lastWeeklyShieldAt: AppState.lastWeeklyShieldAt,
+        pityCounter: AppState.pityCounter,
+        consecutiveLosses: AppState.consecutiveLosses,
+        antiTiltActive: AppState.antiTiltActive,
+        totalItemsUsed: AppState.totalItemsUsed,
+        totalClutchSurvivals: AppState.totalClutchSurvivals,
+        equippedTitle: AppState.equippedTitle,
+        dailyQuests: AppState.dailyQuests,
+        claimedMasteries: AppState.claimedMasteries,
         unlockedWeapons: AppState.unlockedWeapons,
         equippedWeapon: AppState.equippedWeapon,
         unlockedSkins: AppState.unlockedSkins,
@@ -2908,6 +3099,26 @@
         rateEl.textContent = `${pct}%`;
       }
       if (streakEl) streakEl.textContent = `${AppState.streak} 🔥`;
+
+      if (typeof ensureDailyQuestsFresh === 'function') ensureDailyQuestsFresh();
+      const reqXp = xpRequiredForLevel(AppState.level);
+      const lvlEl = document.getElementById('menuLevelBadge');
+      const titleEl = document.getElementById('menuPlayerTitle');
+      const xpTxt = document.getElementById('menuXpText');
+      const xpFill = document.getElementById('menuXpBarFill');
+      const shieldPill = document.getElementById('menuStreakShieldPill');
+      const antiTiltEl = document.getElementById('antiTiltMenuBanner');
+
+      if (lvlEl) lvlEl.textContent = `المستوى ${AppState.level}`;
+      if (titleEl) titleEl.textContent = AppState.equippedTitle || 'منافس جديد';
+      if (xpTxt) xpTxt.textContent = `${AppState.xp} / ${reqXp} XP`;
+      if (xpFill) xpFill.style.width = `${Math.min(100, Math.round((AppState.xp / Math.max(1, reqXp)) * 100))}%`;
+      if (shieldPill) shieldPill.textContent = `🛡️ درع السلسلة: ${AppState.streakShields}`;
+      if (antiTiltEl) {
+        if (AppState.antiTiltActive) antiTiltEl.classList.remove('hidden');
+        else antiTiltEl.classList.add('hidden');
+      }
+      if (typeof updateQuestsReadyDot === 'function') updateQuestsReadyDot();
     }
 
     function openArmoryModal(defaultTab = 'weapons') {
@@ -3967,12 +4178,16 @@
       if (!el || !box) return;
       const t = AppState.match.timeLeft;
       el.textContent = `${t}s`;
-      if (t <= 10) {
+      const vig = document.getElementById('urgencyVignette');
+      if (t <= 10 && t > 0 && AppState.match.active) {
         el.className = 'text-[11px] font-mono font-black text-red-400 animate-pulse';
-        box.className = 'px-2 py-0.5 rounded-lg bg-red-950/60 border border-red-500/60 flex items-center gap-1';
+        box.className = 'px-2 py-0.5 rounded-lg bg-red-950/70 border border-red-500/70 flex items-center gap-1';
+        if (vig) { vig.classList.remove('hidden'); vig.classList.add('urgency-vignette-active'); }
+        if (AudioEngine && AudioEngine.heartbeat) AudioEngine.heartbeat();
       } else {
-        el.className = 'text-[11px] font-mono font-black text-emerald-400';
-        box.className = 'px-2 py-0.5 rounded-lg bg-zinc-950 border border-zinc-700 flex items-center gap-1';
+        el.className = 'text-[11px] font-mono font-black text-amber-300';
+        box.className = 'px-2 py-0.5 rounded-lg bg-black/60 border border-amber-500/35 flex items-center gap-1';
+        if (vig) { vig.classList.add('hidden'); vig.classList.remove('urgency-vignette-active'); }
       }
     }
 
@@ -4324,15 +4539,11 @@
       if (!container) return;
       container.innerHTML = '';
       for (let i = 0; i < maxHp; i++) {
-        const span = document.createElement('span');
-        if (i < currentHp) {
-          span.className = 'text-xs text-red-500 drop-shadow-[0_0_6px_rgba(239,68,68,0.65)] transition-transform duration-200 scale-100';
-          span.textContent = '❤️';
-        } else {
-          span.className = 'text-xs opacity-35 transition-transform duration-200 scale-90';
-          span.textContent = '🖤';
-        }
-        container.appendChild(span);
+        const isLost = i >= currentHp;
+        const wrap = document.createElement('span');
+        wrap.className = isLost ? 'inline-flex opacity-25 grayscale scale-90 transition-all' : 'inline-flex drop-shadow-[0_0_6px_rgba(239,68,68,0.75)] scale-100 transition-all';
+        wrap.innerHTML = `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none"><path d="M12 21L3.5 12.2C1.4 9.8 1.7 6 4.4 4.2C6.8 2.6 10 3.4 12 5.8C14 3.4 17.2 2.6 19.6 4.2C22.3 6 22.6 9.8 20.5 12.2L12 21Z" fill="${isLost ? '#52525b' : '#dc2626'}" stroke="${isLost ? '#71717a' : '#fca5a5'}" stroke-width="1.3"/><path d="M12 6.5L7.8 11.2L12 18L16.2 11.2L12 6.5Z" fill="rgba(255,255,255,0.22)"/></svg>`;
+        container.appendChild(wrap);
       }
     }
 
@@ -4783,10 +4994,14 @@
             setActionBanner(`🛏️ مفاجأة! وسادة سرية لدى ${targetNameText} امتصّت الرصاصة الحية بالكامل!`, 'safe', true);
           } else {
             target.hp = Math.max(0, Number(target.hp) - damage);
+            if (target.isSelf && target.hp === 1) {
+              m.clutchSurvived = true;
+            }
             if (target.hp <= 0) {
               target.hp = 0;
               target.eliminated = true;
             }
+            m.lastDecisiveMove = `${shooter.name} أصاب ${targetNameText} بطلقة حية (-${damage} ❤️)`;
             const isShock = shooter.effectId === 'lightning';
             if (isShock) {
               triggerLightningShockEffect(target);
@@ -5041,40 +5256,138 @@
     /**
      * 13. ENDGAME, STATS PERSISTENCE & DOUBLE OR NOTHING
      */
-    function endMatch(playerWon) {
+    function xpRequiredForLevel(level) {
+      return Math.floor(100 * Math.pow(Math.max(1, level), 1.4));
+    }
+
+    function addPlayerXp(amount) {
+      let leveledUp = false;
+      AppState.xp = (AppState.xp || 0) + Math.max(0, Math.round(amount));
+      while (AppState.xp >= xpRequiredForLevel(AppState.level)) {
+        AppState.xp -= xpRequiredForLevel(AppState.level);
+        AppState.level += 1;
+        AppState.tickets += 2; // Level-up bonus!
+        leveledUp = true;
+      }
+      return leveledUp;
+    }
+
+    function getStreakMultiplier(streak) {
+      if (streak >= 5) return 2.0;
+      if (streak >= 3) return 1.5;
+      if (streak === 2) return 1.2;
+      return 1.0;
+    }
+
+    function endMatch(playerWon, serverMeta = {}) {
       const m = AppState.match;
       m.active = false;
       m.isBusy = false;
       stopTurnTimer();
       resetShotgunAim();
+      const vig = document.getElementById('urgencyVignette');
+      if (vig) { vig.classList.add('hidden'); vig.classList.remove('urgency-vignette-active'); }
 
+      AppState.lastMatchEndedAt = Date.now();
       AppState.matches += 1;
+      const itemsUsed = typeof serverMeta.itemsUsed === 'number' ? serverMeta.itemsUsed : (m.itemsUsedCount || 0);
+      const me = getSelfPlayer();
+      const clutchSurvived = Boolean(serverMeta.clutchSurvived || m.clutchSurvived || (playerWon && me && me.hp === 1));
+      const hadHumanFriend = Boolean(serverMeta.hadHumanFriend || (OnlineSession.isOnlineMatch && m.players.filter(p => !p.isBot).length >= 2));
+      const decisiveMove = serverMeta.decisiveMove || m.lastDecisiveMove || '';
+
+      AppState.totalItemsUsed = (AppState.totalItemsUsed || 0) + itemsUsed;
+      if (clutchSurvived) AppState.totalClutchSurvivals = (AppState.totalClutchSurvivals || 0) + 1;
+
       const doubleBtn = document.getElementById('doubleOrNothingBtn');
+      const specialNotices = [];
 
-      document.getElementById('statRounds').textContent = m.round;
-      document.getElementById('statItems').textContent = m.itemsUsedCount;
-
+      // 1. Streak & Streak Shield (Loss Aversion without unfair punishment)
+      let streakMult = 1.0;
       if (playerWon) {
         AudioEngine.win();
         AppState.wins += 1;
         AppState.streak += 1;
+        AppState.consecutiveLosses = 0;
+        if (AppState.streak > (AppState.maxStreak || 0)) AppState.maxStreak = AppState.streak;
+        streakMult = getStreakMultiplier(AppState.streak);
+      } else {
+        AudioEngine.lose();
+        AppState.consecutiveLosses = (AppState.consecutiveLosses || 0) + 1;
+        if (AppState.streak >= 2 && AppState.streakShields > 0) {
+          AppState.streakShields -= 1;
+          specialNotices.push(`🛡️ درع السلسلة تحطّم وحمى سلسلتك (${AppState.streak} انتصارات)!`);
+        } else {
+          AppState.streak = 0;
+        }
+        // Anti-Tilt Protocol at 3 consecutive losses
+        if (AppState.consecutiveLosses >= 3 && !AppState.antiTiltActive) {
+          AppState.antiTiltActive = true;
+          specialNotices.push('⚡ مهمة تعويضية: استخدم أداتين في المباراة القادمة واربح +70 XP إضافية!');
+          if (socket && OnlineSession.connected) socket.emit('telemetry_event', { type: 'anti_tilt_triggered' });
+        }
+      }
 
-        const baseReward = AppState.isDoubleOrNothingRun
+      // 2. XP Economy (100 win / 40 loss + micro bonuses + streak multiplier + anti-tilt)
+      let baseXp = playerWon ? 100 : 40;
+      let bonusXp = 0;
+      if (clutchSurvived) {
+        bonusXp += 15;
+        specialNotices.push('🏅 شارة نجاة بأعجوبة (+15 XP)');
+      }
+      if (itemsUsed >= 2) {
+        bonusXp += 10;
+      }
+      if (AppState.antiTiltActive && itemsUsed >= 2) {
+        bonusXp += 70;
+        AppState.antiTiltActive = false;
+        specialNotices.push('⚡ أتممت المهمة التعويضية (+70 XP)!');
+      }
+
+      const totalXpEarned = Math.round((baseXp + bonusXp) * streakMult);
+      const leveledUp = addPlayerXp(totalXpEarned);
+      if (leveledUp) {
+        specialNotices.push(`🎉 ترقية! وصلت إلى المستوى ${AppState.level} (+2 🎟️)`);
+      }
+
+      // 3. Variable Reward + Hard Pity System (5% base + 2.5% per miss, 100% at 20th match)
+      const pityChance = Math.min(100, 5 + (AppState.pityCounter || 0) * 2.5);
+      const roll = Math.random() * 100;
+      let rareChestTickets = 0;
+      if (roll < pityChance || (AppState.pityCounter || 0) >= 19) {
+        AppState.pityCounter = 0;
+        if (Math.random() < 0.35) {
+          AppState.streakShields += 1;
+          specialNotices.push('🎁 صندوق نادر! حصلت على 🛡️ درع سلسلة إضافي!');
+        } else {
+          rareChestTickets = 5;
+          AppState.tickets += rareChestTickets;
+          specialNotices.push('🎁 صندوق نادر! حصلت على +5 تذاكر ذهبية 🎟️!');
+        }
+        if (socket && OnlineSession.connected) socket.emit('telemetry_event', { type: 'rare_drop' });
+      } else {
+        AppState.pityCounter = (AppState.pityCounter || 0) + 1;
+      }
+
+      // 4. Update Daily Quests Progress
+      updateDailyQuestsProgress({ won: playerWon, itemsUsed, hadHumanFriend });
+
+      // 5. Base Ticket Reward
+      let ticketReward = rareChestTickets;
+      if (playerWon) {
+        const winTickets = AppState.isDoubleOrNothingRun
           ? AppState.lastVictoryReward * 2
           : (2 + Math.min(3, Math.floor(AppState.streak / 2)));
-
-        AppState.lastVictoryReward = baseReward;
-        AppState.tickets += baseReward;
+        AppState.lastVictoryReward = winTickets;
+        AppState.tickets += winTickets;
+        ticketReward += winTickets;
 
         document.getElementById('endIcon').textContent = '🏆';
         document.getElementById('endTitle').textContent = AppState.isDoubleOrNothingRun ? 'مضاعفة أسطورية!' : 'انتصار ساحق!';
-        document.getElementById('endTitle').className = 'text-2xl font-black text-emerald-400';
-        document.getElementById('endSubtitle').textContent = `سلسلة انتصاراتك الحالية: ${AppState.streak} 🔥`;
-        document.getElementById('statReward').textContent = `+${baseReward} تذاكر 🎟️`;
+        document.getElementById('endTitle').className = 'font-royal text-2xl font-bold text-amber-300';
+        document.getElementById('endSubtitle').textContent = `سلسلة انتصاراتك: ${AppState.streak} 🔥 ${streakMult > 1 ? `(مضاعف ${streakMult}x)` : ''}`;
         if (doubleBtn) doubleBtn.classList.remove('hidden');
       } else {
-        AudioEngine.lose();
-        AppState.streak = 0;
         if (AppState.isDoubleOrNothingRun) {
           AppState.tickets = Math.max(0, AppState.tickets - AppState.lastVictoryReward);
         }
@@ -5082,13 +5395,45 @@
 
         document.getElementById('endIcon').textContent = '💀';
         document.getElementById('endTitle').textContent = 'تم إقصاؤك!';
-        document.getElementById('endTitle').className = 'text-2xl font-black text-red-500';
-        document.getElementById('endSubtitle').textContent = 'حظاً أوفر في التحدي القادم';
-        document.getElementById('statReward').textContent = '0 تذاكر';
+        document.getElementById('endTitle').className = 'font-royal text-2xl font-bold text-red-400';
+        document.getElementById('endSubtitle').textContent = 'وقتك لم يضع — احتفظت بنقاط خبرتك!';
         if (doubleBtn) doubleBtn.classList.add('hidden');
       }
 
-      saveProfile();
+      document.getElementById('statRounds').textContent = serverMeta.roundsPlayed || m.round;
+      document.getElementById('statItems').textContent = itemsUsed;
+      const xpEl = document.getElementById('statXpEarned');
+      if (xpEl) xpEl.textContent = `+${totalXpEarned} XP ${streakMult > 1 ? `(${streakMult}x)` : ''}`;
+      document.getElementById('statReward').textContent = ticketReward > 0 ? `+${ticketReward} تذاكر 🎟️` : '0 تذاكر';
+
+      const nextPityPct = Math.min(100, 5 + (AppState.pityCounter || 0) * 2.5);
+      const pityPctEl = document.getElementById('statPityPct');
+      const pityBarEl = document.getElementById('statPityBar');
+      if (pityPctEl) pityPctEl.textContent = `${nextPityPct.toFixed(1).replace('.0', '')}%`;
+      if (pityBarEl) pityBarEl.style.width = `${nextPityPct}%`;
+
+      const decBox = document.getElementById('endDecisiveMoveBox');
+      const decTxt = document.getElementById('endDecisiveMoveText');
+      if (decBox && decTxt) {
+        if (decisiveMove) {
+          decTxt.textContent = decisiveMove;
+          decBox.classList.remove('hidden');
+        } else {
+          decBox.classList.add('hidden');
+        }
+      }
+
+      const specEl = document.getElementById('endSpecialNotice');
+      if (specEl) {
+        if (specialNotices.length > 0) {
+          specEl.innerHTML = specialNotices.join('<br>');
+          specEl.classList.remove('hidden');
+        } else {
+          specEl.classList.add('hidden');
+        }
+      }
+
+      saveProfile(true);
       updateTicketsAndStatsUI();
       toggleModal('gameOverModal', true);
     }
@@ -5123,6 +5468,9 @@
 
     function restartSameMode() {
       toggleModal('gameOverModal', false);
+      if (AppState.lastMatchEndedAt && (Date.now() - AppState.lastMatchEndedAt) <= 15000 && socket && OnlineSession.connected) {
+        socket.emit('telemetry_event', { type: 'quick_rematch' });
+      }
       AppState.isDoubleOrNothingRun = false;
       if (AppState.currentMode === 'bot') {
         confirmStartBotMatch();
@@ -5138,7 +5486,10 @@
           playerToken: OnlineSession.playerToken,
           weaponId: AppState.equippedWeapon,
           skinId: AppState.equippedSkin,
-          effectId: AppState.equippedEffect || null
+          effectId: AppState.equippedEffect || null,
+          level: AppState.level || 1,
+          streak: AppState.streak || 0,
+          title: AppState.equippedTitle || ''
         }, (ack) => {
           if (ack && ack.ok) {
             showScreen('screen-lobby');
@@ -6051,6 +6402,14 @@
             if (typeof data.wins === 'number') AppState.wins = Math.max(AppState.wins, data.wins);
             if (typeof data.matches === 'number') AppState.matches = Math.max(AppState.matches, data.matches);
             if (typeof data.streak === 'number') AppState.streak = Math.max(AppState.streak, data.streak);
+            if (typeof data.maxStreak === 'number') AppState.maxStreak = Math.max(AppState.maxStreak, data.maxStreak);
+            if (typeof data.level === 'number' && data.level > AppState.level) { AppState.level = data.level; AppState.xp = data.xp || 0; }
+            if (typeof data.streakShields === 'number') AppState.streakShields = Math.max(AppState.streakShields, data.streakShields);
+            if (typeof data.pityCounter === 'number') AppState.pityCounter = Math.max(AppState.pityCounter, data.pityCounter);
+            if (typeof data.totalItemsUsed === 'number') AppState.totalItemsUsed = Math.max(AppState.totalItemsUsed, data.totalItemsUsed);
+            if (typeof data.totalClutchSurvivals === 'number') AppState.totalClutchSurvivals = Math.max(AppState.totalClutchSurvivals, data.totalClutchSurvivals);
+            if (typeof data.equippedTitle === 'string' && data.equippedTitle.trim()) AppState.equippedTitle = data.equippedTitle.trim();
+            if (Array.isArray(data.claimedMasteries)) AppState.claimedMasteries = Array.from(new Set([...AppState.claimedMasteries, ...data.claimedMasteries]));
             if (Array.isArray(data.unlockedWeapons)) {
               AppState.unlockedWeapons = Array.from(new Set([...AppState.unlockedWeapons, ...data.unlockedWeapons]));
             }
@@ -6789,6 +7148,199 @@
       }
     }
 
+    // ==================== DAILY QUESTS, MASTERY TRACK & ROYAL AMBIENT FX ====================
+    const MASTERY_TRACK = [
+      { id: 'clutch_master', title: 'الناجي بأعجوبة 🏅', desc: 'انجُ بقلب واحد 3 مرات', goal: 3, getProgress: () => AppState.totalClutchSurvivals || 0 },
+      { id: 'tactician', title: 'سيد الأدوات 🧰', desc: 'استخدم 25 أداة تكتيكية', goal: 25, getProgress: () => AppState.totalItemsUsed || 0 },
+      { id: 'high_roller', title: 'ملك التسلسل 🔥', desc: 'حقق سلسلة 5 انتصارات متتالية', goal: 5, getProgress: () => AppState.maxStreak || 0 },
+      { id: 'royal_legend', title: 'أسطورة الطاولة ♛', desc: 'اربح 15 مباراة إجمالاً', goal: 15, getProgress: () => AppState.wins || 0 }
+    ];
+
+    function ensureDailyQuestsFresh() {
+      const now = Date.now();
+      const dayMs = 24 * 60 * 60 * 1000;
+      const weekMs = 7 * dayMs;
+
+      // Weekly free Streak Shield replenishment
+      if (!AppState.lastWeeklyShieldAt || (now - AppState.lastWeeklyShieldAt) >= weekMs) {
+        if (AppState.streakShields < 1) AppState.streakShields = 1;
+        AppState.lastWeeklyShieldAt = now;
+      }
+
+      if (!AppState.dailyQuests || !AppState.dailyQuests.resetAt || now >= AppState.dailyQuests.resetAt) {
+        AppState.dailyQuests = {
+          resetAt: now + dayMs,
+          items: [
+            { id: 'play3', title: 'إحماء: العب 3 مباريات بأي نتيجة', progress: 0, goal: 3, xp: 60, tickets: 1, claimed: false },
+            { id: 'items3', title: 'تكتيك: استخدم 3 أدوات في المباريات', progress: 0, goal: 3, xp: 80, tickets: 1, claimed: false },
+            { id: 'winOrFriend', title: 'تحدي: فز بمباراة أو العب مع صديق', progress: 0, goal: 1, xp: 100, tickets: 2, claimed: false }
+          ]
+        };
+      }
+    }
+
+    function updateDailyQuestsProgress({ won, itemsUsed, hadHumanFriend }) {
+      ensureDailyQuestsFresh();
+      const list = AppState.dailyQuests.items || [];
+      list.forEach((q) => {
+        if (q.claimed) return;
+        if (q.id === 'play3') q.progress = Math.min(q.goal, q.progress + 1);
+        if (q.id === 'items3') q.progress = Math.min(q.goal, q.progress + (itemsUsed || 0));
+        if (q.id === 'winOrFriend' && (won || hadHumanFriend)) q.progress = q.goal;
+      });
+      updateQuestsReadyDot();
+    }
+
+    function updateQuestsReadyDot() {
+      const dot = document.getElementById('questsReadyDot');
+      if (!dot || !AppState.dailyQuests) return;
+      const hasClaimable = (AppState.dailyQuests.items || []).some(q => !q.claimed && q.progress >= q.goal);
+      if (hasClaimable) dot.classList.remove('hidden');
+      else dot.classList.add('hidden');
+    }
+
+    function openQuestsModal() {
+      ensureDailyQuestsFresh();
+      renderQuestsAndMasteryUI();
+      toggleModal('questsModal', true);
+    }
+
+    function renderQuestsAndMasteryUI() {
+      const qList = document.getElementById('dailyQuestsList');
+      const mList = document.getElementById('masteryTrackList');
+      const pitySum = document.getElementById('questsPitySummary');
+      if (pitySum) {
+        const pct = Math.min(100, 5 + (AppState.pityCounter || 0) * 2.5);
+        pitySum.textContent = `🎲 الحظ: ${pct.toFixed(1).replace('.0', '')}%`;
+      }
+
+      if (qList && AppState.dailyQuests) {
+        qList.innerHTML = '';
+        (AppState.dailyQuests.items || []).forEach((q) => {
+          const done = q.progress >= q.goal;
+          const pct = Math.min(100, Math.round((q.progress / q.goal) * 100));
+          const card = document.createElement('div');
+          card.className = 'p-2.5 rounded-2xl bg-black/45 border border-amber-500/25 space-y-1.5';
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-[11px] font-bold text-amber-100">${q.title}</div>
+              <span class="text-[10px] font-mono text-amber-300 shrink-0">${q.progress}/${q.goal}</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-black/70 overflow-hidden">
+              <div class="h-full bg-gradient-to-l from-amber-300 to-emerald-400" style="width:${pct}%"></div>
+            </div>
+            <div class="flex items-center justify-between pt-0.5">
+              <span class="text-[10px] text-emerald-300 font-bold">+${q.xp} XP • +${q.tickets} 🎟️</span>
+              ${q.claimed
+                ? '<span class="text-[10px] text-zinc-500 font-bold">تم الاستلام ✓</span>'
+                : (done
+                  ? `<button type="button" onclick="claimDailyQuest('${q.id}')" class="px-3 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-zinc-950 font-black text-[10px] cursor-pointer">استلام 🎁</button>`
+                  : '<span class="text-[10px] text-zinc-400">قيد التقدم</span>')}
+            </div>
+          `;
+          qList.appendChild(card);
+        });
+      }
+
+      if (mList) {
+        mList.innerHTML = '';
+        MASTERY_TRACK.forEach((m) => {
+          const prog = m.getProgress();
+          const unlocked = prog >= m.goal;
+          const equipped = AppState.equippedTitle === m.title;
+          const card = document.createElement('div');
+          card.className = `p-2.5 rounded-2xl border flex items-center justify-between gap-2 ${unlocked ? 'bg-emerald-950/35 border-emerald-500/45' : 'bg-black/40 border-zinc-800'}`;
+          card.innerHTML = `
+            <div class="min-w-0">
+              <div class="text-xs font-black ${unlocked ? 'text-amber-300' : 'text-zinc-300'}">${m.title}</div>
+              <div class="text-[10px] text-zinc-400">${m.desc} (${Math.min(prog, m.goal)}/${m.goal})</div>
+            </div>
+            <div class="shrink-0">
+              ${equipped
+                ? '<span class="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/50 text-amber-300 text-[10px] font-black">مُجهّز ✓</span>'
+                : (unlocked
+                  ? `<button type="button" onclick="equipMasteryTitle('${m.title}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-black cursor-pointer">تجهيز اللقب</button>`
+                  : '<span class="text-[10px] text-zinc-500 font-bold">مغلق 🔒</span>')}
+            </div>
+          `;
+          mList.appendChild(card);
+        });
+      }
+    }
+
+    function claimDailyQuest(questId) {
+      if (!AppState.dailyQuests) return;
+      const q = (AppState.dailyQuests.items || []).find(x => x.id === questId);
+      if (!q || q.claimed || q.progress < q.goal) return;
+      q.claimed = true;
+      AppState.tickets += q.tickets;
+      addPlayerXp(q.xp);
+      AudioEngine.win();
+      saveProfile(true);
+      updateTicketsAndStatsUI();
+      renderQuestsAndMasteryUI();
+    }
+
+    function equipMasteryTitle(title) {
+      AppState.equippedTitle = title;
+      AudioEngine.itemUse();
+      saveProfile(true);
+      updateTicketsAndStatsUI();
+      renderQuestsAndMasteryUI();
+    }
+
+    function initRoyalAmbientCanvas() {
+      const canvas = document.getElementById('royalFxCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0;
+      const motes = [];
+
+      function resize() {
+        w = canvas.width = canvas.offsetWidth || 430;
+        h = canvas.height = canvas.offsetHeight || 820;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      for (let i = 0; i < 28; i++) {
+        motes.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 1.8 + 0.5,
+          vx: (Math.random() - 0.5) * 0.22,
+          vy: -(Math.random() * 0.35 + 0.1),
+          alpha: Math.random() * 0.45 + 0.12,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+
+      function loop() {
+        ctx.clearRect(0, 0, w, h);
+        const spot = ctx.createRadialGradient(w * 0.5, h * 0.12, 10, w * 0.5, h * 0.45, Math.max(w, h) * 0.65);
+        spot.addColorStop(0, 'rgba(245, 215, 127, 0.11)');
+        spot.addColorStop(0.5, 'rgba(207, 163, 73, 0.03)');
+        spot.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = spot;
+        ctx.fillRect(0, 0, w, h);
+
+        for (const m of motes) {
+          m.phase += 0.018;
+          m.x += m.vx + Math.sin(m.phase) * 0.14;
+          m.y += m.vy;
+          if (m.y < -6) { m.y = h + 6; m.x = Math.random() * w; }
+          if (m.x < -6) m.x = w + 6;
+          if (m.x > w + 6) m.x = -6;
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(245, 222, 179, ${m.alpha * (0.6 + 0.4 * Math.sin(m.phase))})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    }
+
     // Initialize safely on load
     (function bootstrapApp() {
       loadProfile();
@@ -6796,6 +7348,7 @@
       updateProfileUI();
       updateTableActiveWeaponVisual();
       setupPlayerAvatarEmoteLongPress();
+      initRoyalAmbientCanvas();
       FirebaseService.init();
       initServerConnection();
     })();
