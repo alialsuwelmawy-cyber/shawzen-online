@@ -283,6 +283,48 @@
       background-color: rgba(12, 74, 110, 0.7) !important;
       box-shadow: 0 0 20px rgba(56, 189, 248, 0.85), inset 0 0 12px rgba(186, 230, 253, 0.5) !important;
     }
+
+    /* Royal Oval High-Table (Matching Reference Screenshot) */
+    .royal-oval-rim {
+      border-radius: 999px;
+      padding: 7px;
+      background: linear-gradient(145deg, #3b2314 0%, #1c0f08 50%, #2c180d 100%);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.9), 0 0 35px rgba(207, 163, 73, 0.2), inset 0 2px 3px rgba(255, 230, 170, 0.22);
+    }
+    .royal-oval-felt {
+      border-radius: 999px;
+      background: radial-gradient(ellipse at 50% 45%, #133125 0%, #0b1f17 65%, #06120d 100%);
+      border: 1.5px solid #cfa349;
+      box-shadow: inset 0 0 48px rgba(0, 0, 0, 0.88), inset 0 0 14px rgba(207, 163, 73, 0.18);
+    }
+    .royal-weapon-pedestal {
+      width: 146px;
+      height: 146px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.18) 0%, rgba(0, 0, 0, 0.45) 68%, transparent 74%);
+      border: 1px solid rgba(212, 175, 55, 0.26);
+      box-shadow: 0 0 32px rgba(0, 0, 0, 0.65);
+    }
+    .shell-pip-3d {
+      width: 11px;
+      height: 22px;
+      border-radius: 2px 2px 1.5px 1.5px;
+      background: linear-gradient(90deg, #1e1b24 0%, #3f3a4d 45%, #121016 100%);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      position: relative;
+      display: inline-block;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+    }
+    .shell-pip-3d::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: -0.5px;
+      right: -0.5px;
+      height: 7px;
+      background: linear-gradient(90deg, #78350f 0%, #f5d77f 45%, #451a03 100%);
+      border-radius: 0 0 1.5px 1.5px;
+    }
   </style>
 </head>
 <body>
@@ -333,65 +375,112 @@
       </svg>
     </div>
 
-    <!-- Top Status Bar (Royal High-Table) -->
-    <header class="px-3.5 pt-3 pb-2 flex items-center justify-between border-b border-amber-500/25 bg-[#07110d]/95 backdrop-blur-md z-30">
-      <div class="flex items-center gap-2">
+    <!-- Top Status Bar (Clean Royal High-Table) -->
+    <header class="px-4 pt-3 pb-2.5 flex items-center justify-between border-b border-amber-500/20 bg-[#07110d]/95 backdrop-blur-md z-30">
+      <div class="flex items-center gap-2.5">
         <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-400 via-amber-600 to-amber-900 flex items-center justify-center shadow-lg shadow-amber-900/40 border border-amber-300/50">
           <span class="text-base text-zinc-950 font-black">♛</span>
         </div>
         <div>
           <h1 class="font-royal text-base font-bold tracking-wide text-amber-100 leading-none">SHAWZEN <span class="text-amber-400">ONLINE</span></h1>
-          <p id="serverStatusText" class="text-[10px] text-amber-300/90 font-semibold mt-0.5">جاري الاتصال بالسيرفر...</p>
+          <p id="serverStatusText" class="text-[10px] text-amber-300/85 font-semibold mt-0.5">جاري الاتصال بالسيرفر...</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-1.5">
-        <button type="button" onclick="openQuestsModal()" class="relative flex items-center gap-1 bg-[#0c1c15] hover:bg-[#132b21] border border-amber-500/40 px-2 py-1 rounded-full transition cursor-pointer" title="المهام اليومية ومسار الإتقان">
-          <span class="text-xs">🏆</span>
-          <span class="text-[10px] font-extrabold text-amber-200">المهام</span>
-          <span id="questsReadyDot" class="hidden absolute -top-0.5 -left-0.5 w-2.5 h-2.5 rounded-full bg-red-500 border border-black animate-pulse"></span>
-        </button>
-
-        <button type="button" onclick="openArmoryModal('weapons')" class="flex items-center gap-1 bg-[#0c1c15] hover:bg-[#132b21] border border-amber-500/35 px-2 py-1 rounded-full transition cursor-pointer" title="مستودع الأسلحة والمظاهر">
-          <span class="text-xs">🎨</span>
-          <span class="text-[10px] font-extrabold text-amber-200">المظاهر</span>
-        </button>
-
-        <button type="button" onclick="openRewardModal('ticket')" class="flex items-center gap-1 bg-[#0c1c15] hover:bg-[#132b21] border border-amber-400/50 px-2 py-1 rounded-full transition cursor-pointer">
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="openRewardModal('ticket')" class="flex items-center gap-1.5 bg-[#0c1c15] hover:bg-[#132b21] border border-amber-400/45 px-2.5 py-1 rounded-full transition cursor-pointer">
           <span class="text-amber-400 text-xs">🎟️</span>
           <span id="ticketCount" class="text-xs font-extrabold text-amber-300">5</span>
           <span class="w-4 h-4 rounded-full bg-amber-400 text-zinc-950 text-[11px] font-black flex items-center justify-center">+</span>
         </button>
 
-        <button type="button" id="muteBtn" onclick="toggleMute()" class="w-7 h-7 rounded-full bg-[#0c1c15] border border-amber-500/30 flex items-center justify-center text-amber-200 hover:text-white transition cursor-pointer text-xs" title="كتم / تشغيل الصوت">
+        <button type="button" id="muteBtn" onclick="toggleMute()" class="w-8 h-8 rounded-full bg-[#0c1c15] border border-amber-500/30 flex items-center justify-center text-amber-200 hover:text-white transition cursor-pointer text-xs" title="كتم / تشغيل الصوت">
           🔊
         </button>
       </div>
     </header>
 
-    <!-- ==================== SCREEN 1: MAIN MENU ==================== -->
-    <main id="screen-menu" class="flex-1 flex flex-col justify-between p-4 overflow-y-auto">
-      <!-- Hero Banner (Royal High-Table VIP) -->
-      <div class="relative rounded-3xl overflow-hidden border border-amber-500/35 bg-gradient-to-b from-[#133125] via-[#0b1f17] to-[#06100c] p-3.5 text-center shadow-2xl">
-        <div class="absolute -top-12 -right-12 w-36 h-36 bg-amber-500/15 rounded-full blur-2xl pointer-events-none"></div>
-        <div class="absolute -bottom-12 -left-12 w-36 h-36 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none"></div>
-
-        <span id="onlineStatusBadge" class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-black/40 border border-amber-500/35 text-amber-300 text-[10px] font-bold mb-1.5">
+    <!-- ==================== SCREEN 1: CLEAN ROYAL MAIN MENU ==================== -->
+    <main id="screen-menu" class="flex-1 flex flex-col items-center justify-between px-5 py-6 overflow-y-auto relative z-10">
+      <!-- Top Title & Status -->
+      <div class="text-center space-y-1.5 mt-1">
+        <span id="onlineStatusBadge" class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-black/45 border border-amber-500/35 text-amber-300 text-[10px] font-bold">
           <span id="onlineStatusDot" class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
-          <span id="onlineStatusLabel">الطاولة الملكية • 5 أسلحة • 6 مظاهر • 10 أدوات</span>
+          <span id="onlineStatusLabel">الطاولة الملكية • أونلاين</span>
         </span>
+        <h2 class="font-royal text-3xl font-bold text-amber-100 tracking-wide drop-shadow-[0_2px_12px_rgba(212,175,55,0.28)]">الطاولة الملكية</h2>
+        <p class="text-[11px] text-amber-100/65 font-medium">العب .. تواصل .. استمتع</p>
+      </div>
 
-        <h2 class="font-royal text-2xl font-bold text-amber-100 leading-tight">الطاولة الملكية للتحدي</h2>
+      <!-- Centerpiece: Equipped Weapon Showcase on Royal Pedestal -->
+      <div class="relative flex flex-col items-center justify-center my-3 w-full">
+        <div class="royal-oval-rim w-full max-w-[320px] h-[175px] flex items-center justify-center">
+          <div class="royal-oval-felt w-full h-full relative flex flex-col items-center justify-center overflow-hidden">
+            <div class="royal-weapon-pedestal flex items-center justify-center">
+              <div id="menuWeaponPreviewStage" class="w-48 h-20 flex items-center justify-center"></div>
+            </div>
+            <div class="absolute bottom-2.5 px-3 py-0.5 rounded-full bg-black/55 border border-amber-500/35 text-[10px] font-bold text-amber-200">
+              <span id="menuEquippedBadge">شوتكن • الفولاذ الكلاسيكي</span>
+            </div>
+          </div>
+        </div>
 
-        <!-- Level & XP Progress Bar + Streak Shield -->
-        <div class="mt-2 p-2 rounded-2xl bg-black/45 border border-amber-500/25 text-right">
+        <!-- Anti-Tilt Notice (Only appears if triggered) -->
+        <div id="antiTiltMenuBanner" class="hidden mt-3 w-full max-w-[320px] p-2.5 rounded-2xl bg-amber-500/15 border border-amber-400/50 text-[10px] font-bold text-amber-200 text-center">
+          ⚡ مهمة تعويضية نشطة: استخدم أداتين في مباراتك القادمة لربح <b class="text-emerald-300">+70 XP</b>!
+        </div>
+      </div>
+
+      <!-- Primary Single Play CTA + Subtle Utility Links -->
+      <div class="w-full max-w-[320px] space-y-3 mb-1">
+        <button type="button" onclick="openPlayModesModal()" class="btn-3d btn-royal-gold w-full py-4 px-5 rounded-2xl flex items-center justify-center gap-3 text-base font-black tracking-wide">
+          <span class="text-xl">♛</span>
+          <span>العب الآن</span>
+          <span class="text-lg">◀</span>
+        </button>
+
+        <div class="flex items-center justify-center gap-2.5">
+          <button type="button" onclick="toggleModal('rulesModal', true)" class="flex-1 py-2 px-3 rounded-xl bg-[#0c1c15]/90 hover:bg-[#132b21] border border-amber-500/25 text-[11px] font-bold text-amber-200/90 transition cursor-pointer">
+            📖 شرح القوانين والأدوات
+          </button>
+          <button type="button" onclick="openRewardModal('ticket')" class="py-2 px-3 rounded-xl bg-[#0c1c15]/90 hover:bg-[#132b21] border border-amber-500/25 text-[11px] font-bold text-amber-300 transition cursor-pointer">
+            🎬 +3 🎟️
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== SCREEN 1B: PERSONAL PROFILE, STATS & FRIENDS ==================== -->
+    <section id="screen-profile" class="hidden flex-1 flex flex-col p-4 overflow-y-auto space-y-3 relative z-10">
+      <!-- Profile Summary & Google Card -->
+      <div class="rounded-3xl royal-panel p-4 shadow-xl space-y-3">
+        <div class="flex items-center justify-between gap-2.5">
+          <div class="flex items-center gap-3 min-w-0">
+            <div id="profileHeaderAvatar" class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-400/50 flex items-center justify-center text-2xl shrink-0">
+              😎
+            </div>
+            <div class="min-w-0 text-right">
+              <div class="flex items-center gap-1.5">
+                <span id="profileHeaderName" class="text-sm font-black text-amber-50 truncate">لاعب</span>
+                <span id="profileHeaderBadge" class="px-2 py-0.5 rounded-full bg-zinc-800 border border-zinc-700 text-zinc-400 text-[9px] font-bold shrink-0">ضيف</span>
+              </div>
+              <div id="profileHeaderBio" class="text-[11px] text-amber-200/70 truncate mt-0.5">جاهز للتحدي 🔥</div>
+            </div>
+          </div>
+          <button type="button" id="profileGoogleActionBtn" onclick="signInWithGoogle()" class="px-3 py-2 rounded-xl bg-white hover:bg-zinc-200 text-zinc-950 font-black text-[11px] shrink-0 cursor-pointer transition shadow">
+            ربط Google
+          </button>
+        </div>
+
+        <!-- Level, XP & Streak Shield -->
+        <div class="p-2.5 rounded-2xl bg-black/45 border border-amber-500/25 text-right">
           <div class="flex items-center justify-between text-[10px] font-bold mb-1">
             <div class="flex items-center gap-1.5">
               <span id="menuLevelBadge" class="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-300 font-black">المستوى 1</span>
               <span id="menuPlayerTitle" class="text-emerald-300/90 text-[9px] font-bold">منافس جديد</span>
             </div>
             <div class="flex items-center gap-2">
-              <span id="menuStreakShieldPill" class="px-1.5 py-0.5 rounded-full bg-sky-500/15 border border-sky-400/40 text-sky-300 text-[9px] font-bold" title="يحمي سلسلتك من الانقطاع عند الخسارة">🛡️ درع السلسلة: 1</span>
+              <span id="menuStreakShieldPill" class="px-1.5 py-0.5 rounded-full bg-sky-500/15 border border-sky-400/40 text-sky-300 text-[9px] font-bold">🛡️ درع السلسلة: 1</span>
               <span id="menuXpText" class="font-mono text-amber-200/90 text-[10px]">0 / 100 XP</span>
             </div>
           </div>
@@ -400,172 +489,32 @@
           </div>
         </div>
 
-        <!-- Anti-Tilt Compensation Quest Banner (Hidden unless triggered) -->
-        <div id="antiTiltMenuBanner" class="hidden mt-2 p-2 rounded-xl bg-amber-500/15 border border-amber-400/50 text-[10px] font-bold text-amber-200 flex items-center justify-between gap-2">
-          <span>⚡ مهمة تعويضية نشطة: استخدم أداتين في مباراتك القادمة لربح <b class="text-emerald-300">+70 XP</b>!</span>
-        </div>
-
-        <!-- Current Equipped Loadout Pill -->
-        <div class="mt-2 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/45 border border-amber-500/30">
-          <span class="text-[10px] text-amber-200/70 font-bold">تجهيزك الحالي:</span>
-          <span id="menuEquippedBadge" class="text-[11px] font-black text-amber-300">شوتكن • الفولاذ الكلاسيكي</span>
-        </div>
-
-        <!-- Career Stats Bar -->
-        <div class="mt-2.5 grid grid-cols-4 gap-1.5 bg-zinc-900/90 border border-zinc-800 p-2 rounded-2xl">
+        <!-- Career Match Stats (Moved from Main Menu to Profile) -->
+        <div class="grid grid-cols-4 gap-1.5 bg-black/45 border border-amber-500/25 p-2.5 rounded-2xl">
           <div class="text-center">
             <div id="statMenuWins" class="text-sm font-black text-emerald-400">0</div>
-            <div class="text-[9px] text-zinc-400 font-bold">الانتصارات</div>
+            <div class="text-[9px] text-amber-100/65 font-bold">الانتصارات</div>
           </div>
-          <div class="text-center border-r border-zinc-800">
+          <div class="text-center border-r border-amber-500/20">
             <div id="statMenuMatches" class="text-sm font-black text-white">0</div>
-            <div class="text-[9px] text-zinc-400 font-bold">المباريات</div>
+            <div class="text-[9px] text-amber-100/65 font-bold">المباريات</div>
           </div>
-          <div class="text-center border-r border-zinc-800">
+          <div class="text-center border-r border-amber-500/20">
             <div id="statMenuWinRate" class="text-sm font-black text-amber-400">0%</div>
-            <div class="text-[9px] text-zinc-400 font-bold">نسبة الفوز</div>
+            <div class="text-[9px] text-amber-100/65 font-bold">نسبة الفوز</div>
           </div>
-          <div class="text-center border-r border-zinc-800">
+          <div class="text-center border-r border-amber-500/20">
             <div id="statMenuStreak" class="text-sm font-black text-orange-400">0 🔥</div>
-            <div class="text-[9px] text-zinc-400 font-bold">التسلسل</div>
+            <div class="text-[9px] text-amber-100/65 font-bold">التسلسل</div>
           </div>
         </div>
 
-        <!-- Mini Visual Shells -->
-        <div class="mt-2.5 flex items-center justify-center gap-2.5">
-          <div class="flex items-center gap-1.5 bg-zinc-900/90 border border-red-500/35 px-2.5 py-1 rounded-xl">
-            <svg viewBox="0 0 24 44" class="w-3.5 h-6 drop-shadow-[0_0_6px_rgba(239,68,68,0.6)]">
-              <defs>
-                <linearGradient id="miniLiveHull" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stop-color="#991b1b"/><stop offset="40%" stop-color="#ef4444"/><stop offset="100%" stop-color="#7f1d1d"/>
-                </linearGradient>
-                <linearGradient id="miniBrass" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stop-color="#b45309"/><stop offset="45%" stop-color="#fde047"/><stop offset="100%" stop-color="#78350f"/>
-                </linearGradient>
-              </defs>
-              <rect x="4" y="2" width="16" height="29" rx="3" fill="url(#miniLiveHull)" stroke="#fca5a5" stroke-width="0.8"/>
-              <line x1="4" y1="9" x2="20" y2="9" stroke="#7f1d1d" stroke-width="1"/>
-              <line x1="4" y1="15" x2="20" y2="15" stroke="#7f1d1d" stroke-width="1"/>
-              <rect x="3" y="31" width="18" height="10" rx="1.5" fill="url(#miniBrass)" stroke="#fef08a" stroke-width="0.6"/>
-              <rect x="2" y="40" width="20" height="2.5" rx="1" fill="#eab308"/>
-            </svg>
-            <span class="text-[11px] font-extrabold text-red-300">رصاصة حية</span>
-          </div>
-          <div class="flex items-center gap-1.5 bg-zinc-900/90 border border-sky-500/35 px-2.5 py-1 rounded-xl">
-            <svg viewBox="0 0 24 44" class="w-3.5 h-6 drop-shadow-[0_0_6px_rgba(56,189,248,0.5)]">
-              <defs>
-                <linearGradient id="miniBlankHull" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stop-color="#0369a1"/><stop offset="45%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#0c4a6e"/>
-                </linearGradient>
-                <linearGradient id="miniSteel" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stop-color="#52525b"/><stop offset="45%" stop-color="#e4e4e7"/><stop offset="100%" stop-color="#3f3f46"/>
-                </linearGradient>
-              </defs>
-              <rect x="4" y="2" width="16" height="29" rx="3" fill="url(#miniBlankHull)" fill-opacity="0.85" stroke="#bae6fd" stroke-width="0.8"/>
-              <circle cx="12" cy="16" r="3" fill="none" stroke="#e0f2fe" stroke-width="1" stroke-dasharray="2 1"/>
-              <rect x="3" y="31" width="18" height="10" rx="1.5" fill="url(#miniSteel)" stroke="#f4f4f5" stroke-width="0.6"/>
-              <rect x="2" y="40" width="20" height="2.5" rx="1" fill="#a1a1aa"/>
-            </svg>
-            <span class="text-[11px] font-bold text-sky-300">رصاصة فارغة</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Primary Game Modes -->
-      <div class="space-y-2 my-2">
-        <button type="button" onclick="startQuickMatch()" class="btn-3d btn-royal-gold w-full rounded-2xl p-3.5 flex items-center justify-between text-right">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-black/20 flex items-center justify-center text-xl">♛</div>
-            <div>
-              <div class="text-sm font-black text-zinc-950">العب الآن (مطابقة فورية)</div>
-              <div class="text-[10px] text-zinc-900/80 font-bold">دخول سريع إلى الطاولة الملكية • مجاني</div>
-            </div>
-          </div>
-          <span class="text-zinc-950 text-base font-black">←</span>
-        </button>
-
-        <div class="grid grid-cols-2 gap-2.5">
-          <button type="button" onclick="openCreateRoom()" class="btn-3d rounded-2xl bg-zinc-900 hover:bg-zinc-800/90 border border-zinc-700/80 p-3 text-right flex flex-col justify-between">
-            <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-lg mb-1.5">🔑</div>
-            <div>
-              <div class="text-xs font-extrabold text-white">إنشاء غرفة خاصة</div>
-              <div class="text-[10px] text-zinc-400 mt-0.5">كود دعوة + تحكم بالمؤقت</div>
-            </div>
-          </button>
-
-          <button type="button" onclick="openJoinRoom()" class="btn-3d rounded-2xl bg-zinc-900 hover:bg-zinc-800/90 border border-zinc-700/80 p-3 text-right flex flex-col justify-between">
-            <div class="w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-lg mb-1.5">📲</div>
-            <div>
-              <div class="text-xs font-extrabold text-white">انضمام بكود</div>
-              <div class="text-[10px] text-zinc-400 mt-0.5">أدخل رمز غرفة صديقك</div>
-            </div>
-          </button>
-        </div>
-
-        <button type="button" onclick="openBotSetupModal()" class="btn-3d w-full rounded-2xl bg-zinc-900/90 hover:bg-zinc-800 border border-emerald-500/30 p-3 flex items-center justify-between text-right">
-          <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 flex items-center justify-center text-lg">🤖</div>
-            <div>
-              <div class="text-sm font-extrabold text-emerald-300">اللعب ضد بوت</div>
-              <div class="text-[10px] text-zinc-400">اختر من 1 إلى 5 بوتات بأسلحة ومظاهر متنوعة • مجاني</div>
-            </div>
-          </div>
-          <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">مجاني</span>
-        </button>
-      </div>
-
-      <!-- Monetization & Rules Footer -->
-      <div class="space-y-2">
-        <button type="button" onclick="openRewardModal('ticket')" class="w-full rounded-2xl bg-gradient-to-l from-amber-500/15 via-zinc-900 to-zinc-900 border border-amber-500/30 p-2.5 flex items-center justify-between hover:border-amber-400/60 transition cursor-pointer">
-          <div class="flex items-center gap-2.5 text-right">
-            <span class="text-lg">🎬</span>
-            <div>
-              <div class="text-xs font-extrabold text-amber-300">شاهد إعلان واحصل على +3 تذاكر</div>
-              <div class="text-[10px] text-zinc-400">مكافأة فورية لفتح الأسلحة الخمسة والمظاهر الحضارية</div>
-            </div>
-          </div>
-          <span class="px-3 py-1 rounded-xl bg-amber-500 text-zinc-950 text-xs font-black">شاهد</span>
-        </button>
-
-        <div class="flex gap-2">
-          <button type="button" onclick="toggleModal('rulesModal', true)" class="flex-1 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-[11px] font-bold text-zinc-300 hover:text-white transition cursor-pointer">
-            📖 شرح الأدوات العشر
-          </button>
-          <button type="button" onclick="openArmoryModal('weapons')" class="flex-1 py-2 rounded-xl bg-zinc-900 border border-purple-500/40 text-[11px] font-bold text-purple-300 hover:text-purple-200 transition cursor-pointer">
-            🔫 الأسلحة والمظاهر
-          </button>
-        </div>
-      </div>
-    </main>
-
-    <!-- ==================== SCREEN 1B: PERSONAL PROFILE & FRIENDS ==================== -->
-    <section id="screen-profile" class="hidden flex-1 flex flex-col p-4 overflow-y-auto space-y-3">
-      <!-- Profile Summary & Google Card -->
-      <div class="rounded-3xl bg-zinc-900/95 border border-zinc-800 p-4 shadow-xl space-y-3">
-        <div class="flex items-center justify-between gap-2.5">
-          <div class="flex items-center gap-3 min-w-0">
-            <div id="profileHeaderAvatar" class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-2xl shrink-0">
-              😎
-            </div>
-            <div class="min-w-0 text-right">
-              <div class="flex items-center gap-1.5">
-                <span id="profileHeaderName" class="text-sm font-black text-white truncate">لاعب</span>
-                <span id="profileHeaderBadge" class="px-2 py-0.5 rounded-full bg-zinc-800 border border-zinc-700 text-zinc-400 text-[9px] font-bold shrink-0">ضيف</span>
-              </div>
-              <div id="profileHeaderBio" class="text-[11px] text-zinc-400 truncate mt-0.5">جاهز للتحدي 🔥</div>
-            </div>
-          </div>
-          <button type="button" id="profileGoogleActionBtn" onclick="signInWithGoogle()" class="px-3 py-2 rounded-xl bg-white hover:bg-zinc-200 text-zinc-950 font-black text-[11px] shrink-0 cursor-pointer transition shadow">
-            ربط Google
-          </button>
-        </div>
-
-        <div class="pt-2.5 border-t border-zinc-800/90 flex items-center justify-between gap-2">
+        <div class="pt-2 border-t border-amber-500/20 flex items-center justify-between gap-2">
           <div class="text-right min-w-0">
             <div id="profileGoogleStatusTitle" class="text-[10px] font-bold text-amber-300">حساب ضيف (محلي فقط)</div>
             <div id="profileGoogleEmail" class="text-[10px] text-zinc-400 truncate">اربط حسابك بـ Google للحصول على معرّف (ID) وإضافة أصدقاء</div>
           </div>
-          <div id="profileFriendIdBox" class="hidden items-center gap-1.5 bg-zinc-950 border border-emerald-500/40 px-2.5 py-1 rounded-xl shrink-0">
+          <div id="profileFriendIdBox" class="hidden items-center gap-1.5 bg-black/55 border border-emerald-500/40 px-2.5 py-1 rounded-xl shrink-0">
             <span class="text-[9px] text-zinc-400 font-bold">ID:</span>
             <span id="profileFriendIdText" class="text-xs font-mono font-black text-emerald-400 tracking-wider">------</span>
             <button type="button" onclick="copyMyFriendId()" class="text-[11px] text-zinc-300 hover:text-white cursor-pointer" title="نسخ المعرّف">📋</button>
@@ -575,44 +524,43 @@
       </div>
 
       <!-- Sub-Tabs inside Personal Section: Edit Profile vs Friends -->
-      <div class="grid grid-cols-2 gap-1.5 bg-zinc-950 p-1 rounded-2xl border border-zinc-800">
-        <button type="button" id="profileSubTabEdit" onclick="switchProfileSubTab('edit')" class="py-2 rounded-xl bg-emerald-600 text-white font-black text-xs transition cursor-pointer">
+      <div class="grid grid-cols-2 gap-1.5 bg-black/50 p-1 rounded-2xl border border-amber-500/25">
+        <button type="button" id="profileSubTabEdit" onclick="switchProfileSubTab('edit')" class="py-2 rounded-xl bg-amber-500 text-zinc-950 font-black text-xs transition cursor-pointer">
           ✏️ تعديل البروفايل
         </button>
-        <button type="button" id="profileSubTabFriends" onclick="switchProfileSubTab('friends')" class="relative py-2 rounded-xl bg-transparent text-zinc-400 hover:text-white font-bold text-xs transition cursor-pointer flex items-center justify-center gap-1.5">
+        <button type="button" id="profileSubTabFriends" onclick="switchProfileSubTab('friends')" class="relative py-2 rounded-xl bg-transparent text-amber-100/70 hover:text-white font-bold text-xs transition cursor-pointer flex items-center justify-center gap-1.5">
           <span>👥 الأصدقاء</span>
           <span id="profileSubTabReqBadge" class="hidden min-w-[16px] h-4 px-1 rounded-full bg-red-600 text-white text-[9px] font-black flex items-center justify-center">0</span>
         </button>
       </div>
 
       <!-- SUB-TAB 1: EDIT PROFILE -->
-      <div id="profilePanelEdit" class="rounded-3xl bg-zinc-900/80 border border-zinc-800 p-4 space-y-3 text-right">
+      <div id="profilePanelEdit" class="rounded-3xl royal-panel p-4 space-y-3 text-right">
         <div>
-          <label class="block text-[11px] font-bold text-zinc-300 mb-1">الاسم المستعار (يظهر في القسم الشخصي والغرف):</label>
+          <label class="block text-[11px] font-bold text-amber-100/80 mb-1">الاسم المستعار:</label>
           <input id="profileNameInput" type="text" maxlength="14" placeholder="اكتب اسمك هنا..."
-            class="w-full px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-xs font-bold text-white focus:outline-none focus:border-emerald-500" />
+            class="w-full px-3 py-2.5 rounded-xl bg-black/55 border border-amber-500/30 text-xs font-bold text-white focus:outline-none focus:border-amber-400" />
         </div>
 
         <div>
-          <label class="block text-[11px] font-bold text-zinc-300 mb-1">النبذة الشخصية:</label>
+          <label class="block text-[11px] font-bold text-amber-100/80 mb-1">النبذة الشخصية:</label>
           <input id="profileBioInput" type="text" maxlength="40" placeholder="مثال: جاهز للتحدي 🔥"
-            class="w-full px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500" />
+            class="w-full px-3 py-2.5 rounded-xl bg-black/55 border border-amber-500/30 text-xs text-zinc-200 focus:outline-none focus:border-amber-400" />
         </div>
 
         <div>
-          <label class="block text-[11px] font-bold text-zinc-300 mb-1.5">اختر صورتك الرمزية (Avatar):</label>
+          <label class="block text-[11px] font-bold text-amber-100/80 mb-1.5">اختر صورتك الرمزية (Avatar):</label>
           <div id="profileAvatarGrid" class="grid grid-cols-6 gap-1.5"></div>
         </div>
 
-        <button type="button" onclick="saveProfileEdits()" class="btn-3d w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs">
+        <button type="button" onclick="saveProfileEdits()" class="btn-3d btn-royal-gold w-full py-3 rounded-xl font-black text-xs">
           حفظ التعديلات ✓
         </button>
       </div>
 
       <!-- SUB-TAB 2: FRIENDS & REQUESTS -->
       <div id="profilePanelFriends" class="hidden space-y-3 text-right">
-        <!-- Guest Lock Notice -->
-        <div id="friendsGuestNotice" class="rounded-3xl bg-zinc-900/90 border border-amber-500/30 p-4 text-center space-y-2.5">
+        <div id="friendsGuestNotice" class="rounded-3xl royal-panel p-4 text-center space-y-2.5">
           <div class="text-3xl">🔐</div>
           <div class="text-xs font-black text-white">ميزة الأصدقاء تتطلب ربط حساب Google</div>
           <p class="text-[11px] text-zinc-400">سجّل الدخول بحساب Google لتحصل على ID خاص بك وتتمكن من إضافة أصدقائك ودعوتهم للغرف بضغطة زر.</p>
@@ -621,29 +569,25 @@
           </button>
         </div>
 
-        <!-- Authenticated Friends Content -->
         <div id="friendsAuthContent" class="hidden space-y-3">
-          <!-- Add Friend by ID -->
-          <div class="rounded-2xl bg-zinc-900/90 border border-zinc-800 p-3 space-y-2">
+          <div class="rounded-2xl royal-panel p-3 space-y-2">
             <div class="text-[11px] font-black text-amber-300">➕ إضافة صديق عبر المعرّف (ID)</div>
             <div class="flex items-center gap-2">
               <input id="addFriendIdInput" type="text" maxlength="12" placeholder="أدخل ID الصديق (مثال: A7K9M2)" onkeydown="if(event.key==='Enter') sendFriendRequestById()"
-                class="flex-1 px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 font-mono uppercase text-xs font-bold text-amber-300 focus:outline-none focus:border-amber-500" />
-              <button type="button" id="sendFriendReqBtn" onclick="sendFriendRequestById()" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-black text-xs cursor-pointer shrink-0 transition">
+                class="flex-1 px-3 py-2 rounded-xl bg-black/55 border border-amber-500/30 font-mono uppercase text-xs font-bold text-amber-300 focus:outline-none focus:border-amber-400" />
+              <button type="button" id="sendFriendReqBtn" onclick="sendFriendRequestById()" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-black text-xs cursor-pointer shrink-0 transition">
                 إرسال
               </button>
             </div>
             <div id="addFriendFeedback" class="text-[10px] font-bold h-3.5"></div>
           </div>
 
-          <!-- Incoming Friend Requests -->
-          <div id="incomingRequestsCard" class="hidden rounded-2xl bg-zinc-900/90 border border-emerald-500/35 p-3 space-y-2">
+          <div id="incomingRequestsCard" class="hidden rounded-2xl royal-panel border-emerald-500/40 p-3 space-y-2">
             <div class="text-[11px] font-black text-emerald-300">📩 طلبات الصداقة الواردة (<span id="incomingRequestsCount">0</span>)</div>
             <div id="incomingRequestsList" class="space-y-1.5"></div>
           </div>
 
-          <!-- Friends List -->
-          <div class="rounded-2xl bg-zinc-900/90 border border-zinc-800 p-3 space-y-2">
+          <div class="rounded-2xl royal-panel p-3 space-y-2">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-black text-white">👥 قائمة أصدقائك (<span id="friendsListCount">0</span>)</span>
               <button type="button" onclick="refreshOnlineFriendsStatus()" class="text-[10px] text-emerald-400 hover:text-emerald-300 font-bold cursor-pointer">تحديث 🔄</button>
@@ -745,167 +689,242 @@
       </div>
     </section>
 
-    <!-- ==================== SCREEN 3: ACTIVE GAMEPLAY (UP TO 6 PLAYERS) ==================== -->
-    <section id="screen-game" class="hidden flex-1 flex flex-col justify-between p-2.5 relative overflow-hidden">
+    <!-- ==================== SCREEN 3: ROYAL HIGH-TABLE GAMEPLAY ==================== -->
+    <section id="screen-game" class="hidden flex-1 flex flex-col justify-between p-2.5 relative overflow-hidden z-10">
 
-      <!-- TOP BAR: ALL OPPONENTS GRID (UP TO 5 OPPONENTS) -->
-      <div class="tactical-card rounded-2xl p-2 border border-zinc-800/90 z-20">
-        <div class="flex items-center justify-between mb-1.5 px-1">
-          <span class="text-[10px] font-bold text-zinc-400">الخصوم (انقر لاختيار الهدف 🎯):</span>
-          <div class="flex items-center gap-2">
-            <div id="turnTimerBox" class="px-2 py-0.5 rounded-lg bg-zinc-950 border border-zinc-700 flex items-center gap-1">
-              <span class="text-[10px]">⏱️</span>
-              <span id="turnTimerDisplay" class="text-[11px] font-mono font-black text-emerald-400">30s</span>
-            </div>
-            <div class="text-[10px] font-bold text-zinc-400">
-              جولة <span id="roundNumberDisplay" class="text-xs font-black text-amber-400">1</span>
-            </div>
+      <!-- TOP BAR: CIRCULAR TIMER | 3D SHELL CHAMBER RACK | LEAVE & +ITEM -->
+      <div class="flex items-center justify-between gap-1.5 z-20">
+        <!-- Circular Countdown Timer + Round -->
+        <div id="turnTimerBox" class="royal-panel px-2 py-1 rounded-2xl flex items-center gap-1.5">
+          <div class="relative w-8 h-8 flex items-center justify-center">
+            <svg class="w-8 h-8 -rotate-90" viewBox="0 0 40 40">
+              <circle cx="20" cy="20" r="16" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="3"/>
+              <circle id="turnTimerArc" cx="20" cy="20" r="16" fill="none" stroke="#f5d77f" stroke-width="3"
+                stroke-dasharray="100.5" stroke-dashoffset="0" stroke-linecap="round" style="transition: stroke-dashoffset 0.9s linear, stroke 0.3s ease;"/>
+            </svg>
+            <span id="turnTimerDisplay" class="absolute text-[10px] font-mono font-black text-amber-200">30s</span>
+          </div>
+          <div class="text-right leading-tight">
+            <div class="text-[9px] text-amber-200/70 font-bold">جولة <span id="roundNumberDisplay" class="text-amber-300 font-black">1</span></div>
+            <div id="playerTurnIndicator" class="text-[9px] font-black text-emerald-400">دورك ●</div>
           </div>
         </div>
 
-        <!-- Opponents Cards Container -->
+        <!-- Physical 3D Shell Chamber Rack (Center) -->
+        <div class="royal-panel px-2.5 py-1 rounded-2xl flex flex-col items-center">
+          <div class="flex items-center gap-1.5 text-[9px] font-bold text-amber-200">
+            <span class="font-royal text-[11px] text-amber-300">مخزن الجولة</span>
+            <span class="opacity-30">|</span>
+            <span>الذخيرة: <b id="remainingShellsCount" class="text-white">5</b></span>
+          </div>
+          <div id="shellsVisualPips" class="flex items-center justify-center gap-1 mt-0.5 px-1.5 py-0.5 rounded-lg bg-black/50 border border-amber-500/20 min-h-[26px]"></div>
+        </div>
+
+        <!-- Quick Controls: +Item & Leave -->
+        <div class="flex flex-col items-end gap-1">
+          <button type="button" onclick="confirmLeaveGame()" class="px-2 py-1 rounded-xl bg-black/60 hover:bg-red-950/70 border border-amber-500/25 text-[10px] font-bold text-amber-200/80 hover:text-red-300 transition cursor-pointer">
+            انسحاب 🏳️
+          </button>
+          <button type="button" id="inGameAdItemBtn" onclick="openRewardModal('item')" class="flex items-center gap-1 bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/45 px-2 py-0.5 rounded-full transition cursor-pointer">
+            <span class="text-[10px]">🎁</span>
+            <span class="text-[9px] font-bold text-amber-200">+أداة</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- OPPONENTS ROW (LUXURY DARK CARDS WITH RUBY HEARTS) -->
+      <div class="mt-1.5 z-20">
         <div id="opponentsGridContainer" class="grid grid-cols-3 gap-1.5"></div>
       </div>
 
-      <!-- CENTER ARENA: TABLE, SHELLS COUNTER & DYNAMIC WEAPON STAGE -->
-      <div id="arenaContainer" class="table-felt flex-1 my-2 rounded-3xl relative flex flex-col items-center justify-between p-2.5 overflow-hidden">
-
-        <div class="w-full flex items-center justify-between gap-2 z-10">
-          <!-- Remaining Shells Counter with Visual Bar -->
-          <div class="flex items-center gap-1.5 bg-zinc-950/90 border border-zinc-800 px-2.5 py-1 rounded-full">
-            <span class="text-[10px] text-zinc-400 font-bold">الذخيرة:</span>
-            <span id="remainingShellsCount" class="text-xs font-black text-white">5</span>
-            <div id="shellsVisualPips" class="flex items-center gap-0.5 mr-1"></div>
-          </div>
-
-          <div id="doubleDamageBadge" class="hidden items-center gap-1 bg-red-600/20 border border-red-500 px-2 py-0.5 rounded-full animate-pulse">
-            <span class="text-[11px]">🪚</span>
-            <span class="text-[10px] font-black text-red-400">ضرر x2</span>
-          </div>
-
-          <button type="button" id="inGameAdItemBtn" onclick="openRewardModal('item')" class="flex items-center gap-1 bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 px-2 py-1 rounded-full transition cursor-pointer">
-            <span class="text-[11px]">🎁</span>
-            <span class="text-[10px] font-bold text-amber-300">+أداة</span>
-          </button>
-        </div>
-
-        <!-- Status / Bot Notice Banner (Stays >= 360ms per bot action) -->
-        <div id="actionBanner" class="w-full text-center py-1.5 px-2.5 rounded-xl bg-zinc-900/90 border border-zinc-700/70 text-[11px] font-bold text-zinc-200 z-10 shadow-md">
-          جاري تجهيز السلاح...
-        </div>
-
-        <!-- CENTER DYNAMIC WEAPON SVG STAGE -->
-        <div id="shotgunStage" class="relative w-full flex-1 flex items-center justify-center my-0.5">
-          <!-- Active Turn Weapon & Skin Badge + Selected Target -->
-          <div class="absolute top-0 flex flex-col items-center gap-1 z-20">
-            <div id="activeWeaponOwnerBadge" class="px-2.5 py-0.5 rounded-full bg-purple-950/90 border border-purple-500/45 text-[10px] font-black text-purple-200 shadow">
-              سلاحك: شوتكن • الفولاذ الكلاسيكي
+      <!-- CENTER OVAL ROYAL HIGH-TABLE & ROTATING WEAPON PEDESTAL -->
+      <div id="arenaContainer" class="flex-1 my-1.5 flex flex-col items-center justify-center relative">
+        <div class="royal-oval-rim w-full h-full min-h-[165px] max-h-[235px] flex items-center justify-center">
+          <div class="royal-oval-felt w-full h-full relative flex flex-col items-center justify-between p-2.5 overflow-hidden">
+            <!-- Top Badges inside Felt -->
+            <div class="w-full flex items-center justify-between z-10 px-2">
+              <div id="activeWeaponOwnerBadge" class="px-2 py-0.5 rounded-full bg-black/55 border border-amber-500/35 text-[9px] font-bold text-amber-200">
+                شوتكن • كلاسيكي
+              </div>
+              <div id="doubleDamageBadge" class="hidden items-center gap-1 bg-red-600/25 border border-red-500 px-2 py-0.5 rounded-full animate-pulse">
+                <span class="text-[10px]">🪚</span>
+                <span class="text-[9px] font-black text-red-300">ضرر x2</span>
+              </div>
+              <div id="selectedTargetLabel" class="px-2 py-0.5 rounded-full bg-red-950/75 border border-red-500/45 text-[9px] font-extrabold text-red-200">
+                الهدف: الخصم 🎯
+              </div>
             </div>
-            <div id="selectedTargetLabel" class="px-2.5 py-0.5 rounded-full bg-red-500/15 border border-red-500/30 text-[10px] font-extrabold text-red-300">
-              الهدف المحدد: الخصم 🎯
+
+            <!-- Floating Damage / Heal Indicator -->
+            <div id="floatingHpIndicator" class="hidden absolute z-30 pointer-events-none left-1/2 top-1/2 px-3 py-1 rounded-full font-black text-sm shadow-xl border"></div>
+
+            <!-- Ejected Shell Visual -->
+            <div id="ejectedShellVisual" class="hidden absolute z-20 pointer-events-none">
+              <div id="ejectedShellBody" class="w-6 h-11"></div>
+            </div>
+
+            <!-- Central Pedestal & Weapon -->
+            <div id="shotgunStage" class="relative flex-1 w-full flex items-center justify-center">
+              <div class="royal-weapon-pedestal flex items-center justify-center">
+                <div id="shotgunContainer" class="shotgun-wrapper relative w-48 h-16 flex items-center justify-center" style="transform: translate(0px, 0px) rotate(-15deg) scale(1);">
+                  <div id="muzzleFlash" class="opacity-0 pointer-events-none absolute -right-10 w-24 h-24 rounded-full bg-radial from-amber-200 via-orange-500 to-transparent blur-sm"></div>
+                  <div id="dynamicWeaponMount" class="w-full h-full flex items-center justify-center"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Status Caption on Felt -->
+            <div id="actionBanner" class="w-auto max-w-[92%] text-center py-0.5 px-3 rounded-full bg-black/60 border border-amber-500/30 text-[10px] font-bold text-amber-200 z-10 truncate">
+              جاري تجهيز السلاح...
             </div>
           </div>
-
-          <!-- Floating Damage / Heal Indicator -->
-          <div id="floatingHpIndicator" class="hidden absolute z-30 pointer-events-none left-1/2 top-1/2 px-3 py-1 rounded-full font-black text-sm shadow-xl border"></div>
-
-          <!-- Ejected Shell Visual -->
-          <div id="ejectedShellVisual" class="hidden absolute z-20 pointer-events-none">
-            <div id="ejectedShellBody" class="w-6 h-11"></div>
-          </div>
-
-          <!-- Movable & Rotatable Dynamic Weapon Container -->
-          <div id="shotgunContainer" class="shotgun-wrapper relative w-52 h-18 flex items-center justify-center mt-4" style="transform: translate(0px, 0px) rotate(-15deg) scale(1);">
-            <div id="muzzleFlash" class="opacity-0 pointer-events-none absolute -right-10 w-24 h-24 rounded-full bg-radial from-amber-200 via-orange-500 to-transparent blur-sm"></div>
-            <div id="dynamicWeaponMount" class="w-full h-full flex items-center justify-center"></div>
-          </div>
-
-          <div class="absolute bottom-0 text-[10px] font-bold text-zinc-500 tracking-wider uppercase">▼ أنت ▼</div>
-        </div>
-
-        <!-- SHOOT ACTION BUTTONS -->
-        <div id="shootControls" class="w-full grid grid-cols-2 gap-2 z-10">
-          <button type="button" id="btnShootOpponent" onclick="handlePlayerShoot('opponent')" disabled
-            class="btn-3d btn-royal-crimson py-2.5 px-2.5 rounded-2xl disabled:opacity-40 disabled:pointer-events-none text-white font-black text-xs flex items-center justify-center gap-1.5">
-            <span>🎯</span>
-            <span id="btnShootOpponentText">أطلق على الخصم</span>
-          </button>
-
-          <button type="button" id="btnShootSelf" onclick="handlePlayerShoot('self')" disabled
-            class="btn-3d btn-royal-sapphire py-2.5 px-2.5 rounded-2xl disabled:opacity-40 disabled:pointer-events-none text-sky-100 font-black text-xs flex items-center justify-center gap-1.5">
-            <span>🔄</span>
-            <span>أطلق على نفسك</span>
-          </button>
         </div>
       </div>
 
-      <!-- BOTTOM BAR: PLAYER ITEMS (7 SLOTS) & HEALTH -->
-      <div class="tactical-card rounded-2xl p-2 border border-zinc-800/90 z-20">
-        <div class="mb-1.5">
-          <div class="flex items-center justify-between mb-1 px-1">
-            <span class="text-[10px] text-zinc-400 font-bold">أدواتك (<span id="playerItemSlotCount">0</span>/7) • اضغط نصف ثانية للشرح:</span>
-            <span id="playerTurnIndicator" class="text-[10px] font-black text-emerald-400">دورك للعب ●</span>
-          </div>
-          <!-- 7-Slot Grid -->
-          <div id="playerItemsContainer" class="grid grid-cols-7 gap-1 min-h-[48px]"></div>
-        </div>
+      <!-- DECISION BUTTONS (CRIMSON vs SAPPHIRE) -->
+      <div id="shootControls" class="w-full grid grid-cols-2 gap-2 z-20 mb-1.5">
+        <button type="button" id="btnShootOpponent" onclick="handlePlayerShoot('opponent')" disabled
+          class="btn-3d btn-royal-crimson py-2.5 px-2.5 rounded-2xl disabled:opacity-40 disabled:pointer-events-none text-white font-black text-xs flex items-center justify-center gap-1.5">
+          <span>⌖</span>
+          <span id="btnShootOpponentText">إطلاق على الخصم</span>
+        </button>
 
-        <div class="flex items-center justify-between pt-1.5 border-t border-zinc-800/80">
+        <button type="button" id="btnShootSelf" onclick="handlePlayerShoot('self')" disabled
+          class="btn-3d btn-royal-sapphire py-2.5 px-2.5 rounded-2xl disabled:opacity-40 disabled:pointer-events-none text-sky-100 font-black text-xs flex items-center justify-center gap-1.5">
+          <span>⚡</span>
+          <span>إطلاق على نفسك</span>
+        </button>
+      </div>
+
+      <!-- SELF GOLDEN-AURA BAR + 7-ITEM RELIC DOCK -->
+      <div class="royal-panel rounded-2xl p-2 z-20 space-y-1.5">
+        <!-- Player Self Row -->
+        <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-amber-500/20">
           <div class="flex items-center gap-2 relative">
-            <div id="emotePickerBar" class="hidden absolute bottom-11 right-0 z-40 flex items-center gap-1.5 px-2.5 py-1.5 rounded-2xl bg-zinc-900/95 border border-amber-500/50 shadow-2xl">
-              <button type="button" onclick="sendPlayerEmote('bomb')" title="تفجير!" class="w-8 h-8 rounded-xl bg-zinc-950 hover:bg-zinc-800 active:scale-90 text-base flex items-center justify-center cursor-pointer transition"><span class="anim-emote-bomb">💥</span></button>
-              <button type="button" onclick="sendPlayerEmote('gg')" title="GG" class="w-9 h-8 rounded-xl bg-zinc-950 hover:bg-zinc-800 active:scale-90 text-xs flex items-center justify-center cursor-pointer transition"><span class="anim-emote-gg">GG</span></button>
-              <button type="button" onclick="sendPlayerEmote('skull')" title="نهايتك!" class="w-8 h-8 rounded-xl bg-zinc-950 hover:bg-zinc-800 active:scale-90 text-base flex items-center justify-center cursor-pointer transition"><span class="anim-emote-skull">💀</span></button>
-              <button type="button" onclick="sendPlayerEmote('target')" title="في المرمى!" class="w-8 h-8 rounded-xl bg-zinc-950 hover:bg-zinc-800 active:scale-90 text-base flex items-center justify-center cursor-pointer transition"><span class="anim-emote-target">🎯</span></button>
-              <button type="button" onclick="sendPlayerEmote('fire')" title="ناري!" class="w-8 h-8 rounded-xl bg-zinc-950 hover:bg-zinc-800 active:scale-90 text-base flex items-center justify-center cursor-pointer transition"><span class="anim-emote-fire">🔥</span></button>
+            <div id="emotePickerBar" class="hidden absolute bottom-11 right-0 z-40 flex items-center gap-1.5 px-2.5 py-1.5 rounded-2xl bg-[#07110d]/95 border border-amber-500/50 shadow-2xl">
+              <button type="button" onclick="sendPlayerEmote('bomb')" title="تفجير!" class="w-8 h-8 rounded-xl bg-black/60 hover:bg-zinc-800 active:scale-90 text-base flex items-center justify-center cursor-pointer transition"><span class="anim-emote-bomb">💥</span></button>
+              <button type="button" onclick="sendPlayerEmote('gg')" title="GG" class="w-9 h-8 rounded-xl bg-black/60 hover:bg-zinc-800 active:scale-90 text-xs flex items-center justify-center cursor-pointer transition"><span class="anim-emote-gg">GG</span></button>
+              <button type="button" onclick="sendPlayerEmote('skull')" title="نهايتك!" class="w-8 h-8 rounded-xl bg-black/60 hover:bg-zinc-800 active:scale-90 text-base flex items-center justify-center cursor-pointer transition"><span class="anim-emote-skull">💀</span></button>
+              <button type="button" onclick="sendPlayerEmote('target')" title="في المرمى!" class="w-8 h-8 rounded-xl bg-black/60 hover:bg-zinc-800 active:scale-90 text-base flex items-center justify-center cursor-pointer transition"><span class="anim-emote-target">🎯</span></button>
+              <button type="button" onclick="sendPlayerEmote('fire')" title="ناري!" class="w-8 h-8 rounded-xl bg-black/60 hover:bg-zinc-800 active:scale-90 text-base flex items-center justify-center cursor-pointer transition"><span class="anim-emote-fire">🔥</span></button>
             </div>
-            <div id="selfEmoteBubble" class="hidden pointer-events-none absolute -top-7 right-4 left-auto z-40 px-2 py-0.5 rounded-full bg-zinc-900/95 border border-amber-400/60 text-lg shadow-xl"></div>
-            <div id="playerAvatarBtn" title="اضغط مطولاً نصف ثانية لإرسال سمايل تفاعلي" class="relative w-8 h-8 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-base cursor-pointer active:scale-95 transition">
+            <div id="selfEmoteBubble" class="hidden pointer-events-none absolute -top-7 right-4 left-auto z-40 px-2 py-0.5 rounded-full bg-black/90 border border-amber-400/70 text-lg shadow-xl"></div>
+            <div id="playerAvatarBtn" title="اضغط مطولاً نصف ثانية لإرسال سمايل تفاعلي" class="relative w-9 h-9 rounded-full bg-amber-500/15 border-2 border-amber-400/70 flex items-center justify-center text-base cursor-pointer active:scale-95 transition">
               <span id="gameSelfAvatarIcon">😎</span>
               <span id="playerCuffedBadge" class="hidden absolute -top-1 -right-1 bg-amber-500 text-zinc-950 text-[9px] font-black px-1 rounded">⛓️</span>
             </div>
             <div>
               <div class="flex items-center gap-1 flex-wrap">
-                <span id="gameSelfNameText" class="text-xs font-extrabold text-white">أنت</span>
-                <span id="playerHpNumeric" class="text-[10px] font-mono font-bold text-zinc-400">(5/5)</span>
+                <span id="gameSelfNameText" class="text-xs font-extrabold text-amber-50">أنت</span>
+                <span id="playerHpNumeric" class="text-[10px] font-mono font-bold text-amber-200/70">(5/5)</span>
                 <span id="playerShieldBadge" class="hidden px-1.5 py-0.2 rounded bg-sky-500/20 border border-sky-400/50 text-sky-300 text-[9px] font-black">🛡️ درع</span>
-                <span id="playerPillowBadge" class="hidden px-1.5 py-0.2 rounded bg-purple-500/20 border border-purple-400/50 text-purple-300 text-[9px] font-black">🛏️ وسادة سرية (2)</span>
+                <span id="playerPillowBadge" class="hidden px-1.5 py-0.2 rounded bg-purple-500/20 border border-purple-400/50 text-purple-300 text-[9px] font-black">🛏️ وسادة</span>
               </div>
               <div id="playerHearts" class="flex items-center gap-0.5 mt-0.5"></div>
             </div>
           </div>
 
           <div class="flex items-center gap-1.5">
-            <button type="button" id="gameVoiceMicBtn" onclick="toggleVoiceMicButton()" class="relative w-8 h-8 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 flex items-center justify-center text-sm transition cursor-pointer" title="الدردشة الصوتية / كتم المايك">
+            <button type="button" id="gameVoiceMicBtn" onclick="toggleVoiceMicButton()" class="relative w-8 h-8 rounded-full bg-black/50 hover:bg-black/70 border border-amber-500/35 flex items-center justify-center text-sm transition cursor-pointer" title="الدردشة الصوتية / كتم المايك">
               <span id="gameVoiceMicIcon">🎙️</span>
-              <span id="gameVoiceMicStatusDot" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-emerald-400 border border-zinc-950"></span>
+              <span id="gameVoiceMicStatusDot" class="hidden absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border border-black"></span>
             </button>
-            <button type="button" id="openChatBtn" onclick="openChatModal()" class="relative w-8 h-8 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 flex items-center justify-center text-sm transition cursor-pointer" title="محادثة الغرفة">
-              💬
+            <button type="button" id="openChatBtn" onclick="openChatModal()" class="relative px-2.5 h-8 rounded-full bg-black/50 hover:bg-black/70 border border-amber-500/35 flex items-center justify-center gap-1 text-[11px] font-bold text-amber-200 transition cursor-pointer" title="محادثة الغرفة">
+              <span>💬</span>
+              <span class="text-[10px]">الدردشة</span>
               <span id="chatUnreadBadge" class="hidden absolute -top-1.5 -left-1.5 min-w-[16px] h-4 px-1 rounded-full bg-red-600 text-white text-[9px] font-black flex items-center justify-center shadow">0</span>
             </button>
-            <button type="button" onclick="confirmLeaveGame()" class="px-3 py-1 rounded-xl bg-zinc-900 hover:bg-red-950/60 border border-zinc-700 text-[11px] font-bold text-zinc-400 hover:text-red-300 transition cursor-pointer">
-              انسحاب 🏳️
-            </button>
           </div>
+        </div>
+
+        <!-- 7-Slot Tactile Relic Dock -->
+        <div>
+          <div class="flex items-center justify-between mb-1 px-0.5">
+            <span class="text-[9px] text-amber-200/70 font-bold">أدواتك (<span id="playerItemSlotCount">0</span>/7) • اضغط مطولاً للشرح</span>
+          </div>
+          <div id="playerItemsContainer" class="grid grid-cols-7 gap-1 min-h-[46px]"></div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== BOTTOM NAVIGATION BAR (PLAY / PERSONAL PROFILE) ==================== -->
-    <nav id="bottomNavBar" class="grid grid-cols-2 gap-2 px-3 py-2 border-t border-zinc-800/90 bg-zinc-950/95 z-30">
-      <button type="button" id="navTabPlay" onclick="switchMainTab('play')" class="py-2 px-3 rounded-2xl bg-red-600/20 border border-red-500/50 text-white font-black text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">
-        <span class="text-base leading-none">🎮</span>
+    <!-- ==================== BOTTOM NAVIGATION BAR (4 ROYAL TABS) ==================== -->
+    <nav id="bottomNavBar" class="grid grid-cols-4 gap-1.5 px-2.5 py-2 border-t border-amber-500/25 bg-[#060f0b]/95 backdrop-blur-md z-30">
+      <button type="button" id="navTabPlay" onclick="switchMainTab('play')" class="py-1.5 px-1 rounded-2xl bg-amber-500/20 border border-amber-400/55 text-amber-200 font-black text-[10px] flex flex-col items-center justify-center gap-0.5 transition cursor-pointer">
+        <span class="text-base leading-none">♛</span>
         <span>اللعب</span>
       </button>
-      <button type="button" id="navTabProfile" onclick="switchMainTab('profile')" class="relative py-2 px-3 rounded-2xl bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white font-bold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">
+      <button type="button" id="navTabQuests" onclick="openQuestsModal()" class="relative py-1.5 px-1 rounded-2xl bg-black/40 border border-amber-500/15 text-amber-100/70 hover:text-amber-200 font-bold text-[10px] flex flex-col items-center justify-center gap-0.5 transition cursor-pointer">
+        <span class="text-base leading-none">🏆</span>
+        <span>المهام</span>
+        <span id="questsReadyDot" class="hidden absolute top-1 left-2.5 w-2.5 h-2.5 rounded-full bg-red-500 border border-black animate-pulse"></span>
+      </button>
+      <button type="button" id="navTabArmory" onclick="openArmoryModal('weapons')" class="py-1.5 px-1 rounded-2xl bg-black/40 border border-amber-500/15 text-amber-100/70 hover:text-amber-200 font-bold text-[10px] flex flex-col items-center justify-center gap-0.5 transition cursor-pointer">
+        <span class="text-base leading-none">🎨</span>
+        <span>المظاهر</span>
+      </button>
+      <button type="button" id="navTabProfile" onclick="switchMainTab('profile')" class="relative py-1.5 px-1 rounded-2xl bg-black/40 border border-amber-500/15 text-amber-100/70 hover:text-amber-200 font-bold text-[10px] flex flex-col items-center justify-center gap-0.5 transition cursor-pointer">
         <span id="navProfileAvatar" class="text-base leading-none">😎</span>
-        <span id="navProfileName" class="truncate max-w-[110px]">لاعب</span>
-        <span id="navFriendReqBadge" class="hidden absolute -top-1 left-2 min-w-[16px] h-4 px-1 rounded-full bg-red-600 text-white text-[9px] font-black flex items-center justify-center shadow">0</span>
+        <span id="navProfileName" class="truncate max-w-[68px]">ملفي</span>
+        <span id="navFriendReqBadge" class="hidden absolute top-0.5 left-2 min-w-[15px] h-3.5 px-1 rounded-full bg-red-600 text-white text-[8px] font-black flex items-center justify-center shadow">0</span>
       </button>
     </nav>
 
     <!-- ==================== OVERLAYS & MODALS ==================== -->
+
+    <!-- 0. PLAY MODES SELECTOR MODAL (OPENED FROM MAIN PLAY BUTTON) -->
+    <div id="playModesModal" class="hidden absolute inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+      <div class="w-full max-w-sm rounded-3xl royal-panel p-5 space-y-3 text-right shadow-2xl">
+        <div class="flex items-center justify-between pb-2.5 border-b border-amber-500/25">
+          <div class="flex items-center gap-2">
+            <span class="text-lg">♛</span>
+            <h3 class="font-royal text-lg font-bold text-amber-200">اختر وضع اللعب</h3>
+          </div>
+          <button type="button" onclick="toggleModal('playModesModal', false)" class="w-7 h-7 rounded-full bg-black/55 border border-amber-500/30 text-amber-200 text-xs font-bold cursor-pointer">✕</button>
+        </div>
+
+        <div class="space-y-2.5">
+          <button type="button" onclick="toggleModal('playModesModal', false); startQuickMatch();" class="btn-3d btn-royal-gold w-full rounded-2xl p-3.5 flex items-center justify-between text-right">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-black/20 flex items-center justify-center text-xl">⚡</div>
+              <div>
+                <div class="text-sm font-black text-zinc-950">لعب عشوائي (Quick Match)</div>
+                <div class="text-[10px] text-zinc-900/80 font-bold">مطابقة فورية ضد لاعبين أونلاين • مجاني</div>
+              </div>
+            </div>
+            <span class="text-zinc-950 text-base font-black">←</span>
+          </button>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" onclick="toggleModal('playModesModal', false); openCreateRoom();" class="btn-3d rounded-2xl bg-black/50 hover:bg-black/70 border border-amber-500/35 p-3 text-right flex flex-col justify-between">
+              <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center text-lg mb-1.5">🔑</div>
+              <div>
+                <div class="text-xs font-extrabold text-amber-100">إنشاء غرفة خاصة</div>
+                <div class="text-[10px] text-amber-200/60 mt-0.5">ادعُ أصدقاءك للعب</div>
+              </div>
+            </button>
+
+            <button type="button" onclick="toggleModal('playModesModal', false); openJoinRoom();" class="btn-3d rounded-2xl bg-black/50 hover:bg-black/70 border border-sky-500/35 p-3 text-right flex flex-col justify-between">
+              <div class="w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-400/40 flex items-center justify-center text-lg mb-1.5">📲</div>
+              <div>
+                <div class="text-xs font-extrabold text-sky-100">انضمام بكود</div>
+                <div class="text-[10px] text-sky-200/60 mt-0.5">أدخل رمز غرفة صديقك</div>
+              </div>
+            </button>
+          </div>
+
+          <button type="button" onclick="toggleModal('playModesModal', false); openBotSetupModal();" class="btn-3d w-full rounded-2xl bg-black/50 hover:bg-black/70 border border-emerald-500/35 p-3 flex items-center justify-between text-right">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-emerald-500/15 flex items-center justify-center text-lg">🤖</div>
+              <div>
+                <div class="text-sm font-extrabold text-emerald-300">اللعب ضد بوت</div>
+                <div class="text-[10px] text-zinc-400">اختر من 1 إلى 5 بوتات • مجاني</div>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">مجاني</span>
+          </button>
+        </div>
+      </div>
+    </div>
 
     <!-- 1. ROUND SHELLS REVEAL OVERLAY -->
     <div id="roundRevealOverlay" class="hidden absolute inset-0 z-40 bg-black/85 backdrop-blur-md flex items-center justify-center p-5">
@@ -2878,6 +2897,10 @@
       if (mount) {
         mount.innerHTML = renderWeaponSVG(wId, sId, m.doubleDamage, 'w-full h-full', eId);
       }
+      const menuPrev = document.getElementById('menuWeaponPreviewStage');
+      if (menuPrev) {
+        menuPrev.innerHTML = renderWeaponSVG(AppState.equippedWeapon, AppState.equippedSkin, false, 'w-full h-full', AppState.equippedEffect);
+      }
 
       if (ownerBadge && activePlayer) {
         const ownerLabel = activePlayer.isSelf ? 'سلاحك' : `سلاح ${activePlayer.name}`;
@@ -3022,16 +3045,23 @@
       updateBottomNavStyles(screenId);
     }
 
+    function openPlayModesModal() {
+      AudioEngine.itemUse();
+      toggleModal('playModesModal', true);
+    }
+
     function updateBottomNavStyles(activeScreenId) {
       const tabPlay = document.getElementById('navTabPlay');
       const tabProf = document.getElementById('navTabProfile');
       if (!tabPlay || !tabProf) return;
+      const activeCls = 'relative py-1.5 px-1 rounded-2xl bg-amber-500/20 border border-amber-400/55 text-amber-200 font-black text-[10px] flex flex-col items-center justify-center gap-0.5 transition cursor-pointer';
+      const idleCls = 'relative py-1.5 px-1 rounded-2xl bg-black/40 border border-amber-500/15 text-amber-100/70 hover:text-amber-200 font-bold text-[10px] flex flex-col items-center justify-center gap-0.5 transition cursor-pointer';
       if (activeScreenId === 'screen-profile') {
-        tabPlay.className = 'py-2 px-3 rounded-2xl bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white font-bold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer';
-        tabProf.className = 'relative py-2 px-3 rounded-2xl bg-emerald-600/20 border border-emerald-500/50 text-white font-black text-xs flex items-center justify-center gap-1.5 transition cursor-pointer';
+        tabPlay.className = idleCls;
+        tabProf.className = activeCls;
       } else {
-        tabPlay.className = 'py-2 px-3 rounded-2xl bg-red-600/20 border border-red-500/50 text-white font-black text-xs flex items-center justify-center gap-1.5 transition cursor-pointer';
-        tabProf.className = 'relative py-2 px-3 rounded-2xl bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white font-bold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer';
+        tabPlay.className = activeCls;
+        tabProf.className = idleCls;
       }
     }
 
@@ -4178,6 +4208,13 @@
       if (!el || !box) return;
       const t = AppState.match.timeLeft;
       el.textContent = `${t}s`;
+      const arc = document.getElementById('turnTimerArc');
+      if (arc) {
+        const maxT = AppState.turnDuration || 30;
+        const pct = Math.max(0, Math.min(1, t / maxT));
+        arc.style.strokeDashoffset = String(100.5 * (1 - pct));
+        arc.style.stroke = (t <= 10 && t > 0) ? '#ef4444' : '#f5d77f';
+      }
       const vig = document.getElementById('urgencyVignette');
       if (t <= 10 && t > 0 && AppState.match.active) {
         el.className = 'text-[11px] font-mono font-black text-red-400 animate-pulse';
@@ -4274,7 +4311,7 @@
         pipsEl.innerHTML = '';
         for (let s = 0; s < m.chamber.length; s++) {
           const pip = document.createElement('span');
-          pip.className = 'w-1.5 h-3 rounded-sm bg-amber-400/85 inline-block';
+          pip.className = 'shell-pip-3d';
           pipsEl.appendChild(pip);
         }
       }
