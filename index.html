@@ -749,33 +749,40 @@
 
           <div class="mb-2.5 pb-2 border-b border-zinc-800/80">
             <div class="text-[11px] text-zinc-300 font-bold mb-1.5 text-right">⚔️ نوع المواجهة:</div>
-            <div class="grid grid-cols-2 gap-2">
-              <button type="button" onclick="selectGameMode('ffa')" id="modeBtn-ffa" class="py-1.5 rounded-xl bg-amber-500 text-zinc-950 font-black text-xs border border-amber-400 transition cursor-pointer">
-                الكل ضد الكل (FFA)
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" onclick="selectGameMode('ffa')" id="modeBtn-ffa" class="py-1.5 rounded-xl bg-amber-500 text-zinc-950 font-black text-[11px] border border-amber-400 transition cursor-pointer">
+                فردي (FFA)
               </button>
-              <button type="button" onclick="selectGameMode('2v2')" id="modeBtn-2v2" class="py-1.5 rounded-xl bg-zinc-800 text-zinc-300 font-bold text-xs border border-zinc-700 hover:bg-zinc-700 transition cursor-pointer">
-                فرق (2 ضد 2) 🤝
+              <button type="button" onclick="selectGameMode('2v2')" id="modeBtn-2v2" class="py-1.5 rounded-xl bg-zinc-800 text-zinc-300 font-bold text-[11px] border border-zinc-700 hover:bg-zinc-700 transition cursor-pointer">
+                2 ضد 2 🤝
+              </button>
+              <button type="button" onclick="selectGameMode('chaos')" id="modeBtn-chaos" class="py-1.5 rounded-xl bg-zinc-800 text-rose-300 font-bold text-[11px] border border-rose-500/40 hover:bg-rose-950/60 transition cursor-pointer">
+                الفوضى 🔥
               </button>
             </div>
-            <button type="button" id="lobbySwitchTeamBtn" onclick="switchMyLobbyTeam()" class="hidden mt-2 w-full py-1.5 rounded-xl bg-sky-600/25 hover:bg-sky-600/40 border border-sky-400/50 text-sky-200 font-black text-[11px] cursor-pointer transition">
-              🔄 تبديل فريقي (أزرق 🔵 / أحمر 🔴)
-            </button>
           </div>
 
-          <div class="text-[11px] text-zinc-300 font-bold mb-1.5 text-right">⏱️ مدة دور اللاعب الواحد:</div>
-          <div id="hostDurationButtons" class="grid grid-cols-3 gap-2">
-            <button type="button" onclick="selectTurnDuration(30)" id="durBtn-30" class="py-1.5 rounded-xl bg-amber-500 text-zinc-950 font-black text-xs border border-amber-400 transition cursor-pointer">
-              30 ثانية
-            </button>
-            <button type="button" onclick="selectTurnDuration(45)" id="durBtn-45" class="py-1.5 rounded-xl bg-zinc-800 text-zinc-300 font-bold text-xs border border-zinc-700 hover:bg-zinc-700 transition cursor-pointer">
-              45 ثانية
-            </button>
-            <button type="button" onclick="selectTurnDuration(60)" id="durBtn-60" class="py-1.5 rounded-xl bg-zinc-800 text-zinc-300 font-bold text-xs border border-zinc-700 hover:bg-zinc-700 transition cursor-pointer">
-              60 ثانية
-            </button>
+          <!-- Chaos Mode Info Banner -->
+          <div id="chaosModeInfoBanner" class="hidden my-2 p-2 rounded-xl bg-rose-950/55 border border-rose-500/50 text-[10px] font-bold text-rose-200 text-center">
+            🔥 مود الفوضى السريع: <b>3 قلوب ❤️</b> • مؤقت <b>12 ثانية ⏱️</b> • <b>4 أدوات كل جولة 🧰</b> • ذخيرة مشتعلة!
           </div>
 
-          <div class="mt-2.5 pt-2 border-t border-zinc-800/80">
+          <div id="hostTurnDurationSection">
+            <div class="text-[11px] text-zinc-300 font-bold mb-1.5 text-right">⏱️ مدة دور اللاعب الواحد:</div>
+            <div id="hostDurationButtons" class="grid grid-cols-3 gap-2">
+              <button type="button" onclick="selectTurnDuration(30)" id="durBtn-30" class="py-1.5 rounded-xl bg-amber-500 text-zinc-950 font-black text-xs border border-amber-400 transition cursor-pointer">
+                30 ثانية
+              </button>
+              <button type="button" onclick="selectTurnDuration(45)" id="durBtn-45" class="py-1.5 rounded-xl bg-zinc-800 text-zinc-300 font-bold text-xs border border-zinc-700 hover:bg-zinc-700 transition cursor-pointer">
+                45 ثانية
+              </button>
+              <button type="button" onclick="selectTurnDuration(60)" id="durBtn-60" class="py-1.5 rounded-xl bg-zinc-800 text-zinc-300 font-bold text-xs border border-zinc-700 hover:bg-zinc-700 transition cursor-pointer">
+                60 ثانية
+              </button>
+            </div>
+          </div>
+
+          <div id="hostMaxPlayersSection" class="mt-2.5 pt-2 border-t border-zinc-800/80">
             <div class="text-[11px] text-zinc-300 font-bold mb-1.5 text-right">👥 الحد الأقصى للاعبين في الغرفة:</div>
             <div id="hostMaxPlayersButtons" class="grid grid-cols-5 gap-1.5">
               <button type="button" onclick="selectMaxRoomPlayers(2)" id="maxPBtn-2" class="py-1 rounded-lg bg-zinc-800 text-zinc-300 font-bold text-[11px] border border-zinc-700 hover:bg-zinc-700 transition cursor-pointer">2</button>
@@ -786,7 +793,7 @@
             </div>
           </div>
 
-          <div class="mt-2.5 pt-2 border-t border-zinc-800/80">
+          <div id="hostMaxHeartsSection" class="mt-2.5 pt-2 border-t border-zinc-800/80">
             <div class="text-[11px] text-zinc-300 font-bold mb-1.5 text-right">❤️ عدد القلوب (مدة المواجهة):</div>
             <div id="hostMaxHeartsButtons" class="grid grid-cols-3 gap-2">
               <button type="button" onclick="selectMaxHearts(5)" id="maxHBtn-5" class="py-1.5 rounded-xl bg-amber-500 text-zinc-950 font-black text-xs border border-amber-400 transition cursor-pointer">
@@ -806,15 +813,44 @@
           </div>
         </div>
 
-        <div class="mt-3 bg-zinc-900/60 border border-zinc-800 p-3 rounded-3xl">
+        <div class="mt-3 royal-panel p-3 rounded-3xl">
           <div class="flex items-center justify-between mb-2 px-1">
-            <span class="text-[11px] font-bold text-zinc-300">المقاعد (<span id="lobbyPlayerCount">1</span>/<span id="lobbyMaxPlayersCount">6</span>)</span>
+            <span class="text-[11px] font-bold text-purple-100">المقاعد (<span id="lobbyPlayerCount">1</span>/<span id="lobbyMaxPlayersCount">6</span>)</span>
             <div id="lobbyBotControls" class="flex items-center gap-1.5">
               <button type="button" onclick="removeLobbyBot()" class="px-2 py-0.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-[10px] font-bold text-zinc-300 border border-zinc-700 cursor-pointer">- إزالة</button>
               <button type="button" onclick="addLobbyBot()" class="px-2 py-0.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 text-[10px] font-bold text-emerald-300 border border-emerald-500/40 cursor-pointer">+ إضافة بوت</button>
             </div>
           </div>
+
+          <!-- Standard Grid (FFA / Chaos) -->
           <div id="lobbySeatsGrid" class="grid grid-cols-3 gap-2"></div>
+
+          <!-- Dedicated 2v2 Two-Team Seat Picker (Blue 2 seats vs Red 2 seats) -->
+          <div id="lobby2v2TeamsContainer" class="hidden space-y-2.5">
+            <p class="text-[10px] text-center text-amber-200/85 font-semibold">انقر على أي مقعد فارغ لاختيار فريقك ومقعدك 🎯</p>
+            <div class="grid grid-cols-2 gap-2.5">
+              <!-- Blue Team -->
+              <div class="p-2 rounded-2xl bg-sky-950/35 border border-sky-400/45 space-y-1.5">
+                <div class="text-[11px] font-black text-sky-300 text-center">🔵 الفريق الأزرق</div>
+                <div id="lobbyTeamBlueSlots" class="space-y-1.5"></div>
+              </div>
+              <!-- Red Team -->
+              <div class="p-2 rounded-2xl bg-rose-950/35 border border-rose-500/45 space-y-1.5">
+                <div class="text-[11px] font-black text-rose-300 text-center">🔴 الفريق الأحمر</div>
+                <div id="lobbyTeamRedSlots" class="space-y-1.5"></div>
+              </div>
+            </div>
+
+            <!-- Fill Empty Seats Options: Bots OR Global Online Random Players -->
+            <div id="lobby2v2FillControls" class="grid grid-cols-2 gap-2 pt-1">
+              <button type="button" onclick="fill2v2WithBots()" class="py-2 px-2 rounded-xl bg-emerald-600/25 hover:bg-emerald-600/40 border border-emerald-400/50 text-emerald-200 font-black text-[10px] cursor-pointer transition">
+                🤖 ملء الفارغ ببوتات
+              </button>
+              <button type="button" id="lobbyGlobalFillBtn" onclick="toggleGlobalFill()" class="py-2 px-2 rounded-xl bg-purple-600/25 hover:bg-purple-600/40 border border-purple-400/50 text-purple-200 font-black text-[10px] cursor-pointer transition">
+                🌍 ملء أونلاين عشوائي
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -868,9 +904,20 @@
         </div>
       </div>
 
-      <!-- OPPONENTS ROW (LUXURY DARK CARDS WITH RUBY HEARTS) -->
-      <div class="mt-1.5 z-20">
+      <!-- CHAOS MODE INDICATOR PILL -->
+      <div id="inGameChaosBadge" class="hidden mt-1 mx-auto px-3 py-0.5 rounded-full bg-rose-600/30 border border-rose-400/70 text-[10px] font-black text-rose-200 shadow-[0_0_12px_rgba(244,63,94,0.45)] z-20">
+        🔥 مود الفوضى السريع • 3 قلوب • 12 ثانية
+      </div>
+
+      <!-- FFA/CHAOS OPPONENTS ROW -->
+      <div id="opponentsStandardWrap" class="mt-1.5 z-20">
         <div id="opponentsGridContainer" class="grid grid-cols-3 gap-1.5"></div>
+      </div>
+
+      <!-- 2v2 TOP CORNERS: TOP-LEFT (Enemy 2) & TOP-RIGHT (Teammate with large borrowable items) -->
+      <div id="arena2v2TopRow" dir="ltr" class="hidden mt-1.5 grid grid-cols-2 gap-2 z-20">
+        <div id="slot2v2TopLeft" dir="rtl"></div>
+        <div id="slot2v2TopRight" dir="rtl"></div>
       </div>
 
       <!-- CENTER OPEN ARENA: ENLARGED WEAPON & OPPONENT ITEM NOTIFICATIONS ONLY -->
@@ -899,6 +946,12 @@
 
         <!-- Opponent Item Notification Banner (Hidden unless an opponent uses an item) -->
         <div id="actionBanner" class="hidden absolute bottom-1 max-w-[94%] text-center py-1 px-3.5 rounded-full bg-black/75 border border-purple-400/50 text-[11px] font-bold text-amber-200 z-20 shadow-lg backdrop-blur-md"></div>
+      </div>
+
+      <!-- 2v2 BOTTOM CORNERS: BOTTOM-LEFT (You) & BOTTOM-RIGHT (Enemy 1) -->
+      <div id="arena2v2BottomRow" dir="ltr" class="hidden mb-1.5 grid grid-cols-2 gap-2 z-20">
+        <div id="slot2v2BottomLeft" dir="rtl"></div>
+        <div id="slot2v2BottomRight" dir="rtl"></div>
       </div>
 
       <!-- DECISION BUTTONS (CRIMSON vs SAPPHIRE) -->
@@ -957,12 +1010,12 @@
           </div>
         </div>
 
-        <!-- 7-Slot Tactile Relic Dock -->
+        <!-- 10-Slot Tactile Relic Dock (2 rows x 5 columns) -->
         <div>
           <div class="flex items-center justify-between mb-1 px-0.5">
-            <span class="text-[9px] text-amber-200/70 font-bold">أدواتك (<span id="playerItemSlotCount">0</span>/7) • اضغط مطولاً للشرح</span>
+            <span class="text-[9px] text-amber-200/70 font-bold">أدواتك (<span id="playerItemSlotCount">0</span>/10) • اضغط مطولاً للشرح</span>
           </div>
-          <div id="playerItemsContainer" class="grid grid-cols-7 gap-1 min-h-[46px]"></div>
+          <div id="playerItemsContainer" class="grid grid-cols-5 gap-1.5 min-h-[82px]"></div>
         </div>
       </div>
     </section>
@@ -1190,7 +1243,7 @@
         <div class="overflow-y-auto py-3 space-y-2 text-xs text-zinc-300 leading-relaxed">
           <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800">
             <div class="font-black text-amber-400 mb-1">🎯 القاعدة الذهبية:</div>
-            إذا أطلقت النار على <b>نفسك</b> وكانت الرصاصة <b>فارغة ⚪</b>، تحتفظ بدورك وتلعب مرة أخرى! وكل لاعب يمتلك <b>5 قلوب ❤️</b> و<b>7 خانات أدوات</b>.
+            إذا أطلقت النار على <b>نفسك</b> وكانت الرصاصة <b>فارغة ⚪</b>، تحتفظ بدورك وتلعب مرة أخرى! وكل لاعب يمتلك <b>5 قلوب ❤️</b> و<b>10 خانات أدوات</b>.
           </div>
 
           <div class="font-black text-white pt-1">🧰 الأدوات المساعدة (اضغط مطولاً نصف ثانية داخل اللعب لشرحها):</div>
@@ -1365,7 +1418,7 @@
         <p class="text-xs text-zinc-400 mt-1">اختر عدد البوتات في المواجهة (حتى 6 لاعبين معك)</p>
 
         <div class="my-4">
-          <div class="text-[11px] text-zinc-300 font-bold mb-2">عدد البوتات المنافسة:</div>
+          <div id="botCountPickerSection"><div class="text-[11px] text-zinc-300 font-bold mb-2">عدد البوتات المنافسة:</div>
           <div class="grid grid-cols-5 gap-1.5">
             <button type="button" onclick="selectBotCount(1)" id="botCountBtn-1" class="py-2.5 rounded-xl bg-emerald-500 text-zinc-950 font-black text-sm border border-emerald-400 cursor-pointer">1</button>
             <button type="button" onclick="selectBotCount(2)" id="botCountBtn-2" class="py-2.5 rounded-xl bg-zinc-800 text-zinc-300 font-bold text-sm border border-zinc-700 hover:bg-zinc-700 cursor-pointer">2</button>
@@ -1373,19 +1426,20 @@
             <button type="button" onclick="selectBotCount(4)" id="botCountBtn-4" class="py-2.5 rounded-xl bg-zinc-800 text-zinc-300 font-bold text-sm border border-zinc-700 hover:bg-zinc-700 cursor-pointer">4</button>
             <button type="button" onclick="selectBotCount(5)" id="botCountBtn-5" class="py-2.5 rounded-xl bg-zinc-800 text-zinc-300 font-bold text-sm border border-zinc-700 hover:bg-zinc-700 cursor-pointer">5</button>
           </div>
-          <div id="botTotalPlayersLabel" class="text-xs font-extrabold text-emerald-400 mt-2.5">
+          </div><div id="botTotalPlayersLabel" class="text-xs font-extrabold text-emerald-400 mt-2.5">
             المجموع: 2 لاعبين (أنت + 1 بوت)
           </div>
 
           <div class="mt-3 pt-2.5 border-t border-zinc-800">
             <div class="text-[11px] text-zinc-300 font-bold mb-1.5">⚔️ نوع المواجهة:</div>
-            <div class="grid grid-cols-2 gap-1.5">
-              <button type="button" onclick="selectBotMode('ffa')" id="botModeBtn-ffa" class="py-1.5 rounded-xl bg-emerald-500 text-zinc-950 font-black text-xs border border-emerald-400 cursor-pointer">فردي (FFA)</button>
-              <button type="button" onclick="selectBotMode('2v2')" id="botModeBtn-2v2" class="py-1.5 rounded-xl bg-zinc-800 text-zinc-300 font-bold text-xs border border-zinc-700 hover:bg-zinc-700 cursor-pointer">فرق (2 ضد 2) 🤝</button>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" onclick="selectBotMode('ffa')" id="botModeBtn-ffa" class="py-1.5 rounded-xl bg-emerald-500 text-zinc-950 font-black text-[11px] border border-emerald-400 cursor-pointer">فردي</button>
+              <button type="button" onclick="selectBotMode('2v2')" id="botModeBtn-2v2" class="py-1.5 rounded-xl bg-zinc-800 text-zinc-300 font-bold text-[11px] border border-zinc-700 hover:bg-zinc-700 cursor-pointer">2 ضد 2 🤝</button>
+              <button type="button" onclick="selectBotMode('chaos')" id="botModeBtn-chaos" class="py-1.5 rounded-xl bg-zinc-800 text-rose-300 font-bold text-[11px] border border-rose-500/40 hover:bg-rose-950/60 cursor-pointer">الفوضى 🔥</button>
             </div>
           </div>
 
-          <div class="mt-3.5 pt-3 border-t border-zinc-800">
+          <div id="botHeartsPickerSection" class="mt-3.5 pt-3 border-t border-zinc-800">
             <div class="text-[11px] text-zinc-300 font-bold mb-2">❤️ عدد القلوب (مدة المواجهة):</div>
             <div class="grid grid-cols-3 gap-1.5">
               <button type="button" onclick="selectBotHearts(5)" id="botHeartsBtn-5" class="py-2 rounded-xl bg-emerald-500 text-zinc-950 font-black text-xs border border-emerald-400 cursor-pointer">5 • سريع</button>
@@ -1718,8 +1772,11 @@
       if (data && [5, 7, 9].includes(Number(data.maxHearts))) {
         AppState.maxHearts = Number(data.maxHearts);
       }
-      if (data && (data.gameMode === '2v2' || data.gameMode === 'ffa')) {
+      if (data && ['2v2', 'ffa', 'chaos'].includes(data.gameMode)) {
         AppState.gameMode = data.gameMode;
+      }
+      if (data && typeof data.openToGlobalFill === 'boolean') {
+        AppState.openToGlobalFill = data.openToGlobalFill;
       }
 
       const codeEl = document.getElementById('generatedRoomCode');
@@ -1880,8 +1937,11 @@
           if ([5, 7, 9].includes(Number(data.maxHearts))) {
             AppState.maxHearts = Number(data.maxHearts);
           }
-          if (data.gameMode === '2v2' || data.gameMode === 'ffa') {
+          if (['2v2', 'ffa', 'chaos'].includes(data.gameMode)) {
             AppState.gameMode = data.gameMode;
+          }
+          if (typeof data.openToGlobalFill === 'boolean') {
+            AppState.openToGlobalFill = data.openToGlobalFill;
           }
           updateDurationButtonsUI(AppState.turnDuration, OnlineSession.isHost);
           updateMaxPlayersButtonsUI(AppState.maxRoomPlayers, OnlineSession.isHost);
@@ -2128,6 +2188,7 @@
           avatar: isMe ? (AppState.profileAvatar || '😎') : (p.avatar || (p.isBot ? '🤖' : '🧑🏻')),
           isBot: Boolean(p.isBot),
           team: p.team || 'blue',
+          teamSlot: typeof p.teamSlot === 'number' ? p.teamSlot : (idx % 2),
           isSelf: isMe,
           weaponId: isMe ? AppState.equippedWeapon : (p.weaponId || 'shotgun'),
           skinId: isMe ? AppState.equippedSkin : (p.skinId || 'classic')
@@ -2522,7 +2583,7 @@
     /**
      * 3. ITEM CATALOG (10 ITEMS), WEAPON TYPES (5 WEAPONS) & SKINS (6 SKINS)
      */
-    const MAX_ITEM_SLOTS = 7;
+    const MAX_ITEM_SLOTS = 10;
 
     const ITEMS_DB = {
       glass: {
@@ -2919,6 +2980,7 @@
       maxRoomPlayers: 6,
       maxHearts: 5,
       gameMode: 'ffa',
+      openToGlobalFill: false,
       pendingRoomCreate: false,
       selectedBotCount: 1,
       lobbySeats: [],
@@ -3157,6 +3219,29 @@
 
       if (!targetPlayer) {
         gunEl.style.transform = 'translate(0px, 0px) rotate(-15deg) scale(1.08)';
+        return;
+      }
+
+      if (AppState.match.gameMode === '2v2') {
+        const enemies = AppState.match.players.filter(p => !p.isSelf && !isTeammatePlayer(p));
+        const kick = recoilKick ? 0.85 : 1;
+        if (targetPlayer.isSelf) {
+          // Bottom-Left
+          gunEl.style.transform = `translate(${-42 * kick}px, ${18 * kick}px) rotate(138deg) scale(1.14)`;
+          return;
+        }
+        if (isTeammatePlayer(targetPlayer)) {
+          // Top-Right
+          gunEl.style.transform = `translate(${42 * kick}px, ${-18 * kick}px) rotate(-42deg) scale(1.14)`;
+          return;
+        }
+        if (enemies[0] && targetPlayer.id === enemies[0].id) {
+          // Bottom-Right
+          gunEl.style.transform = `translate(${42 * kick}px, ${18 * kick}px) rotate(42deg) scale(1.14)`;
+          return;
+        }
+        // Top-Left (Enemy 2)
+        gunEl.style.transform = `translate(${-42 * kick}px, ${-18 * kick}px) rotate(-138deg) scale(1.14)`;
         return;
       }
 
@@ -3585,18 +3670,36 @@
     }
 
     function selectBotMode(mode, silent = false) {
-      AppState.gameMode = mode === '2v2' ? '2v2' : 'ffa';
-      ['ffa', '2v2'].forEach(m => {
+      AppState.gameMode = ['2v2', 'chaos'].includes(mode) ? mode : 'ffa';
+      ['ffa', '2v2', 'chaos'].forEach(m => {
         const btn = document.getElementById(`botModeBtn-${m}`);
         if (!btn) return;
-        btn.className = m === AppState.gameMode
-          ? 'py-1.5 rounded-xl bg-emerald-500 text-zinc-950 font-black text-xs border border-emerald-400 cursor-pointer'
-          : 'py-1.5 rounded-xl bg-zinc-800 text-zinc-300 font-bold text-xs border border-zinc-700 hover:bg-zinc-700 cursor-pointer';
+        if (m === AppState.gameMode) {
+          btn.className = m === 'chaos'
+            ? 'py-1.5 rounded-xl bg-rose-500 text-white font-black text-[11px] border border-rose-300 cursor-pointer'
+            : 'py-1.5 rounded-xl bg-emerald-500 text-zinc-950 font-black text-[11px] border border-emerald-400 cursor-pointer';
+        } else {
+          btn.className = 'py-1.5 rounded-xl bg-zinc-800 text-zinc-300 font-bold text-[11px] border border-zinc-700 hover:bg-zinc-700 cursor-pointer';
+        }
       });
+
+      const countSec = document.getElementById('botCountPickerSection');
+      const heartsSec = document.getElementById('botHeartsPickerSection');
+      const lbl = document.getElementById('botTotalPlayersLabel');
+
       if (AppState.gameMode === '2v2') {
-        selectBotCount(3);
-        const lbl = document.getElementById('botTotalPlayersLabel');
+        if (countSec) countSec.classList.add('hidden');
+        if (heartsSec) heartsSec.classList.remove('hidden');
         if (lbl) lbl.textContent = 'فرق 2 ضد 2: أنت + بوت زميل 🔵 ضد بوتين 🔴';
+      } else if (AppState.gameMode === 'chaos') {
+        if (countSec) countSec.classList.remove('hidden');
+        if (heartsSec) heartsSec.classList.add('hidden');
+        if (lbl) lbl.textContent = `🔥 مود الفوضى: 3 قلوب • 12 ثانية • 4 أدوات كل جولة (${(AppState.selectedBotCount || 1) + 1} لاعبين)`;
+      } else {
+        if (countSec) countSec.classList.remove('hidden');
+        if (heartsSec) heartsSec.classList.remove('hidden');
+        const c = AppState.selectedBotCount || 1;
+        if (lbl) lbl.textContent = `المجموع: ${c + 1} لاعبين (أنت + ${c} ${c === 1 ? 'بوت' : 'بوتات'})`;
       }
       if (!silent) AudioEngine.itemUse();
     }
@@ -3839,40 +3942,73 @@
     }
 
     function updateGameModeButtonsUI(mode, canEdit) {
-      AppState.gameMode = mode === '2v2' ? '2v2' : 'ffa';
-      const swBtn = document.getElementById('lobbySwitchTeamBtn');
-      if (swBtn) {
-        if (AppState.gameMode === '2v2') swBtn.classList.remove('hidden');
-        else swBtn.classList.add('hidden');
+      AppState.gameMode = ['2v2', 'chaos'].includes(mode) ? mode : 'ffa';
+      const maxPSec = document.getElementById('hostMaxPlayersSection');
+      const durSec = document.getElementById('hostTurnDurationSection');
+      const heartsSec = document.getElementById('hostMaxHeartsSection');
+      const chaosBanner = document.getElementById('chaosModeInfoBanner');
+
+      if (AppState.gameMode === '2v2') {
+        if (maxPSec) maxPSec.classList.add('hidden');
+        if (durSec) durSec.classList.remove('hidden');
+        if (heartsSec) heartsSec.classList.remove('hidden');
+        if (chaosBanner) chaosBanner.classList.add('hidden');
+      } else if (AppState.gameMode === 'chaos') {
+        if (maxPSec) maxPSec.classList.remove('hidden');
+        if (durSec) durSec.classList.add('hidden');
+        if (heartsSec) heartsSec.classList.add('hidden');
+        if (chaosBanner) chaosBanner.classList.remove('hidden');
+      } else {
+        if (maxPSec) maxPSec.classList.remove('hidden');
+        if (durSec) durSec.classList.remove('hidden');
+        if (heartsSec) heartsSec.classList.remove('hidden');
+        if (chaosBanner) chaosBanner.classList.add('hidden');
       }
-      ['ffa', '2v2'].forEach((m) => {
+
+      ['ffa', '2v2', 'chaos'].forEach((m) => {
         const btn = document.getElementById(`modeBtn-${m}`);
         if (!btn) return;
         btn.disabled = !canEdit;
         if (m === AppState.gameMode) {
-          btn.className = canEdit
-            ? 'py-1.5 rounded-xl bg-amber-500 text-zinc-950 font-black text-xs border border-amber-400 transition cursor-pointer'
-            : 'py-1.5 rounded-xl bg-amber-500/80 text-zinc-950 font-black text-xs border border-amber-400 cursor-default';
+          btn.className = m === 'chaos'
+            ? (canEdit
+              ? 'py-1.5 rounded-xl bg-rose-500 text-white font-black text-[11px] border border-rose-300 transition cursor-pointer'
+              : 'py-1.5 rounded-xl bg-rose-500/80 text-white font-black text-[11px] border border-rose-300 cursor-default')
+            : (canEdit
+              ? 'py-1.5 rounded-xl bg-amber-500 text-zinc-950 font-black text-[11px] border border-amber-400 transition cursor-pointer'
+              : 'py-1.5 rounded-xl bg-amber-500/80 text-zinc-950 font-black text-[11px] border border-amber-400 cursor-default');
         } else {
           btn.className = canEdit
-            ? 'py-1.5 rounded-xl bg-zinc-800 text-zinc-300 font-bold text-xs border border-zinc-700 hover:bg-zinc-700 transition cursor-pointer'
-            : 'py-1.5 rounded-xl bg-zinc-900 text-zinc-500 font-bold text-xs border border-zinc-800 opacity-60 cursor-default';
+            ? 'py-1.5 rounded-xl bg-zinc-800 text-zinc-300 font-bold text-[11px] border border-zinc-700 hover:bg-zinc-700 transition cursor-pointer'
+            : 'py-1.5 rounded-xl bg-zinc-900 text-zinc-500 font-bold text-[11px] border border-zinc-800 opacity-60 cursor-default';
         }
       });
     }
 
     function selectGameMode(mode) {
       if (OnlineSession.roomId && !OnlineSession.isHost) return;
-      AppState.gameMode = mode === '2v2' ? '2v2' : 'ffa';
+      const prevMode = AppState.gameMode;
+      AppState.gameMode = ['2v2', 'chaos'].includes(mode) ? mode : 'ffa';
       if (AppState.gameMode === '2v2') {
         AppState.maxRoomPlayers = 4;
-        updateMaxPlayersButtonsUI(4, true);
+        if (prevMode === 'chaos') { AppState.maxHearts = 5; AppState.turnDuration = 30; }
         while (AppState.lobbySeats.length > 4 && AppState.lobbySeats[AppState.lobbySeats.length - 1].isBot) {
           AppState.lobbySeats.pop();
         }
-        AppState.lobbySeats.forEach((s, idx) => { s.team = idx % 2 === 0 ? 'blue' : 'red'; });
+        AppState.lobbySeats.forEach((s, idx) => {
+          s.team = idx % 2 === 0 ? 'blue' : 'red';
+          s.teamSlot = Math.floor(idx / 2) % 2;
+        });
+      } else if (AppState.gameMode === 'chaos') {
+        AppState.maxHearts = 3;
+        AppState.turnDuration = 12;
+      } else if (prevMode === 'chaos') {
+        AppState.maxHearts = 5;
+        AppState.turnDuration = 30;
       }
       updateGameModeButtonsUI(AppState.gameMode, true);
+      updateDurationButtonsUI(AppState.turnDuration, true);
+      updateMaxHeartsButtonsUI(AppState.maxHearts || 5, true);
       renderLobbySeats();
       if (socket && OnlineSession.connected && OnlineSession.roomId && OnlineSession.isHost) {
         socket.emit('update_settings', {
@@ -3886,6 +4022,81 @@
         });
       }
       AudioEngine.itemUse();
+    }
+
+    function select2v2Seat(team, teamSlot) {
+      if (AppState.gameMode !== '2v2') return;
+      AudioEngine.itemUse();
+      if (socket && OnlineSession.connected && OnlineSession.roomId) {
+        socket.emit('select_seat', {
+          roomId: OnlineSession.roomId,
+          code: OnlineSession.roomId,
+          playerToken: OnlineSession.playerToken,
+          team,
+          teamSlot
+        });
+      } else {
+        const occupied = AppState.lobbySeats.find(s => s.team === team && s.teamSlot === teamSlot);
+        if (occupied) return;
+        const me = AppState.lobbySeats.find(s => s.isSelf);
+        if (me) {
+          me.team = team;
+          me.teamSlot = teamSlot;
+          renderLobbySeats();
+        }
+      }
+    }
+
+    function fill2v2WithBots() {
+      if (OnlineSession.roomId && !OnlineSession.isHost) return;
+      AudioEngine.itemUse();
+      if (socket && OnlineSession.connected && OnlineSession.roomId) {
+        socket.emit('fill_bots_2v2', {
+          roomId: OnlineSession.roomId,
+          code: OnlineSession.roomId,
+          playerToken: OnlineSession.playerToken
+        });
+      } else {
+        const slots = [
+          { team: 'blue', teamSlot: 0 }, { team: 'blue', teamSlot: 1 },
+          { team: 'red', teamSlot: 0 }, { team: 'red', teamSlot: 1 }
+        ];
+        slots.forEach((s) => {
+          if (AppState.lobbySeats.length >= 4) return;
+          const exists = AppState.lobbySeats.some(p => p.team === s.team && p.teamSlot === s.teamSlot);
+          if (!exists) {
+            const bIdx = AppState.lobbySeats.filter(x => x.isBot).length;
+            const loadout = generateBotLoadout(bIdx + 1);
+            AppState.lobbySeats.push({
+              id: `bot_${Date.now()}_${bIdx}`,
+              name: BOT_NAMES_POOL[bIdx % BOT_NAMES_POOL.length],
+              avatar: BOT_AVATARS[bIdx % BOT_AVATARS.length],
+              isBot: true,
+              isSelf: false,
+              team: s.team,
+              teamSlot: s.teamSlot,
+              weaponId: loadout.weaponId,
+              skinId: loadout.skinId
+            });
+          }
+        });
+        renderLobbySeats();
+      }
+    }
+
+    function toggleGlobalFill() {
+      if (OnlineSession.roomId && !OnlineSession.isHost) return;
+      AppState.openToGlobalFill = !AppState.openToGlobalFill;
+      AudioEngine.itemUse();
+      if (socket && OnlineSession.connected && OnlineSession.roomId) {
+        socket.emit('toggle_global_fill', {
+          roomId: OnlineSession.roomId,
+          code: OnlineSession.roomId,
+          playerToken: OnlineSession.playerToken,
+          enabled: AppState.openToGlobalFill
+        });
+      }
+      renderLobbySeats();
     }
 
     function switchMyLobbyTeam() {
@@ -3963,13 +4174,89 @@
 
     function renderLobbySeats() {
       const grid = document.getElementById('lobbySeatsGrid');
+      const twoV2Box = document.getElementById('lobby2v2TeamsContainer');
       const countEl = document.getElementById('lobbyPlayerCount');
       const maxCountEl = document.getElementById('lobbyMaxPlayersCount');
+      const botCtrl = document.getElementById('lobbyBotControls');
       if (!grid || !countEl) return;
 
-      const maxSlots = AppState.maxRoomPlayers || 6;
+      const is2v2 = AppState.gameMode === '2v2';
+      const maxSlots = is2v2 ? 4 : (AppState.maxRoomPlayers || 6);
       countEl.textContent = AppState.lobbySeats.length;
       if (maxCountEl) maxCountEl.textContent = maxSlots;
+
+      if (is2v2 && twoV2Box) {
+        grid.classList.add('hidden');
+        twoV2Box.classList.remove('hidden');
+        if (botCtrl) botCtrl.style.display = 'none';
+
+        const blueBox = document.getElementById('lobbyTeamBlueSlots');
+        const redBox = document.getElementById('lobbyTeamRedSlots');
+        const fillCtrl = document.getElementById('lobby2v2FillControls');
+        const globBtn = document.getElementById('lobbyGlobalFillBtn');
+        if (fillCtrl) fillCtrl.style.display = (!OnlineSession.roomId || OnlineSession.isHost) ? 'grid' : 'none';
+        if (globBtn) {
+          if (AppState.openToGlobalFill) {
+            globBtn.textContent = '🌍 مفتوح للعالم (جاري البحث...)';
+            globBtn.className = 'py-2 px-2 rounded-xl bg-purple-500 text-white border border-purple-200 font-black text-[10px] cursor-pointer animate-pulse';
+          } else {
+            globBtn.textContent = '🌍 ملء أونلاين عشوائي';
+            globBtn.className = 'py-2 px-2 rounded-xl bg-purple-600/25 hover:bg-purple-600/40 border border-purple-400/50 text-purple-200 font-black text-[10px] cursor-pointer transition';
+          }
+        }
+
+        const renderTeamSlotCard = (team, slotIdx) => {
+          const seat = AppState.lobbySeats.find(s => (s.team || 'blue') === team && (typeof s.teamSlot === 'number' ? s.teamSlot : 0) === slotIdx);
+          const el = document.createElement('div');
+          if (seat) {
+            const wMeta = getWeaponMeta(seat.isSelf ? AppState.equippedWeapon : seat.weaponId);
+            el.className = `p-2 rounded-xl border ${team === 'blue' ? 'bg-sky-900/40 border-sky-400/60' : 'bg-rose-900/40 border-rose-400/60'} flex items-center gap-2 text-right`;
+            el.innerHTML = `
+              <span class="text-xl shrink-0">${seat.avatar}</span>
+              <div class="min-w-0 flex-1">
+                <div class="text-[10px] font-black text-white truncate">${seat.name}</div>
+                <div class="text-[8px] text-purple-200/85 font-bold truncate">${seat.isBot ? 'بوت 🤖' : wMeta.name}</div>
+              </div>
+            `;
+          } else {
+            el.className = `p-2.5 rounded-xl border border-dashed ${team === 'blue' ? 'border-sky-400/45 hover:bg-sky-900/35' : 'border-rose-400/45 hover:bg-rose-900/35'} text-center cursor-pointer transition`;
+            el.onclick = () => select2v2Seat(team, slotIdx);
+            el.innerHTML = `
+              <div class="text-xs font-black ${team === 'blue' ? 'text-sky-300' : 'text-rose-300'}">+ اختر هذا المقعد</div>
+              <div class="text-[8px] text-zinc-400 mt-0.5">${AppState.openToGlobalFill ? 'بانتظار لاعب أونلاين 🌍' : 'مقعد فارغ'}</div>
+            `;
+          }
+          return el;
+        };
+
+        if (blueBox) {
+          blueBox.innerHTML = '';
+          blueBox.appendChild(renderTeamSlotCard('blue', 0));
+          blueBox.appendChild(renderTeamSlotCard('blue', 1));
+        }
+        if (redBox) {
+          redBox.innerHTML = '';
+          redBox.appendChild(renderTeamSlotCard('red', 0));
+          redBox.appendChild(renderTeamSlotCard('red', 1));
+        }
+
+        VoiceManager.updateVoiceButtonsUI();
+        const startBtn = document.getElementById('startLobbyMatchBtn');
+        if (startBtn) {
+          const canStart = AppState.lobbySeats.length === 4 && (!OnlineSession.roomId || OnlineSession.isHost);
+          startBtn.disabled = !canStart;
+          startBtn.textContent = (!OnlineSession.roomId || OnlineSession.isHost)
+            ? (AppState.lobbySeats.length === 4 ? 'بدء مواجهة 2 ضد 2 🔥' : `أكمل المقاعد (${AppState.lobbySeats.length}/4) ببوتات أو أونلاين`)
+            : 'بانتظار المضيف لبدء اللعبة...';
+          startBtn.className = canStart
+            ? 'btn-3d w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm'
+            : 'w-full py-3 rounded-2xl bg-zinc-800 text-zinc-500 font-black text-xs cursor-not-allowed';
+        }
+        return;
+      }
+
+      if (twoV2Box) twoV2Box.classList.add('hidden');
+      grid.classList.remove('hidden');
       grid.innerHTML = '';
 
       for (let i = 0; i < maxSlots; i++) {
@@ -4317,7 +4604,7 @@
         return;
       }
       if (me.items.length >= MAX_ITEM_SLOTS) {
-        setActionBanner('⚠️ خانات أدواتك ممتلئة (7/7)!', 'gold', true, true);
+        setActionBanner('⚠️ خانات أدواتك ممتلئة (10/10)!', 'gold', true, true);
         return;
       }
 
@@ -4381,8 +4668,15 @@
 
     function initMatch(participants) {
       const m = AppState.match;
-      const matchMaxHp = [5, 7, 9].includes(Number(AppState.maxHearts)) ? Number(AppState.maxHearts) : 5;
       m.gameMode = AppState.gameMode || 'ffa';
+      const matchMaxHp = m.gameMode === 'chaos'
+        ? 3
+        : ([5, 7, 9].includes(Number(AppState.maxHearts)) ? Number(AppState.maxHearts) : 5);
+      if (m.gameMode === 'chaos') {
+        AppState.turnDuration = 12;
+      } else if (AppState.turnDuration === 12) {
+        AppState.turnDuration = 30;
+      }
       m.active = true;
       m.round = 1;
       m.maxHp = matchMaxHp;
@@ -4439,9 +4733,14 @@
       updateShotgunBarrelVisual(false);
 
       const aliveCount = getAlivePlayers().length;
-      const baseTotal = Math.min(8, Math.max(4, aliveCount + 2 + (Math.random() < 0.45 ? 1 : 0)));
+      const isChaos = m.gameMode === 'chaos';
+      const baseTotal = isChaos
+        ? Math.min(8, Math.max(5, aliveCount + 3))
+        : Math.min(8, Math.max(4, aliveCount + 2 + (Math.random() < 0.45 ? 1 : 0)));
       let liveRatio;
-      if (m.round === 1) {
+      if (isChaos) {
+        liveRatio = 0.48 + Math.random() * 0.20;
+      } else if (m.round === 1) {
         liveRatio = Math.random() < 0.18
           ? (0.48 + Math.random() * 0.08)
           : (0.28 + Math.random() * 0.15);
@@ -4464,7 +4763,7 @@
       }
       m.chamber = shuffled;
 
-      const itemsPerRound = Math.random() < 0.72 ? 3 : 2;
+      const itemsPerRound = isChaos ? 4 : (Math.random() < 0.72 ? 3 : 2);
       const survivalSet = new Set(['smoke', 'pillow', 'shield']);
       const lowHpThreshold = (m.maxHp || 5) >= 7 ? 2 : 1;
 
@@ -4473,7 +4772,8 @@
           if (p.items.length < MAX_ITEM_SLOTS) {
             const weights = {};
             ITEM_KEYS.forEach(k => { weights[k] = 1.0; });
-            if (m.round === 1) weights.saw = 0.14;
+            if (isChaos) { weights.saw = 2.2; weights.thief = 2.0; weights.swapper = 2.0; weights.flipper = 2.0; weights.cuffs = 1.8; weights.drink = 1.5; }
+            else if (m.round === 1) weights.saw = 0.14;
             else if (m.round === 2) weights.saw = 0.60;
 
             const heldSurvival = p.items.filter(k => survivalSet.has(k)).length;
@@ -4769,6 +5069,29 @@
         pPillowEl.classList.add('hidden');
       }
 
+      const chaosBadgeEl = document.getElementById('inGameChaosBadge');
+      if (chaosBadgeEl) {
+        if (m.gameMode === 'chaos') chaosBadgeEl.classList.remove('hidden');
+        else chaosBadgeEl.classList.add('hidden');
+      }
+
+      const stdOppsWrap = document.getElementById('opponentsStandardWrap');
+      const top2v2Row = document.getElementById('arena2v2TopRow');
+      const bot2v2Row = document.getElementById('arena2v2BottomRow');
+      const is2v2Arena = m.gameMode === '2v2';
+
+      if (stdOppsWrap && top2v2Row && bot2v2Row) {
+        if (is2v2Arena) {
+          stdOppsWrap.classList.add('hidden');
+          top2v2Row.classList.remove('hidden');
+          bot2v2Row.classList.remove('hidden');
+        } else {
+          stdOppsWrap.classList.remove('hidden');
+          top2v2Row.classList.add('hidden');
+          bot2v2Row.classList.add('hidden');
+        }
+      }
+
       const oppsGrid = document.getElementById('opponentsGridContainer');
       const opponents = m.players.filter(p => !p.isSelf);
       oppsGrid.className = opponents.length <= 2
@@ -4926,8 +5249,8 @@
                   const it = ITEMS_DB[k];
                   if (!it) return '';
                   return canBorrow
-                    ? `<button type="button" onclick="event.stopPropagation(); borrowItemFromTeammate(${idx})" title="استعارة ${it.name}" class="w-4 h-4 rounded bg-cyan-500/25 hover:bg-amber-400 hover:text-zinc-950 border border-cyan-300/50 text-[9px] flex items-center justify-center cursor-pointer transition">${it.icon}</button>`
-                    : `<span class="text-[9px] opacity-80" title="${it.name}">${it.icon}</span>`;
+                    ? `<button type="button" onclick="event.stopPropagation(); borrowItemFromTeammate(${idx})" title="استعارة ${it.name}" class="w-7 h-7 rounded-lg bg-cyan-500/30 hover:bg-amber-400 hover:text-zinc-950 active:scale-95 border border-cyan-300/60 text-sm flex items-center justify-center cursor-pointer transition shadow">${it.icon}</button>`
+                    : `<span class="w-6 h-6 rounded-lg bg-black/40 border border-cyan-500/25 text-xs flex items-center justify-center opacity-85" title="${it.name}">${it.icon}</span>`;
                 }).join('')
               : '<span class="text-[8px] text-zinc-500">لا أدوات</span>';
             return `<div class="mt-1 pt-1 border-t border-cyan-500/25 flex items-center justify-between gap-1 relative z-20">
@@ -4937,8 +5260,53 @@
           })()}
           ${isTurn ? '<div class="absolute -top-1.5 left-1.5 px-1.5 rounded bg-amber-500 text-zinc-950 text-[8px] font-black z-20">دوره</div>' : ''}
         `;
-        oppsGrid.appendChild(card);
+        if (is2v2Arena) {
+          const enemiesOnly = opponents.filter(p => !isTeammatePlayer(p));
+          if (isMate) {
+            const tr = document.getElementById('slot2v2TopRight');
+            if (tr) { tr.innerHTML = ''; tr.appendChild(card); }
+          } else if (enemiesOnly[0] && opp.id === enemiesOnly[0].id) {
+            const br = document.getElementById('slot2v2BottomRight');
+            if (br) { br.innerHTML = ''; br.appendChild(card); }
+          } else {
+            const tl = document.getElementById('slot2v2TopLeft');
+            if (tl) { tl.innerHTML = ''; tl.appendChild(card); }
+          }
+        } else {
+          oppsGrid.appendChild(card);
+        }
       });
+
+      if (is2v2Arena) {
+        const bl = document.getElementById('slot2v2BottomLeft');
+        if (bl) {
+          const myTurnActive = activeP && activeP.isSelf && me.hp > 0;
+          const myMaxHp = me.maxHp || m.maxHp || 5;
+          const hCls = myMaxHp >= 9 ? 'text-[6px]' : (myMaxHp >= 7 ? 'text-[7px]' : 'text-[8px]');
+          let selfHeartsHtml = '';
+          for (let h = 0; h < myMaxHp; h++) {
+            selfHeartsHtml += h < me.hp
+              ? `<span class="${hCls} leading-none text-red-500">❤️</span>`
+              : `<span class="${hCls} leading-none opacity-35">🖤</span>`;
+          }
+          bl.innerHTML = `
+            <div class="relative rounded-xl p-1.5 border ${myTurnActive ? 'border-amber-400 bg-amber-950/30 shadow-[0_0_12px_rgba(251,191,36,0.3)]' : 'border-cyan-400/70 bg-cyan-950/30'}">
+              <div class="flex items-center justify-between gap-1">
+                <div class="flex items-center gap-1 min-w-0">
+                  <span class="text-xs leading-none">${me.avatar || '😎'}</span>
+                  <span class="text-[10px] font-black text-amber-100 truncate">${AppState.profileName || 'أنت'}</span>
+                </div>
+                <span class="text-[8px] bg-amber-500/25 text-amber-200 px-1 rounded font-black">أنت 🔵</span>
+              </div>
+              <div class="flex items-center justify-between mt-1 gap-1">
+                <div class="flex items-center gap-[1px]">${selfHeartsHtml}</div>
+                <span class="text-[8px] font-mono text-amber-200/80">(${me.hp}/${myMaxHp})</span>
+              </div>
+              ${myTurnActive ? '<div class="absolute -top-1.5 left-1.5 px-1.5 rounded bg-amber-400 text-zinc-950 text-[8px] font-black">دورك</div>' : ''}
+            </div>
+          `;
+        }
+      }
 
       const selectedOpp = m.players.find(p => p.id === m.selectedTargetId);
       const targetLabelEl = document.getElementById('selectedTargetLabel');
@@ -5103,7 +5471,7 @@
           ? (typeof opp.itemsCount === 'number' ? opp.itemsCount : opp.items.length)
           : opp.items.length;
         const countBadgeHtml = isThief
-          ? `<span class="px-2 py-0.5 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-300 text-[10px] font-black">🧰 ${oppItemCount}/7</span>`
+          ? `<span class="px-2 py-0.5 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-300 text-[10px] font-black">🧰 ${oppItemCount}/10</span>`
           : '';
 
         btn.innerHTML = `
