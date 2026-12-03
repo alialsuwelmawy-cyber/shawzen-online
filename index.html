@@ -314,6 +314,22 @@
     .shock-overlay-active {
       animation: shockFlashOverlay 1.05s ease-out forwards;
     }
+    @keyframes fireBlastOverlay {
+      0% { opacity: 0; }
+      20% { opacity: 0.95; }
+      55% { opacity: 0.65; }
+      100% { opacity: 0; }
+    }
+    @keyframes iceFrostOverlay {
+      0% { opacity: 0; transform: scale(1.04); }
+      25% { opacity: 0.95; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1); }
+    }
+    .fire-overlay-active { animation: fireBlastOverlay 1.05s ease-out forwards; }
+    .gold-overlay-active { animation: fireBlastOverlay 1.05s ease-out forwards; }
+    .ice-overlay-active { animation: iceFrostOverlay 1.15s ease-out forwards; }
+    .shadow-overlay-active { animation: fireBlastOverlay 1.1s ease-out forwards; }
+
     .card-shocked {
       animation: shockShake 0.35s linear 3;
       border-color: #38bdf8 !important;
@@ -412,6 +428,26 @@
       </svg>
     </div>
 
+    <!-- Fire Blast Hit Overlay -->
+    <div id="selfFireOverlay" class="hidden pointer-events-none absolute inset-0 z-30"
+      style="background: radial-gradient(circle at center, rgba(254, 215, 170, 0.2) 15%, rgba(249, 115, 22, 0.55) 60%, rgba(185, 28, 28, 0.92) 100%);">
+    </div>
+
+    <!-- Royal Gold Hit Overlay -->
+    <div id="selfGoldOverlay" class="hidden pointer-events-none absolute inset-0 z-30"
+      style="background: radial-gradient(circle at center, rgba(254, 240, 138, 0.28) 18%, rgba(234, 179, 8, 0.52) 65%, rgba(161, 98, 7, 0.88) 100%);">
+    </div>
+
+    <!-- Glacier Ice Hit Overlay -->
+    <div id="selfIceOverlay" class="hidden pointer-events-none absolute inset-0 z-30"
+      style="background: radial-gradient(circle at center, rgba(224, 242, 254, 0.25) 20%, rgba(34, 211, 238, 0.55) 68%, rgba(8, 145, 178, 0.92) 100%);">
+    </div>
+
+    <!-- Gothic Shadow Hit Overlay -->
+    <div id="selfShadowOverlay" class="hidden pointer-events-none absolute inset-0 z-30"
+      style="background: radial-gradient(circle at center, rgba(168, 85, 247, 0.18) 15%, rgba(88, 28, 135, 0.65) 65%, rgba(9, 9, 11, 0.95) 100%);">
+    </div>
+
     <!-- Top Status Bar (Neon Purple Gaming Style) -->
     <header class="px-3.5 pt-3 pb-2 flex items-center justify-between bg-[#0c0521]/85 backdrop-blur-md z-30 border-b border-purple-500/20">
       <!-- Player Avatar + Name + Coins Pill -->
@@ -426,11 +462,18 @@
             <span id="headerProfileName" class="text-xs font-black text-white truncate max-w-[95px]">لاعب</span>
             <span id="onlineStatusDot" class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] shrink-0"></span>
           </div>
-          <button type="button" onclick="openRewardModal('ticket')" class="mt-0.5 inline-flex items-center gap-1.5 bg-[#1b0c42] hover:bg-[#27125c] border border-amber-400/40 px-2 py-0.5 rounded-full transition cursor-pointer">
-            <span class="text-amber-400 text-[11px]">🪙</span>
-            <span id="ticketCount" class="text-[11px] font-black text-white">5</span>
-            <span class="w-4 h-4 rounded-full bg-amber-400 text-zinc-950 text-[11px] font-black flex items-center justify-center leading-none">+</span>
-          </button>
+          <div class="mt-0.5 flex items-center gap-1">
+            <button type="button" onclick="openArmoryModal('currency')" class="inline-flex items-center gap-1 bg-[#1b0c42] hover:bg-[#27125c] border border-amber-400/45 px-2 py-0.5 rounded-full transition cursor-pointer" title="النقود — لشراء الدخول والمباريات">
+              <span class="text-amber-400 text-[10px]">🪙</span>
+              <span id="coinCount" class="text-[10px] font-black text-amber-200">1000</span>
+              <span class="w-3.5 h-3.5 rounded-full bg-amber-400 text-zinc-950 text-[10px] font-black flex items-center justify-center leading-none">+</span>
+            </button>
+            <button type="button" onclick="openArmoryModal('currency')" class="inline-flex items-center gap-1 bg-[#1b0c42] hover:bg-[#27125c] border border-cyan-400/45 px-2 py-0.5 rounded-full transition cursor-pointer" title="الجواهر — للسكنات الأسطورية">
+              <span class="text-cyan-300 text-[10px]">💎</span>
+              <span id="gemCount" class="text-[10px] font-black text-cyan-200">15</span>
+              <span class="w-3.5 h-3.5 rounded-full bg-cyan-400 text-zinc-950 text-[10px] font-black flex items-center justify-center leading-none">+</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -536,7 +579,7 @@
 
       <!-- QUICK SUMMARY STRIP: DAILY REWARDS | YOUR LEVEL | YOUR STATS -->
       <div class="mt-2 rounded-2xl royal-panel p-2.5 grid grid-cols-3 gap-1.5 items-center text-center">
-        <button type="button" onclick="openRewardModal('ticket')" class="flex flex-col items-center justify-center gap-0.5 hover:opacity-90 transition cursor-pointer">
+        <button type="button" onclick="openRewardModal('gems')" class="flex flex-col items-center justify-center gap-0.5 hover:opacity-90 transition cursor-pointer">
           <span class="text-xl leading-none">🎁</span>
           <span class="text-[10px] font-black text-white mt-0.5">مكافآت يومية</span>
           <span class="text-[9px] text-purple-200/75 font-semibold">لا تفوتها</span>
@@ -808,6 +851,18 @@
             </div>
           </div>
 
+          <div id="hostEntryBetSection" class="mt-2.5 pt-2 border-t border-zinc-800/80">
+            <div class="text-[11px] text-amber-300 font-bold mb-1.5 text-right">🪙 مبلغ الدخول للرهان (النقود):</div>
+            <div class="flex items-center justify-between gap-2 bg-zinc-950 border border-amber-500/35 rounded-xl p-1.5">
+              <button type="button" id="lobbyBetMinusBtn" onclick="stepEntryBet(-1)" class="w-9 h-8 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white font-black text-base cursor-pointer transition">−</button>
+              <div class="text-center flex-1">
+                <div id="lobbyBetDisplay" class="text-sm font-black text-amber-300">100 🪙</div>
+                <div class="text-[9px] text-zinc-400">الفائز يربح مجموع الرهان!</div>
+              </div>
+              <button type="button" id="lobbyBetPlusBtn" onclick="stepEntryBet(1)" class="w-9 h-8 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 font-black text-base cursor-pointer transition">+</button>
+            </div>
+          </div>
+
           <div id="guestDurationNotice" class="hidden mt-2 pt-1.5 border-t border-zinc-800 text-[10px] text-amber-300/90 font-bold">
             إعدادات المضيف: <span id="guestDurationValue">30</span> ثانية • <span id="guestMaxPlayersValue">6</span> لاعبين • <span id="guestMaxHeartsValue">5</span> قلوب ❤️
           </div>
@@ -1031,9 +1086,9 @@
         <span>المهام</span>
         <span id="questsReadyDot" class="hidden absolute top-1 left-3 w-2.5 h-2.5 rounded-full bg-red-500 border border-black animate-pulse"></span>
       </button>
-      <button type="button" id="navTabArmory" onclick="openArmoryModal('weapons')" class="py-1.5 px-1 rounded-2xl text-purple-200/70 hover:text-white font-bold text-[10px] flex flex-col items-center justify-center gap-0.5 transition cursor-pointer">
-        <span class="text-base leading-none">🎨</span>
-        <span>المظاهر</span>
+      <button type="button" id="navTabArmory" onclick="openArmoryModal('mythic')" class="py-1.5 px-1 rounded-2xl text-purple-200/70 hover:text-white font-bold text-[10px] flex flex-col items-center justify-center gap-0.5 transition cursor-pointer">
+        <span class="text-base leading-none">🛒</span>
+        <span>المتجر</span>
       </button>
       <button type="button" id="navTabProfile" onclick="switchMainTab('profile')" class="relative py-1.5 px-1 rounded-2xl text-purple-200/70 hover:text-white font-bold text-[10px] flex flex-col items-center justify-center gap-0.5 transition cursor-pointer">
         <span id="navProfileAvatar" class="text-base leading-none">👤</span>
@@ -1335,60 +1390,63 @@
       </div>
     </div>
 
-    <!-- 7. WEAPONS & SKINS ARMORY MODAL (5 WEAPONS x 6 SKINS) -->
-    <div id="armoryModal" class="hidden absolute inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-      <div class="w-full max-w-sm max-h-[88vh] flex flex-col rounded-3xl bg-zinc-900 border border-purple-500/40 p-4 text-right shadow-2xl">
-        <div class="flex items-center justify-between pb-2.5 border-b border-zinc-800">
-          <div class="flex items-center gap-2">
-            <span class="text-lg">🔫</span>
-            <h3 class="text-sm font-black text-white">مستودع الأسلحة والمظاهر</h3>
+    <!-- 7. ROYAL STORE & ARMORY MODAL (MYTHIC SKINS, WEAPONS, SKINS, GEMS & COINS) -->
+    <div id="armoryModal" class="hidden absolute inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-3">
+      <div class="w-full max-w-sm max-h-[90vh] flex flex-col rounded-3xl royal-panel p-4 text-right shadow-2xl">
+        <div class="flex items-center justify-between pb-2 border-b border-purple-500/25">
+          <div class="flex items-center gap-1.5">
+            <span class="text-lg">🛒</span>
+            <h3 class="text-sm font-black text-white">المتجر الملكي</h3>
           </div>
-          <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-[11px] font-black text-amber-300">🎟️ <span id="armoryTicketDisplay">5</span></span>
-            <button type="button" onclick="toggleModal('armoryModal', false)" class="w-7 h-7 rounded-full bg-zinc-800 text-zinc-300 text-xs font-bold cursor-pointer">✕</button>
+          <div class="flex items-center gap-1.5">
+            <span class="px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-[10px] font-black text-amber-300">🪙 <span id="storeCoinDisplay">1000</span></span>
+            <span class="px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-[10px] font-black text-cyan-300">💎 <span id="storeGemDisplay">15</span></span>
+            <button type="button" onclick="toggleModal('armoryModal', false)" class="w-7 h-7 rounded-full bg-black/50 border border-purple-500/30 text-zinc-300 text-xs font-bold cursor-pointer">✕</button>
           </div>
         </div>
 
         <!-- Live Interactive Preview Box -->
-        <div class="my-2.5 p-3 rounded-2xl bg-gradient-to-b from-zinc-950 to-zinc-900 border border-zinc-800 flex flex-col items-center">
-          <div class="w-full flex items-center justify-between text-[10px] text-zinc-400 font-bold mb-1">
-            <span>معاينة السلاح والمظهر المُجهّز:</span>
+        <div class="my-2 p-2.5 rounded-2xl bg-black/55 border border-purple-500/30 flex flex-col items-center">
+          <div class="w-full flex items-center justify-between text-[10px] text-purple-200/80 font-bold mb-1">
+            <span>السلاح المُجهّز وتأثيره:</span>
             <span id="armoryPreviewLabel" class="text-amber-300 font-black">شوتكن • الفولاذ الكلاسيكي</span>
           </div>
-          <div id="armoryLivePreviewStage" class="w-48 h-16 flex items-center justify-center my-1"></div>
+          <div id="armoryLivePreviewStage" class="w-52 h-16 flex items-center justify-center my-0.5"></div>
         </div>
 
-        <!-- Two Tabs: 5 Weapons vs 6 Skins -->
-        <div class="grid grid-cols-2 gap-1.5 bg-zinc-950 p-1 rounded-2xl border border-zinc-800 mb-2.5">
-          <button type="button" id="armoryTabWeapons" onclick="switchArmoryTab('weapons')" class="py-2 rounded-xl bg-purple-600 text-white font-black text-xs transition cursor-pointer">
-            🔫 أنواع الأسلحة (5)
+        <!-- Four Store Tabs -->
+        <div class="grid grid-cols-4 gap-1 bg-black/55 p-1 rounded-2xl border border-purple-500/25 mb-2">
+          <button type="button" id="armoryTabMythic" onclick="switchArmoryTab('mythic')" class="py-1.5 rounded-xl bg-gradient-to-l from-amber-500 to-purple-600 text-white font-black text-[10px] transition cursor-pointer">
+            ✨ أسطورية
           </button>
-          <button type="button" id="armoryTabSkins" onclick="switchArmoryTab('skins')" class="py-2 rounded-xl bg-transparent text-zinc-400 hover:text-white font-bold text-xs transition cursor-pointer">
-            🎨 المظاهر والألوان (6)
+          <button type="button" id="armoryTabWeapons" onclick="switchArmoryTab('weapons')" class="py-1.5 rounded-xl bg-transparent text-zinc-400 hover:text-white font-bold text-[10px] transition cursor-pointer">
+            🔫 الأسلحة
+          </button>
+          <button type="button" id="armoryTabSkins" onclick="switchArmoryTab('skins')" class="py-1.5 rounded-xl bg-transparent text-zinc-400 hover:text-white font-bold text-[10px] transition cursor-pointer">
+            🎨 مظاهر
+          </button>
+          <button type="button" id="armoryTabCurrency" onclick="switchArmoryTab('currency')" class="py-1.5 rounded-xl bg-transparent text-cyan-300 hover:text-white font-bold text-[10px] transition cursor-pointer">
+            💎 شحن
           </button>
         </div>
 
-        <div id="armoryContentContainer" class="flex-1 space-y-2 overflow-y-auto pr-0.5"></div>
+        <div id="armoryContentContainer" class="flex-1 space-y-2 overflow-y-auto pr-0.5 min-h-[180px]"></div>
 
-        <!-- Secret Effect Code Input -->
-        <div class="mt-2.5 pt-2.5 border-t border-zinc-800/90 space-y-1.5">
+        <!-- Secret Code Input (098 unlocks ALL skins, fefo toggles lightning) -->
+        <div class="mt-2 pt-2 border-t border-purple-500/20 space-y-1">
           <div class="flex items-center justify-between">
-            <span class="text-[10px] font-bold text-zinc-400">🔐 كود التأثير السري:</span>
+            <span class="text-[10px] font-bold text-purple-200/80">🔐 الكود السري / الهدايا:</span>
             <span id="secretEffectStatusPill" class="hidden px-2 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/50 text-sky-300 text-[9px] font-black">⚡ تأثير البرق مفعّل</span>
           </div>
           <div class="flex items-center gap-1.5">
-            <input id="secretEffectCodeInput" type="text" maxlength="20" placeholder="أدخل الكود السري..." onkeydown="if(event.key==='Enter') applySecretEffectCode()"
-              class="flex-1 px-2.5 py-1.5 rounded-xl bg-zinc-950 border border-zinc-700 text-xs font-mono text-sky-300 focus:outline-none focus:border-sky-400" />
-            <button type="button" onclick="applySecretEffectCode()" class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-black text-[11px] cursor-pointer transition shrink-0">
+            <input id="secretEffectCodeInput" type="text" maxlength="20" placeholder="أدخل الكود هنا..." onkeydown="if(event.key==='Enter') applySecretEffectCode()"
+              class="flex-1 px-2.5 py-1.5 rounded-xl bg-black/60 border border-purple-500/35 text-xs font-mono text-amber-300 focus:outline-none focus:border-amber-400" />
+            <button type="button" onclick="applySecretEffectCode()" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-black text-[11px] cursor-pointer transition shrink-0">
               تفعيل
             </button>
           </div>
           <div id="secretEffectFeedback" class="text-[10px] font-bold h-3.5"></div>
         </div>
-
-        <button type="button" onclick="toggleModal('armoryModal', false)" class="mt-2 w-full py-2.5 rounded-xl bg-zinc-800 text-white font-bold text-xs cursor-pointer">
-          حفظ وإغلاق
-        </button>
       </div>
     </div>
 
@@ -1445,6 +1503,18 @@
               <button type="button" onclick="selectBotHearts(5)" id="botHeartsBtn-5" class="py-2 rounded-xl bg-emerald-500 text-zinc-950 font-black text-xs border border-emerald-400 cursor-pointer">5 • سريع</button>
               <button type="button" onclick="selectBotHearts(7)" id="botHeartsBtn-7" class="py-2 rounded-xl bg-zinc-800 text-zinc-300 font-bold text-xs border border-zinc-700 hover:bg-zinc-700 cursor-pointer">7 • متوسط</button>
               <button type="button" onclick="selectBotHearts(9)" id="botHeartsBtn-9" class="py-2 rounded-xl bg-zinc-800 text-zinc-300 font-bold text-xs border border-zinc-700 hover:bg-zinc-700 cursor-pointer">9 • ملحمي</button>
+            </div>
+          </div>
+
+          <div class="mt-3 pt-2.5 border-t border-zinc-800">
+            <div class="text-[11px] text-amber-300 font-bold mb-1.5">🪙 مبلغ الدخول (الرهان):</div>
+            <div class="flex items-center justify-between gap-2 bg-zinc-950 border border-amber-500/35 rounded-xl p-1.5">
+              <button type="button" onclick="stepEntryBet(-1)" class="w-9 h-8 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white font-black text-base cursor-pointer transition">−</button>
+              <div class="text-center flex-1">
+                <div id="botBetDisplay" class="text-sm font-black text-amber-300">100 🪙</div>
+                <div id="botBetPotHint" class="text-[9px] text-emerald-400 font-bold">الجائزة: 200 🪙</div>
+              </div>
+              <button type="button" onclick="stepEntryBet(1)" class="w-9 h-8 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 font-black text-base cursor-pointer transition">+</button>
             </div>
           </div>
         </div>
@@ -1669,6 +1739,7 @@
         maxPlayers: AppState.maxRoomPlayers,
         maxHearts: AppState.maxHearts || 5,
         gameMode: AppState.gameMode || 'ffa',
+        entryBet: typeof AppState.entryBet === 'number' ? AppState.entryBet : 100,
         uid: AppState.googleUser ? AppState.googleUser.uid : null,
         friendId: FriendsState.friendId || '',
         bio: AppState.profileBio || '',
@@ -1778,6 +1849,10 @@
       if (data && typeof data.openToGlobalFill === 'boolean') {
         AppState.openToGlobalFill = data.openToGlobalFill;
       }
+      if (data && typeof data.entryBet === 'number') {
+        AppState.entryBet = data.entryBet;
+      }
+      updateEntryBetUI();
 
       const codeEl = document.getElementById('generatedRoomCode');
       if (codeEl) codeEl.textContent = AppState.roomCode;
@@ -1943,6 +2018,10 @@
           if (typeof data.openToGlobalFill === 'boolean') {
             AppState.openToGlobalFill = data.openToGlobalFill;
           }
+          if (typeof data.entryBet === 'number') {
+            AppState.entryBet = data.entryBet;
+          }
+          updateEntryBetUI();
           updateDurationButtonsUI(AppState.turnDuration, OnlineSession.isHost);
           updateMaxPlayersButtonsUI(AppState.maxRoomPlayers, OnlineSession.isHost);
           updateMaxHeartsButtonsUI(AppState.maxHearts || 5, OnlineSession.isHost);
@@ -2353,12 +2432,9 @@
             frame.classList.add('shake-screen');
           }
           if (target && !ev.blockedByPillow) {
-            if (ev.shooterEffect === 'lightning') {
-              triggerLightningShockEffect(target);
-            } else {
-              triggerBloodEffect(target, ev.damage || 1);
-            }
-            showFloatingHpChange(ev.shooterEffect === 'lightning' ? `⚡ -${ev.damage || 1} ❤️` : `-${ev.damage || 1} ❤️`, true, target.isSelf ? 'bottom' : 'top');
+            const fxType = getSkinFiringEffect(ev.shooterSkin, ev.shooterEffect);
+            const fxLabel = triggerWeaponHitEffect(fxType, target, ev.damage || 1);
+            showFloatingHpChange(fxLabel, true, target.isSelf ? 'bottom' : 'top');
           }
         } else {
           AudioEngine.blankClick();
@@ -2660,28 +2736,28 @@
         id: 'pistol',
         name: 'مسدس',
         icon: '🔫',
-        price: 6,
+        price: 800,
         badge: 'خفيف وسريع'
       },
       {
         id: 'ak47',
         name: 'كلاشنكوف',
         icon: '💥',
-        price: 10,
+        price: 1500,
         badge: 'هجومي تكتيكي'
       },
       {
         id: 'bazooka',
         name: 'بازوكا',
         icon: '🚀',
-        price: 14,
+        price: 2500,
         badge: 'قاذف صاروخي'
       },
       {
         id: 'cannon',
         name: 'مدفع',
         icon: '💣',
-        price: 18,
+        price: 4000,
         badge: 'مدفع حربي ثقيل'
       }
     ];
@@ -2705,8 +2781,10 @@
       {
         id: 'gold',
         name: 'الذهب الملكي',
-        price: 8,
-        badge: 'أسطوري 👑',
+        price: 1200,
+        currency: 'coins',
+        effect: 'gold',
+        badge: 'تأثير الذهب ✨',
         glow: 'drop-shadow-[0_0_14px_rgba(234,179,8,0.45)]',
         stock: '#713f12',
         stockStroke: '#eab308',
@@ -2720,8 +2798,10 @@
       {
         id: 'crimson',
         name: 'النيون القرمزي',
-        price: 12,
-        badge: 'ناري 🔥',
+        price: 1800,
+        currency: 'coins',
+        effect: 'fire',
+        badge: 'تأثير النيران 🔥',
         glow: 'drop-shadow-[0_0_14px_rgba(239,68,68,0.5)]',
         stock: '#450a0a',
         stockStroke: '#ef4444',
@@ -2735,8 +2815,10 @@
       {
         id: 'carbon',
         name: 'التكتيكي الأسود',
-        price: 15,
-        badge: 'نخبة ⚡',
+        price: 2400,
+        currency: 'coins',
+        effect: 'lightning',
+        badge: 'تأثير البرق ⚡',
         glow: 'drop-shadow-[0_0_14px_rgba(56,189,248,0.45)]',
         stock: '#09090b',
         stockStroke: '#0284c7',
@@ -2750,7 +2832,9 @@
       {
         id: 'sumerian',
         name: 'الحضارة السومرية 🏛️',
-        price: 18,
+        price: 45,
+        currency: 'gems',
+        effect: 'gold',
         badge: 'بلاد الرافدين • لازورد وذهب',
         glow: 'drop-shadow-[0_0_16px_rgba(45,212,191,0.55)]',
         stock: '#4c1d05',
@@ -2765,7 +2849,9 @@
       {
         id: 'egyptian',
         name: 'الحضارة المصرية 🏺',
-        price: 22,
+        price: 60,
+        currency: 'gems',
+        effect: 'gold',
         badge: 'إرث الفراعنة • عين حورس',
         glow: 'drop-shadow-[0_0_16px_rgba(250,204,21,0.6)]',
         stock: '#09090b',
@@ -2775,7 +2861,81 @@
         barrel: '#18181b',
         barrelStroke: '#eab308',
         pump: 'url(#egyptianTurquoise)',
-        sight: '#facc15'
+        sight: '#facc15',
+        currency: 'gems',
+        effect: 'gold'
+      },
+      {
+        id: 'mythic_angelic',
+        name: 'أجنحة النور الملائكية 🪽',
+        price: 180,
+        currency: 'gems',
+        mythic: true,
+        effect: 'gold',
+        badge: 'أسطوري نادر • هالة النور والذهب ✨',
+        glow: 'drop-shadow-[0_0_18px_rgba(253,224,71,0.75)]',
+        stock: '#f4f4f5',
+        stockStroke: '#eab308',
+        receiver: '#ffffff',
+        receiverStroke: '#f59e0b',
+        barrel: '#e4e4e7',
+        barrelStroke: '#fbbf24',
+        pump: '#ca8a04',
+        sight: '#38bdf8'
+      },
+      {
+        id: 'mythic_shadow',
+        name: 'مسدس الظلام القوطي 🦇',
+        price: 220,
+        currency: 'gems',
+        mythic: true,
+        effect: 'shadow',
+        badge: 'أسطوري نادر • انفجار الظلام القرمزي 🌑',
+        glow: 'drop-shadow-[0_0_18px_rgba(168,85,247,0.75)]',
+        stock: '#09090b',
+        stockStroke: '#52525b',
+        receiver: '#18181b',
+        receiverStroke: '#a1a1aa',
+        barrel: '#09090b',
+        barrelStroke: '#71717a',
+        pump: '#27272a',
+        sight: '#a855f7'
+      },
+      {
+        id: 'mythic_gold_colt',
+        name: 'كولت الذهب الملكي 👑',
+        price: 260,
+        currency: 'gems',
+        mythic: true,
+        effect: 'gold',
+        badge: 'أسطوري نادر • عيار 38 ذهب خالص ✨',
+        glow: 'drop-shadow-[0_0_20px_rgba(250,204,21,0.85)]',
+        stock: '#f8fafc',
+        stockStroke: '#eab308',
+        receiver: '#facc15',
+        receiverStroke: '#fef08a',
+        barrel: '#eab308',
+        barrelStroke: '#fef9c3',
+        pump: '#ca8a04',
+        sight: '#fde047'
+      },
+      {
+        id: 'mythic_glacier',
+        name: 'بندقية الجليد الصاعق ❄️',
+        price: 320,
+        currency: 'gems',
+        mythic: true,
+        effect: 'ice',
+        badge: 'أسطوري فائق • تجميد وصقيع جليدي 🧊',
+        glow: 'drop-shadow-[0_0_22px_rgba(34,211,238,0.9)]',
+        stock: '#083344',
+        stockStroke: '#38bdf8',
+        receiver: '#0284c7',
+        receiverStroke: '#bae6fd',
+        barrel: '#22d3ee',
+        barrelStroke: '#e0f2fe',
+        pump: '#0ea5e9',
+        sight: '#ffffff'
       }
     ];
 
@@ -2838,7 +2998,63 @@
 
       let bodyHtml = '';
 
-      if (weaponId === 'pistol') {
+      if (skinId === 'mythic_angelic') {
+        // Angelic Winged White & Gold Pistol (Image 1)
+        bodyHtml = `
+          <polygon points="75,42 22,22 52,46" fill="#eab308" stroke="#fef08a" stroke-width="1.4"/>
+          <polygon points="82,48 16,44 58,56" fill="#facc15" stroke="#fef08a" stroke-width="1.4"/>
+          <polygon points="88,54 34,68 72,62" fill="#ca8a04" stroke="#fde047" stroke-width="1.3"/>
+          <path d="M92,54 L126,54 L114,92 C110,95 98,94 94,88 L86,74 Z" fill="#f4f4f5" stroke="#d4d4d8" stroke-width="2"/>
+          <path d="M98,64 L116,64 L108,88 L92,85 Z" fill="#d97706" stroke="#fde047" stroke-width="1.2"/>
+          <path d="M124,54 C124,68 145,68 148,54" fill="none" stroke="#d4d4d8" stroke-width="2.5"/>
+          <rect x="102" y="28" width="${isSawed ? 120 : 165}" height="24" rx="4" fill="#ffffff" stroke="#e4e4e7" stroke-width="2"/>
+          <rect x="108" y="36" width="${isSawed ? 110 : 155}" height="7" rx="2" fill="#f59e0b"/>
+          <circle cx="116" cy="40" r="10" fill="#facc15" stroke="#fef08a" stroke-width="2"/>
+          <circle cx="116" cy="40" r="5.5" fill="#1e1b4b" stroke="#38bdf8" stroke-width="1.5"/>
+        `;
+      } else if (skinId === 'mythic_shadow') {
+        // Gothic Shadow Ornate Revolver (Image 2)
+        bodyHtml = `
+          <path d="M84,54 L122,52 L106,90 C98,94 84,92 78,84 L74,70 Z" fill="#18181b" stroke="#71717a" stroke-width="2"/>
+          <path d="M86,66 L108,62 M82,76 L102,72" stroke="#52525b" stroke-width="2"/>
+          <path d="M122,54 C124,70 146,70 148,54" fill="none" stroke="#71717a" stroke-width="2.5"/>
+          <rect x="112" y="34" width="44" height="22" rx="4" fill="#09090b" stroke="#a1a1aa" stroke-width="1.8"/>
+          <line x1="120" y1="36" x2="120" y2="54" stroke="#52525b" stroke-width="2"/>
+          <line x1="134" y1="36" x2="134" y2="54" stroke="#52525b" stroke-width="2"/>
+          <line x1="148" y1="36" x2="148" y2="54" stroke="#52525b" stroke-width="2"/>
+          <path d="M156,34 L${isSawed ? 235 : 280},34 L${isSawed ? 245 : 292},42 L${isSawed ? 230 : 276},50 L${isSawed ? 225 : 270},62 L${isSawed ? 215 : 258},50 L156,52 Z" fill="#09090b" stroke="#d4d4d8" stroke-width="1.8"/>
+          <line x1="162" y1="42" x2="${isSawed ? 228 : 272}" y2="42" stroke="#a855f7" stroke-width="2"/>
+          <polygon points="104,34 114,24 122,34" fill="#27272a" stroke="#a1a1aa" stroke-width="1.2"/>
+        `;
+      } else if (skinId === 'mythic_gold_colt') {
+        // Royal Gold Colt .38 Super with Pearl Grip (Image 3)
+        const slideW = isSawed ? 105 : 155;
+        bodyHtml = `
+          <path d="M88,52 L126,52 L114,92 C110,95 98,95 92,90 L80,84 Z" fill="#eab308" stroke="#fef08a" stroke-width="2"/>
+          <path d="M92,56 L120,56 L110,88 L88,84 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+          <circle cx="104" cy="72" r="5" fill="#eab308" stroke="#fef08a" stroke-width="1.2"/>
+          <path d="M126,53 C128,68 148,68 150,53" fill="none" stroke="#fef08a" stroke-width="2.5"/>
+          <rect x="102" y="28" width="${slideW}" height="24" rx="3" fill="url(#egyptianGold_${uid})" stroke="#fef9c3" stroke-width="2"/>
+          <line x1="112" y1="30" x2="112" y2="50" stroke="#92400e" stroke-width="1.5"/>
+          <line x1="118" y1="30" x2="118" y2="50" stroke="#92400e" stroke-width="1.5"/>
+          <line x1="124" y1="30" x2="124" y2="50" stroke="#92400e" stroke-width="1.5"/>
+          <rect x="152" y="34" width="38" height="6" rx="1" fill="#78350f" fill-opacity="0.45"/>
+          <circle cx="${102 + slideW - 6}" cy="26" r="2.8" fill="#fef08a"/>
+        `;
+      } else if (skinId === 'mythic_glacier') {
+        // Glacier Frost Crystalline Assault Rifle (Image 4)
+        const barrelLen = isSawed ? 95 : 145;
+        bodyHtml = `
+          <polygon points="16,46 80,40 82,62 22,78 10,66" fill="#0c4a6e" stroke="#7dd3fc" stroke-width="2"/>
+          <polygon points="28,54 64,50 62,62 32,68" fill="#082f49"/>
+          <polygon points="80,36 184,32 190,62 82,64" fill="#0284c7" stroke="#bae6fd" stroke-width="2"/>
+          <polygon points="104,64 120,64 112,88 96,86" fill="#0369a1" stroke="#7dd3fc" stroke-width="1.6"/>
+          <polygon points="140,62 162,62 178,94 158,96" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="1.8"/>
+          <polygon points="184,36 ${184 + barrelLen},30 ${184 + barrelLen + 14},46 ${184 + barrelLen},58 184,56" fill="#22d3ee" stroke="#ffffff" stroke-width="2"/>
+          <polygon points="120,34 134,18 148,34 166,16 180,34 202,20 218,36" fill="#e0f2fe" fill-opacity="0.88" stroke="#38bdf8" stroke-width="1.3"/>
+          <polygon points="196,44 238,24 226,44 264,28 248,48 286,44 252,58" fill="#cffafe" fill-opacity="0.9"/>
+        `;
+      } else if (weaponId === 'pistol') {
         const slideW = isSawed ? 92 : 132;
         const muzzleX = 112 + slideW;
         bodyHtml = `
@@ -2947,6 +3163,9 @@
       googleUser: null,
       selectedModalAvatar: '😎',
       tickets: 5,
+      coins: 1000,
+      gems: 15,
+      entryBet: 100,
       wins: 0,
       matches: 0,
       streak: 0,
@@ -3021,6 +3240,8 @@
         if (typeof data.profileAvatar === 'string' && data.profileAvatar.trim()) AppState.profileAvatar = data.profileAvatar.trim();
         if (typeof data.profileBio === 'string') AppState.profileBio = data.profileBio.trim().slice(0, 40);
         if (typeof data.tickets === 'number') AppState.tickets = data.tickets;
+        if (typeof data.coins === 'number') AppState.coins = Math.max(0, data.coins);
+        if (typeof data.gems === 'number') AppState.gems = Math.max(0, data.gems);
         if (typeof data.wins === 'number') AppState.wins = data.wins;
         if (typeof data.matches === 'number') AppState.matches = data.matches;
         if (typeof data.streak === 'number') AppState.streak = data.streak;
@@ -3064,6 +3285,8 @@
         profileAvatar: AppState.profileAvatar,
         profileBio: AppState.profileBio,
         tickets: AppState.tickets,
+        coins: AppState.coins,
+        gems: AppState.gems,
         wins: AppState.wins,
         matches: AppState.matches,
         streak: AppState.streak,
@@ -3185,6 +3408,111 @@
           renderGameUI();
         }, 1250);
       }
+    }
+
+    const ENTRY_BET_TIERS = [0, 100, 250, 500, 1000, 2500, 5000, 10000];
+
+    function updateEntryBetUI() {
+      const bet = typeof AppState.entryBet === 'number' ? AppState.entryBet : 100;
+      const label = bet === 0 ? 'مجاني (0 🪙)' : `${bet.toLocaleString()} 🪙`;
+      const lEl = document.getElementById('lobbyBetDisplay');
+      const bEl = document.getElementById('botBetDisplay');
+      const potEl = document.getElementById('botBetPotHint');
+      if (lEl) lEl.textContent = label;
+      if (bEl) bEl.textContent = label;
+      if (potEl) {
+        const playersCnt = AppState.gameMode === '2v2' ? 4 : ((AppState.selectedBotCount || 1) + 1);
+        potEl.textContent = bet === 0 ? 'لعب ودي مجاني' : `الجائزة للفائز: ${(bet * playersCnt).toLocaleString()} 🪙`;
+      }
+      const minusBtn = document.getElementById('lobbyBetMinusBtn');
+      const plusBtn = document.getElementById('lobbyBetPlusBtn');
+      const canEdit = !OnlineSession.roomId || OnlineSession.isHost;
+      if (minusBtn) minusBtn.disabled = !canEdit;
+      if (plusBtn) plusBtn.disabled = !canEdit;
+    }
+
+    function stepEntryBet(delta) {
+      if (OnlineSession.roomId && !OnlineSession.isHost) return;
+      const curIdx = Math.max(0, ENTRY_BET_TIERS.indexOf(AppState.entryBet));
+      const nextIdx = Math.max(0, Math.min(ENTRY_BET_TIERS.length - 1, curIdx + delta));
+      AppState.entryBet = ENTRY_BET_TIERS[nextIdx];
+      updateEntryBetUI();
+      AudioEngine.itemUse();
+      if (socket && OnlineSession.connected && OnlineSession.roomId && OnlineSession.isHost) {
+        socket.emit('update_settings', {
+          roomId: OnlineSession.roomId,
+          code: OnlineSession.roomId,
+          playerToken: OnlineSession.playerToken,
+          turnDuration: AppState.turnDuration,
+          maxPlayers: AppState.maxRoomPlayers,
+          maxHearts: AppState.maxHearts || 5,
+          gameMode: AppState.gameMode,
+          entryBet: AppState.entryBet
+        });
+      }
+    }
+
+    function getSkinFiringEffect(skinId, explicitEffect) {
+      if (explicitEffect === 'lightning') return 'lightning';
+      const s = WEAPON_SKINS.find(x => x.id === skinId);
+      return (s && s.effect) ? s.effect : null;
+    }
+
+    function triggerWeaponHitEffect(effectType, targetPlayer, damage) {
+      if (effectType === 'lightning') {
+        triggerLightningShockEffect(targetPlayer);
+        return `⚡ -${damage} ❤️`;
+      }
+      if (effectType === 'fire') {
+        AudioEngine.liveBlast();
+        const ov = document.getElementById('selfFireOverlay');
+        if (ov) {
+          ov.classList.remove('hidden', 'fire-overlay-active');
+          void ov.offsetWidth;
+          ov.classList.add('fire-overlay-active');
+          setTimeout(() => ov.classList.add('hidden'), 1080);
+        }
+        triggerBloodEffect(targetPlayer, damage);
+        return `🔥 -${damage} ❤️`;
+      }
+      if (effectType === 'gold') {
+        AudioEngine.win();
+        const ov = document.getElementById('selfGoldOverlay');
+        if (ov) {
+          ov.classList.remove('hidden', 'gold-overlay-active');
+          void ov.offsetWidth;
+          ov.classList.add('gold-overlay-active');
+          setTimeout(() => ov.classList.add('hidden'), 1080);
+        }
+        triggerBloodEffect(targetPlayer, damage);
+        return `✨ -${damage} ❤️`;
+      }
+      if (effectType === 'ice') {
+        AudioEngine.shieldBlock();
+        const ov = document.getElementById('selfIceOverlay');
+        if (ov) {
+          ov.classList.remove('hidden', 'ice-overlay-active');
+          void ov.offsetWidth;
+          ov.classList.add('ice-overlay-active');
+          setTimeout(() => ov.classList.add('hidden'), 1180);
+        }
+        triggerBloodEffect(targetPlayer, damage);
+        return `❄️ -${damage} ❤️`;
+      }
+      if (effectType === 'shadow') {
+        AudioEngine.lose();
+        const ov = document.getElementById('selfShadowOverlay');
+        if (ov) {
+          ov.classList.remove('hidden', 'shadow-overlay-active');
+          void ov.offsetWidth;
+          ov.classList.add('shadow-overlay-active');
+          setTimeout(() => ov.classList.add('hidden'), 1120);
+        }
+        triggerBloodEffect(targetPlayer, damage);
+        return `🦇 -${damage} ❤️`;
+      }
+      triggerBloodEffect(targetPlayer, damage);
+      return `-${damage} ❤️`;
     }
 
     function triggerLightningShockEffect(targetPlayer) {
@@ -3358,11 +3686,1552 @@
     }
 
     function updateTicketsAndStatsUI() {
-      const el = document.getElementById('ticketCount');
-      if (el) el.textContent = AppState.tickets;
+      const cEl = document.getElementById('coinCount');
+      const gEl = document.getElementById('gemCount');
+      if (cEl) cEl.textContent = (AppState.coins || 0).toLocaleString();
+      if (gEl) gEl.textContent = (AppState.gems || 0).toLocaleString();
 
-      const armoryEl = document.getElementById('armoryTicketDisplay');
-      if (armoryEl) armoryEl.textContent = AppState.tickets;
+      const scEl = document.getElementById('storeCoinDisplay');
+      const sgEl = document.getElementById('storeGemDisplay');
+      if (scEl) scEl.textContent = (AppState.coins || 0).toLocaleString();
+      if (sgEl) sgEl.textContent = (AppState.gems || 0).toLocaleString();
+      updateEntryBetUI();
+
+      const wMeta = getWeaponMeta(AppState.equippedWeapon);
+      const sMeta = getSkinMeta(AppState.equippedSkin);
+      const menuBadge = document.getElementById('menuEquippedBadge');
+      if (menuBadge) menuBadge.textContent = `${wMeta.name} • ${sMeta.name}`;
+
+      const winsEl = document.getElementById('statMenuWins');
+      const matchesEl = document.getElementById('statMenuMatches');
+      const rateEl = document.getElementById('statMenuWinRate');
+      const streakEl = document.getElementById('statMenuStreak');
+
+      if (winsEl) winsEl.textContent = AppState.wins;
+      if (matchesEl) matchesEl.textContent = AppState.matches;
+      if (rateEl) {
+        const pct = AppState.matches > 0 ? Math.round((AppState.wins / AppState.matches) * 100) : 0;
+        rateEl.textContent = `${pct}%`;
+      }
+      if (streakEl) streakEl.textContent = `${AppState.streak} 🔥`;
+
+      if (typeof ensureDailyQuestsFresh === 'function') ensureDailyQuestsFresh();
+      const reqXp = xpRequiredForLevel(AppState.level);
+      const lvlEl = document.getElementById('menuLevelBadge');
+      const titleEl = document.getElementById('menuPlayerTitle');
+      const xpTxt = document.getElementById('menuXpText');
+      const xpFill = document.getElementById('menuXpBarFill');
+      const shieldPill = document.getElementById('menuStreakShieldPill');
+      const antiTiltEl = document.getElementById('antiTiltMenuBanner');
+
+      if (lvlEl) lvlEl.textContent = `المستوى ${AppState.level}`;
+      const qLvlEl = document.getElementById('quickStripLevelText');
+      if (qLvlEl) qLvlEl.textContent = `Lv.${AppState.level} • ${AppState.equippedTitle || 'مبتدئ'}`;
+      const qStatsEl = document.getElementById('quickStripStatsText');
+      if (qStatsEl) {
+        const losses = Math.max(0, (AppState.matches || 0) - (AppState.wins || 0));
+        qStatsEl.textContent = `${AppState.wins || 0} فوز • ${losses} خسارة`;
+      }
+      if (titleEl) titleEl.textContent = AppState.equippedTitle || 'منافس جديد';
+      if (xpTxt) xpTxt.textContent = `${AppState.xp} / ${reqXp} XP`;
+      if (xpFill) xpFill.style.width = `${Math.min(100, Math.round((AppState.xp / Math.max(1, reqXp)) * 100))}%`;
+      if (shieldPill) shieldPill.textContent = `🛡️ درع السلسلة: ${AppState.streakShields}`;
+      if (antiTiltEl) {
+        if (AppState.antiTiltActive) antiTiltEl.classList.remove('hidden');
+        else antiTiltEl.classList.add('hidden');
+      }
+      if (typeof updateQuestsReadyDot === 'function') updateQuestsReadyDot();
+    }
+
+    function openArmoryModal(defaultTab = 'mythic') {
+      AppState.armoryActiveTab = defaultTab;
+      switchArmoryTab(defaultTab);
+      toggleModal('armoryModal', true);
+    }
+
+    function switchArmoryTab(tab) {
+      AppState.armoryActiveTab = tab;
+      const tabs = {
+        mythic: document.getElementById('armoryTabMythic'),
+        weapons: document.getElementById('armoryTabWeapons'),
+        skins: document.getElementById('armoryTabSkins'),
+        currency: document.getElementById('armoryTabCurrency')
+      };
+      Object.entries(tabs).forEach(([k, btn]) => {
+        if (!btn) return;
+        if (k === tab) {
+          btn.className = k === 'mythic'
+            ? 'py-1.5 rounded-xl bg-gradient-to-l from-amber-500 to-purple-600 text-white font-black text-[10px] transition cursor-pointer'
+            : (k === 'currency'
+              ? 'py-1.5 rounded-xl bg-cyan-500 text-zinc-950 font-black text-[10px] transition cursor-pointer'
+              : 'py-1.5 rounded-xl bg-purple-600 text-white font-black text-[10px] transition cursor-pointer');
+        } else {
+          btn.className = 'py-1.5 rounded-xl bg-transparent text-zinc-400 hover:text-white font-bold text-[10px] transition cursor-pointer';
+        }
+      });
+      renderArmoryContent();
+    }
+
+    function renderArmoryContent() {
+      const container = document.getElementById('armoryContentContainer');
+      const scEl = document.getElementById('storeCoinDisplay');
+      const sgEl = document.getElementById('storeGemDisplay');
+      const previewStage = document.getElementById('armoryLivePreviewStage');
+      const previewLabel = document.getElementById('armoryPreviewLabel');
+
+      if (scEl) scEl.textContent = (AppState.coins || 0).toLocaleString();
+      if (sgEl) sgEl.textContent = (AppState.gems || 0).toLocaleString();
+
+      const curW = getWeaponMeta(AppState.equippedWeapon);
+      const curS = getSkinMeta(AppState.equippedSkin);
+      if (previewLabel) previewLabel.textContent = `${curW.name} • ${curS.name}`;
+      if (previewStage) {
+        previewStage.innerHTML = renderWeaponSVG(AppState.equippedWeapon, AppState.equippedSkin, false, 'w-full h-full', AppState.equippedEffect);
+      }
+
+      const secretPill = document.getElementById('secretEffectStatusPill');
+      if (secretPill) {
+        if (AppState.equippedEffect === 'lightning') secretPill.classList.remove('hidden');
+        else secretPill.classList.add('hidden');
+      }
+
+      if (!container) return;
+      container.innerHTML = '';
+
+      if (AppState.armoryActiveTab === 'mythic') {
+        const mythics = WEAPON_SKINS.filter(s => s.mythic);
+        mythics.forEach(skin => {
+          const isUnlocked = AppState.unlockedSkins.includes(skin.id);
+          const isEquipped = AppState.equippedSkin === skin.id;
+          const row = document.createElement('div');
+          row.className = `p-2.5 rounded-2xl border flex items-center justify-between transition ${
+            isEquipped
+              ? 'bg-amber-950/40 border-amber-400 shadow-[0_0_14px_rgba(251,191,36,0.3)]'
+              : 'bg-gradient-to-l from-purple-950/50 via-black/70 to-black/70 border-amber-500/40'
+          }`;
+
+          let actionHtml = '';
+          if (isEquipped) {
+            actionHtml = `<span class="px-2.5 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400 text-amber-300 text-[10px] font-black">مُجهّز ✓</span>`;
+          } else if (isUnlocked) {
+            actionHtml = `<button type="button" onclick="equipWeaponSkin('${skin.id}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-black cursor-pointer">تجهيز</button>`;
+          } else {
+            const canAfford = (AppState.gems || 0) >= skin.price;
+            actionHtml = `<button type="button" onclick="buyWeaponSkin('${skin.id}')" class="px-2.5 py-1.5 rounded-xl ${canAfford ? 'bg-cyan-400 hover:bg-cyan-300 text-zinc-950' : 'bg-zinc-800 text-zinc-400'} text-[10px] font-black cursor-pointer">${skin.price} 💎</button>`;
+          }
+
+          row.innerHTML = `
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-16 h-11 rounded-xl bg-black/70 border border-amber-400/50 flex items-center justify-center p-1 shrink-0">
+                ${renderWeaponSVG(AppState.equippedWeapon, skin.id, false, 'w-full h-full')}
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs font-black text-amber-300 truncate">${skin.name}</div>
+                <div class="text-[9px] text-purple-200/80 truncate">${skin.badge}</div>
+              </div>
+            </div>
+            <div class="shrink-0">${actionHtml}</div>
+          `;
+          container.appendChild(row);
+        });
+      } else if (AppState.armoryActiveTab === 'weapons') {
+        WEAPON_TYPES.forEach(w => {
+          const isUnlocked = AppState.unlockedWeapons.includes(w.id);
+          const isEquipped = AppState.equippedWeapon === w.id;
+          const row = document.createElement('div');
+          row.className = `p-2.5 rounded-2xl border flex items-center justify-between transition ${
+            isEquipped ? 'bg-purple-950/40 border-purple-400' : 'bg-black/50 border-zinc-800'
+          }`;
+          let actionHtml = '';
+          if (isEquipped) {
+            actionHtml = `<span class="px-3 py-1.5 rounded-xl bg-purple-500/20 border border-purple-400 text-purple-300 text-[10px] font-black">مُجهّز ✓</span>`;
+          } else if (isUnlocked) {
+            actionHtml = `<button type="button" onclick="equipWeaponType('${w.id}')" class="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-[10px] font-black cursor-pointer">تجهيز</button>`;
+          } else {
+            const canAfford = (AppState.coins || 0) >= w.price;
+            actionHtml = `<button type="button" onclick="buyWeaponType('${w.id}')" class="px-2.5 py-1.5 rounded-xl ${canAfford ? 'bg-amber-400 hover:bg-amber-300 text-zinc-950' : 'bg-zinc-800 text-zinc-500'} text-[10px] font-black cursor-pointer">${w.price.toLocaleString()} 🪙</button>`;
+          }
+          row.innerHTML = `
+            <div class="flex items-center gap-2.5">
+              <div class="w-16 h-10 rounded-xl bg-zinc-900 border border-zinc-700 flex items-center justify-center p-1">
+                ${renderWeaponSVG(w.id, AppState.equippedSkin, false, 'w-full h-full')}
+              </div>
+              <div>
+                <div class="text-xs font-black text-white">${w.name}</div>
+                <div class="text-[10px] text-zinc-400">${w.badge}</div>
+              </div>
+            </div>
+            <div>${actionHtml}</div>
+          `;
+          container.appendChild(row);
+        });
+      } else if (AppState.armoryActiveTab === 'skins') {
+        WEAPON_SKINS.filter(s => !s.mythic).forEach(skin => {
+          const isUnlocked = AppState.unlockedSkins.includes(skin.id);
+          const isEquipped = AppState.equippedSkin === skin.id;
+          const isGemSkin = skin.currency === 'gems';
+          const row = document.createElement('div');
+          row.className = `p-2.5 rounded-2xl border flex items-center justify-between transition ${
+            isEquipped ? 'bg-purple-950/40 border-purple-400' : 'bg-black/50 border-zinc-800'
+          }`;
+          let actionHtml = '';
+          if (isEquipped) {
+            actionHtml = `<span class="px-3 py-1.5 rounded-xl bg-purple-500/20 border border-purple-400 text-purple-300 text-[10px] font-black">مُجهّز ✓</span>`;
+          } else if (isUnlocked) {
+            actionHtml = `<button type="button" onclick="equipWeaponSkin('${skin.id}')" class="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-[10px] font-black cursor-pointer">تجهيز</button>`;
+          } else {
+            const canAfford = isGemSkin ? ((AppState.gems || 0) >= skin.price) : ((AppState.coins || 0) >= skin.price);
+            actionHtml = `<button type="button" onclick="buyWeaponSkin('${skin.id}')" class="px-2.5 py-1.5 rounded-xl ${canAfford ? (isGemSkin ? 'bg-cyan-400 text-zinc-950' : 'bg-amber-400 text-zinc-950') : 'bg-zinc-800 text-zinc-500'} text-[10px] font-black cursor-pointer">${skin.price.toLocaleString()} ${isGemSkin ? '💎' : '🪙'}</button>`;
+          }
+          row.innerHTML = `
+            <div class="flex items-center gap-2.5">
+              <div class="w-16 h-10 rounded-xl bg-zinc-900 border border-zinc-700 flex items-center justify-center p-1">
+                ${renderWeaponSVG(AppState.equippedWeapon, skin.id, false, 'w-full h-full')}
+              </div>
+              <div>
+                <div class="text-xs font-black text-white">${skin.name}</div>
+                <div class="text-[10px] text-zinc-400">${skin.badge}</div>
+              </div>
+            </div>
+            <div>${actionHtml}</div>
+          `;
+          container.appendChild(row);
+        });
+      } else {
+        // Currency Tab: Watch Ad for +5 Gems, Convert Gems -> Coins, Buy Gem Packs
+        container.innerHTML = `
+          <div class="p-3 rounded-2xl bg-gradient-to-l from-cyan-950/60 to-purple-950/60 border border-cyan-400/50 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-black text-cyan-200">🎬 إعلان الجواهر المجاني</div>
+              <div class="text-[10px] text-zinc-300">شاهد إعلاناً قصيراً واحصل على جواهر نادرة</div>
+            </div>
+            <button type="button" onclick="toggleModal('armoryModal', false); openRewardModal('gems');" class="px-3 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-zinc-950 font-black text-xs cursor-pointer shrink-0">+5 💎</button>
+          </div>
+
+          <div class="text-[11px] font-black text-amber-300 pt-1">🪙 تحويل الجواهر إلى نقود للعب:</div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="convertGemsToCoins(10, 1000)" class="p-2.5 rounded-2xl bg-black/55 hover:bg-amber-950/40 border border-amber-500/35 text-center cursor-pointer transition">
+              <div class="text-sm font-black text-amber-300">+1,000 🪙</div>
+              <div class="text-[10px] font-bold text-cyan-300 mt-0.5">مقابل 10 💎</div>
+            </button>
+            <button type="button" onclick="convertGemsToCoins(40, 5000)" class="p-2.5 rounded-2xl bg-black/55 hover:bg-amber-950/40 border border-amber-500/35 text-center cursor-pointer transition">
+              <div class="text-sm font-black text-amber-300">+5,000 🪙</div>
+              <div class="text-[10px] font-bold text-cyan-300 mt-0.5">مقابل 40 💎</div>
+            </button>
+          </div>
+
+          <div class="text-[11px] font-black text-cyan-300 pt-1">💎 باقات شحن الجواهر (المتجر):</div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="purchaseGemPack(80, '$1.99')" class="p-2.5 rounded-2xl bg-black/55 hover:bg-cyan-950/40 border border-cyan-400/40 text-center cursor-pointer transition">
+              <div class="text-sm font-black text-cyan-300">80 💎</div>
+              <div class="text-[10px] font-bold text-emerald-400 mt-0.5">$1.99</div>
+            </button>
+            <button type="button" onclick="purchaseGemPack(350, '$6.99')" class="p-2.5 rounded-2xl bg-gradient-to-b from-cyan-950/60 to-black/70 border border-amber-400/60 text-center cursor-pointer transition">
+              <div class="text-sm font-black text-amber-300">350 💎 🔥</div>
+              <div class="text-[10px] font-bold text-emerald-400 mt-0.5">$6.99 • الأفضل</div>
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    function convertGemsToCoins(gemCost, coinGain) {
+      if ((AppState.gems || 0) < gemCost) {
+        AudioEngine.blankClick();
+        alert(`تحتاج إلى ${gemCost} جوهرة 💎 لإتمام التحويل!`);
+        return;
+      }
+      AppState.gems -= gemCost;
+      AppState.coins = (AppState.coins || 0) + coinGain;
+      AudioEngine.win();
+      saveProfile(true);
+      updateTicketsAndStatsUI();
+      renderArmoryContent();
+    }
+
+    function purchaseGemPack(amount, priceLabel) {
+      AudioEngine.win();
+      AppState.gems = (AppState.gems || 0) + amount;
+      saveProfile(true);
+      updateTicketsAndStatsUI();
+      renderArmoryContent();
+      const fb = document.getElementById('secretEffectFeedback');
+      if (fb) {
+        fb.className = 'text-[10px] font-bold text-emerald-400 h-3.5';
+        fb.textContent = `✓ تم شحن +${amount} 💎 (${priceLabel}) بنجاح!`;
+      }
+    }
+
+    function buyWeaponType(weaponId) {
+      const w = WEAPON_TYPES.find(item => item.id === weaponId);
+      if (!w || AppState.unlockedWeapons.includes(weaponId)) return;
+      if ((AppState.coins || 0) < w.price) {
+        switchArmoryTab('currency');
+        return;
+      }
+      AppState.coins -= w.price;
+      AppState.unlockedWeapons.push(weaponId);
+      AppState.equippedWeapon = weaponId;
+      saveProfile();
+      updateTicketsAndStatsUI();
+      updateTableActiveWeaponVisual();
+      AudioEngine.healSound();
+      renderArmoryContent();
+    }
+
+    function equipWeaponType(weaponId) {
+      if (!AppState.unlockedWeapons.includes(weaponId)) return;
+      AppState.equippedWeapon = weaponId;
+      saveProfile();
+      updateTicketsAndStatsUI();
+      updateTableActiveWeaponVisual();
+      AudioEngine.itemUse();
+      renderArmoryContent();
+    }
+
+    function buyWeaponSkin(skinId) {
+      const skin = WEAPON_SKINS.find(s => s.id === skinId);
+      if (!skin || AppState.unlockedSkins.includes(skinId)) return;
+      const isGemSkin = skin.currency === 'gems';
+      if (isGemSkin) {
+        if ((AppState.gems || 0) < skin.price) {
+          switchArmoryTab('currency');
+          return;
+        }
+        AppState.gems -= skin.price;
+      } else {
+        if ((AppState.coins || 0) < skin.price) {
+          switchArmoryTab('currency');
+          return;
+        }
+        AppState.coins -= skin.price;
+      }
+      AppState.unlockedSkins.push(skinId);
+      AppState.equippedSkin = skinId;
+      saveProfile();
+      updateTicketsAndStatsUI();
+      updateTableActiveWeaponVisual();
+      AudioEngine.win();
+      renderArmoryContent();
+    }
+
+    function equipWeaponSkin(skinId) {
+      if (!AppState.unlockedSkins.includes(skinId)) return;
+      AppState.equippedSkin = skinId;
+      saveProfile();
+      updateTicketsAndStatsUI();
+      updateTableActiveWeaponVisual();
+      AudioEngine.itemUse();
+      renderArmoryContent();
+    }
+
+    function applySecretEffectCode() {
+      const inp = document.getElementById('secretEffectCodeInput');
+      const fb = document.getElementById('secretEffectFeedback');
+      if (!inp || !fb) return;
+
+      const code = inp.value.trim().toLowerCase();
+      if (code === '098') {
+        WEAPON_SKINS.forEach(s => {
+          if (!AppState.unlockedSkins.includes(s.id)) {
+            AppState.unlockedSkins.push(s.id);
+          }
+        });
+        inp.value = '';
+        saveProfile(true);
+        updateTableActiveWeaponVisual();
+        renderArmoryContent();
+        AudioEngine.win();
+        fb.className = 'text-[10px] font-bold text-amber-300 h-3.5';
+        fb.textContent = '👑 كود 098: تم فتح جميع السكنات الأسطورية والعادية مجاناً!';
+      } else if (code === 'fefo') {
+        if (!AppState.unlockedSecretEffects.includes('lightning')) {
+          AppState.unlockedSecretEffects.push('lightning');
+        }
+        AppState.equippedEffect = (AppState.equippedEffect === 'lightning') ? null : 'lightning';
+        inp.value = '';
+        saveProfile(true);
+        updateTableActiveWeaponVisual();
+        renderArmoryContent();
+        if (AppState.equippedEffect === 'lightning') {
+          AudioEngine.lightningZap();
+          fb.className = 'text-[10px] font-bold text-sky-300 h-3.5';
+          fb.textContent = '⚡ تم تفعيل تأثير البرق السري على جميع أسلحتك!';
+        } else {
+          AudioEngine.blankClick();
+          fb.className = 'text-[10px] font-bold text-zinc-400 h-3.5';
+          fb.textContent = 'تم إيقاف تأثير البرق مؤقتاً.';
+        }
+      } else {
+        AudioEngine.blankClick();
+        fb.className = 'text-[10px] font-bold text-red-400 h-3.5';
+        fb.textContent = '❌ كود غير صحيح!';
+      }
+    }
+
+    function toggleMute() {
+        isMuted = !isMuted;
+        return isMuted;
+      }
+
+      function playTone(freq, type, duration, vol = 0.2, slideTo = null) {
+        if (isMuted) return;
+        init();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, ctx.currentTime);
+          if (slideTo) {
+            osc.frequency.exponentialRampToValueAtTime(slideTo, ctx.currentTime + duration);
+          }
+          gain.gain.setValueAtTime(vol, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + duration);
+        } catch (e) {}
+      }
+
+      function playNoise(duration, filterFreq = 800, vol = 0.4) {
+        if (isMuted) return;
+        init();
+        if (!ctx) return;
+        try {
+          const bufferSize = ctx.sampleRate * duration;
+          const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate || 44100);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = Math.random() * 2 - 1;
+          }
+          const noise = ctx.createBufferSource();
+          noise.buffer = buffer;
+
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(filterFreq, ctx.currentTime);
+
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(vol, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(ctx.destination);
+          noise.start();
+        } catch (e) {}
+      }
+
+      return {
+        toggleMute,
+        vibrate,
+        rack: () => {
+          playTone(220, 'sawtooth', 0.08, 0.15, 340);
+          setTimeout(() => playTone(310, 'square', 0.09, 0.15, 190), 110);
+        },
+        liveBlast: () => {
+          vibrate([90, 40, 120]);
+          playNoise(0.55, 1100, 0.65);
+          playTone(110, 'sawtooth', 0.45, 0.5, 28);
+        },
+        bloodHit: () => {
+          playNoise(0.28, 650, 0.35);
+          playTone(150, 'sine', 0.25, 0.3, 55);
+        },
+        heartbeat: () => {
+          playTone(62, 'sine', 0.14, 0.25, 28);
+          setTimeout(() => playTone(50, 'sine', 0.14, 0.16, 24), 180);
+        },
+        lightningZap: () => {
+          vibrate([45, 25, 70, 25, 110]);
+          playNoise(0.32, 3200, 0.48);
+          playTone(1400, 'sawtooth', 0.14, 0.26, 260);
+          setTimeout(() => playTone(1850, 'square', 0.12, 0.2, 340), 75);
+        },
+        blankClick: () => {
+          vibrate(25);
+          playTone(950, 'triangle', 0.05, 0.25, 400);
+          setTimeout(() => playTone(1200, 'sine', 0.04, 0.15), 55);
+        },
+        itemUse: () => {
+          vibrate(20);
+          playTone(440, 'sine', 0.12, 0.18, 660);
+        },
+        shieldBlock: () => {
+          vibrate([40, 30, 60]);
+          playTone(520, 'triangle', 0.15, 0.25, 880);
+          setTimeout(() => playTone(780, 'sine', 0.2, 0.22, 420), 100);
+        },
+        pillowSoft: () => {
+          vibrate(30);
+          playNoise(0.22, 420, 0.3);
+          playTone(260, 'sine', 0.22, 0.22, 160);
+        },
+        sawSound: () => {
+          vibrate([30, 20, 30]);
+          playTone(180, 'sawtooth', 0.25, 0.22, 520);
+        },
+        healSound: () => {
+          playTone(330, 'sine', 0.15, 0.2, 440);
+          setTimeout(() => playTone(440, 'sine', 0.2, 0.2, 587), 130);
+        },
+        win: () => {
+          vibrate([60, 40, 80, 40, 120]);
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+            setTimeout(() => playTone(f, 'triangle', 0.25, 0.2), i * 110);
+          });
+        },
+        lose: () => {
+          vibrate(150);
+          [320, 280, 240, 180].forEach((f, i) => {
+            setTimeout(() => playTone(f, 'sawtooth', 0.28, 0.18), i * 140);
+          });
+        }
+      };
+    })();
+
+    /**
+     * 3. ITEM CATALOG (10 ITEMS), WEAPON TYPES (5 WEAPONS) & SKINS (6 SKINS)
+     */
+    const MAX_ITEM_SLOTS = 10;
+
+    const ITEMS_DB = {
+      glass: {
+        id: 'glass',
+        name: 'عدسة مكبرة',
+        icon: '🔍',
+        desc: 'تكشف لك سراً نوع الرصاصة الحالية في بيت النار (حية أم فارغة) دون علم الخصم.'
+      },
+      saw: {
+        id: 'saw',
+        name: 'منشار يدوي',
+        icon: '🪚',
+        desc: 'يقص فوهة السلاح ليضاعف ضرر الطلقة الحية القادمة إلى 2 نقطة صحة.'
+      },
+      drink: {
+        id: 'drink',
+        name: 'شراب الطاقة',
+        icon: '🥤',
+        desc: 'يسحب أقسام السلاح ويُخرج الرصاصة الحالية دون إطلاقها مع كشف نوعها للجميع.'
+      },
+      cuffs: {
+        id: 'cuffs',
+        name: 'قيود حديدية',
+        icon: '⛓️',
+        desc: 'تُقيّد الخصم وتجعله يتخطى دوره القادم بالكامل.'
+      },
+      smoke: {
+        id: 'smoke',
+        name: 'براسيتول',
+        icon: '💊',
+        desc: 'يُسكّن الألم ويستعيد +1 نقطة من شريط الصحة الخاص بك فوراً.'
+      },
+      thief: {
+        id: 'thief',
+        name: 'السارق',
+        icon: '🦝',
+        desc: 'يكشف عدد أدوات خصومك، وعند اختيار خصم يكشف لك جميع أدواته لتختار الأداة التي تريد سرقتها.'
+      },
+      swapper: {
+        id: 'swapper',
+        name: 'المبادل',
+        icon: '🔄',
+        desc: 'يقوم بتبديل جميع أدواتك الحالية مع جميع أدوات أي خصم تختاره داخل الغرفة.'
+      },
+      flipper: {
+        id: 'flipper',
+        name: 'القلاب',
+        icon: '🔁',
+        desc: 'يقلب الرصاصة الحالية داخل السلاح (إن كانت فارغة تتحول حية، وإن كانت حية تتحول فارغة).'
+      },
+      shield: {
+        id: 'shield',
+        name: 'الدرع',
+        icon: '🛡️',
+        desc: 'يحميك من الأدوات التي يستخدمها الخصوم ضدك (السارق، المبادل، والقيود) لمدة 3 أدوار أو حتى يصد أداة هجومية واحدة فيُلغى.'
+      },
+      pillow: {
+        id: 'pillow',
+        name: 'الوسادة السرية',
+        icon: '🛏️',
+        desc: 'تحميك سراً من ضربة الرصاصة الحية لمرة واحدة لمدة دورين دون أن يظهر للخصوم أنك استخدمتها.'
+      }
+    };
+
+    const WEAPON_TYPES = [
+      {
+        id: 'shotgun',
+        name: 'شوتكن',
+        icon: '🔫',
+        price: 0,
+        badge: 'مجاني • كلاسيكي'
+      },
+      {
+        id: 'pistol',
+        name: 'مسدس',
+        icon: '🔫',
+        price: 800,
+        badge: 'خفيف وسريع'
+      },
+      {
+        id: 'ak47',
+        name: 'كلاشنكوف',
+        icon: '💥',
+        price: 1500,
+        badge: 'هجومي تكتيكي'
+      },
+      {
+        id: 'bazooka',
+        name: 'بازوكا',
+        icon: '🚀',
+        price: 2500,
+        badge: 'قاذف صاروخي'
+      },
+      {
+        id: 'cannon',
+        name: 'مدفع',
+        icon: '💣',
+        price: 4000,
+        badge: 'مدفع حربي ثقيل'
+      }
+    ];
+
+    const WEAPON_SKINS = [
+      {
+        id: 'classic',
+        name: 'الفولاذ الكلاسيكي',
+        price: 0,
+        badge: 'مجاني',
+        glow: 'drop-shadow-[0_12px_14px_rgba(0,0,0,0.85)]',
+        stock: '#451a03',
+        stockStroke: '#78350f',
+        receiver: '#27272a',
+        receiverStroke: '#52525b',
+        barrel: '#3f3f46',
+        barrelStroke: '#71717a',
+        pump: '#78350f',
+        sight: '#ef4444'
+      },
+      {
+        id: 'gold',
+        name: 'الذهب الملكي',
+        price: 1200,
+        currency: 'coins',
+        effect: 'gold',
+        badge: 'تأثير الذهب ✨',
+        glow: 'drop-shadow-[0_0_14px_rgba(234,179,8,0.45)]',
+        stock: '#713f12',
+        stockStroke: '#eab308',
+        receiver: '#eab308',
+        receiverStroke: '#fef08a',
+        barrel: '#fde047',
+        barrelStroke: '#ca8a04',
+        pump: '#18181b',
+        sight: '#38bdf8'
+      },
+      {
+        id: 'crimson',
+        name: 'النيون القرمزي',
+        price: 1800,
+        currency: 'coins',
+        effect: 'fire',
+        badge: 'تأثير النيران 🔥',
+        glow: 'drop-shadow-[0_0_14px_rgba(239,68,68,0.5)]',
+        stock: '#450a0a',
+        stockStroke: '#ef4444',
+        receiver: '#991b1b',
+        receiverStroke: '#f87171',
+        barrel: '#ef4444',
+        barrelStroke: '#fecaca',
+        pump: '#18181b',
+        sight: '#fde047'
+      },
+      {
+        id: 'carbon',
+        name: 'التكتيكي الأسود',
+        price: 2400,
+        currency: 'coins',
+        effect: 'lightning',
+        badge: 'تأثير البرق ⚡',
+        glow: 'drop-shadow-[0_0_14px_rgba(56,189,248,0.45)]',
+        stock: '#09090b',
+        stockStroke: '#0284c7',
+        receiver: '#18181b',
+        receiverStroke: '#38bdf8',
+        barrel: '#0284c7',
+        barrelStroke: '#7dd3fc',
+        pump: '#0c4a6e',
+        sight: '#34d399'
+      },
+      {
+        id: 'sumerian',
+        name: 'الحضارة السومرية 🏛️',
+        price: 45,
+        currency: 'gems',
+        effect: 'gold',
+        badge: 'بلاد الرافدين • لازورد وذهب',
+        glow: 'drop-shadow-[0_0_16px_rgba(45,212,191,0.55)]',
+        stock: '#4c1d05',
+        stockStroke: '#eab308',
+        receiver: 'url(#sumerianGold)',
+        receiverStroke: '#fef08a',
+        barrel: 'url(#sumerianLapis)',
+        barrelStroke: '#fde047',
+        pump: '#1e3a8a',
+        sight: '#2dd4bf'
+      },
+      {
+        id: 'egyptian',
+        name: 'الحضارة المصرية 🏺',
+        price: 60,
+        currency: 'gems',
+        effect: 'gold',
+        badge: 'إرث الفراعنة • عين حورس',
+        glow: 'drop-shadow-[0_0_16px_rgba(250,204,21,0.6)]',
+        stock: '#09090b',
+        stockStroke: '#facc15',
+        receiver: 'url(#egyptianGold)',
+        receiverStroke: '#fef08a',
+        barrel: '#18181b',
+        barrelStroke: '#eab308',
+        pump: 'url(#egyptianTurquoise)',
+        sight: '#facc15',
+        currency: 'gems',
+        effect: 'gold'
+      },
+      {
+        id: 'mythic_angelic',
+        name: 'أجنحة النور الملائكية 🪽',
+        price: 180,
+        currency: 'gems',
+        mythic: true,
+        effect: 'gold',
+        badge: 'أسطوري نادر • هالة النور والذهب ✨',
+        glow: 'drop-shadow-[0_0_18px_rgba(253,224,71,0.75)]',
+        stock: '#f4f4f5',
+        stockStroke: '#eab308',
+        receiver: '#ffffff',
+        receiverStroke: '#f59e0b',
+        barrel: '#e4e4e7',
+        barrelStroke: '#fbbf24',
+        pump: '#ca8a04',
+        sight: '#38bdf8'
+      },
+      {
+        id: 'mythic_shadow',
+        name: 'مسدس الظلام القوطي 🦇',
+        price: 220,
+        currency: 'gems',
+        mythic: true,
+        effect: 'shadow',
+        badge: 'أسطوري نادر • انفجار الظلام القرمزي 🌑',
+        glow: 'drop-shadow-[0_0_18px_rgba(168,85,247,0.75)]',
+        stock: '#09090b',
+        stockStroke: '#52525b',
+        receiver: '#18181b',
+        receiverStroke: '#a1a1aa',
+        barrel: '#09090b',
+        barrelStroke: '#71717a',
+        pump: '#27272a',
+        sight: '#a855f7'
+      },
+      {
+        id: 'mythic_gold_colt',
+        name: 'كولت الذهب الملكي 👑',
+        price: 260,
+        currency: 'gems',
+        mythic: true,
+        effect: 'gold',
+        badge: 'أسطوري نادر • عيار 38 ذهب خالص ✨',
+        glow: 'drop-shadow-[0_0_20px_rgba(250,204,21,0.85)]',
+        stock: '#f8fafc',
+        stockStroke: '#eab308',
+        receiver: '#facc15',
+        receiverStroke: '#fef08a',
+        barrel: '#eab308',
+        barrelStroke: '#fef9c3',
+        pump: '#ca8a04',
+        sight: '#fde047'
+      },
+      {
+        id: 'mythic_glacier',
+        name: 'بندقية الجليد الصاعق ❄️',
+        price: 320,
+        currency: 'gems',
+        mythic: true,
+        effect: 'ice',
+        badge: 'أسطوري فائق • تجميد وصقيع جليدي 🧊',
+        glow: 'drop-shadow-[0_0_22px_rgba(34,211,238,0.9)]',
+        stock: '#083344',
+        stockStroke: '#38bdf8',
+        receiver: '#0284c7',
+        receiverStroke: '#bae6fd',
+        barrel: '#22d3ee',
+        barrelStroke: '#e0f2fe',
+        pump: '#0ea5e9',
+        sight: '#ffffff'
+      }
+    ];
+
+    const ITEM_KEYS = Object.keys(ITEMS_DB);
+    const BOT_NAMES_POOL = ['Bot_Alpha', 'Bot_Sniper', 'Bot_Shadow', 'Bot_Viper', 'Bot_Ghost'];
+    const BOT_AVATARS = ['🤖', '🦾', '👾', '🎭', '💀'];
+
+    /**
+     * 4. DYNAMIC WEAPON + SKIN SVG RENDERER (5 WEAPONS x 6 SKINS)
+     */
+    let weaponSvgUid = 0;
+    function renderWeaponSVG(weaponId, skinId, isSawed = false, sizeClass = 'w-full h-full', effectId = null) {
+      weaponSvgUid++;
+      const uid = weaponSvgUid;
+      const skin = WEAPON_SKINS.find(s => s.id === skinId) || WEAPON_SKINS[0];
+
+      const resolveFill = (val) => {
+        if (!val || !val.startsWith('url(#')) return val;
+        return val.replace(')', `_${uid})`);
+      };
+
+      const stockFill = resolveFill(skin.stock);
+      const receiverFill = resolveFill(skin.receiver);
+      const barrelFill = resolveFill(skin.barrel);
+      const pumpFill = resolveFill(skin.pump);
+
+      const defsHtml = `
+        <defs>
+          <linearGradient id="sumerianLapis_${uid}" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#172554"/><stop offset="50%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#1e3a8a"/>
+          </linearGradient>
+          <linearGradient id="sumerianGold_${uid}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#eab308"/><stop offset="100%" stop-color="#a16207"/>
+          </linearGradient>
+          <linearGradient id="egyptianGold_${uid}" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#b45309"/><stop offset="45%" stop-color="#facc15"/><stop offset="75%" stop-color="#fde047"/><stop offset="100%" stop-color="#92400e"/>
+          </linearGradient>
+          <linearGradient id="egyptianTurquoise_${uid}" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#0f766e"/><stop offset="50%" stop-color="#2dd4bf"/><stop offset="100%" stop-color="#115e59"/>
+          </linearGradient>
+        </defs>
+      `;
+
+      let civOrnaments = '';
+      if (skin.id === 'sumerian') {
+        civOrnaments = `
+          <circle cx="145" cy="50" r="5" fill="#1e3a8a" stroke="#fef08a" stroke-width="1.4"/>
+          <circle cx="145" cy="50" r="2" fill="#2dd4bf"/>
+          <path d="M175,44 L181,46 L175,48 M188,44 L194,46 L188,48 M202,46 L212,46" stroke="#fef08a" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+        `;
+      } else if (skin.id === 'egyptian') {
+        civOrnaments = `
+          <path d="M136,50 Q146,42 156,50 Q146,56 136,50 Z" fill="#09090b" stroke="#fef08a" stroke-width="1.3"/>
+          <circle cx="146" cy="49.5" r="2.5" fill="#2dd4bf"/>
+          <path d="M146,54 L146,59 L140,61" fill="none" stroke="#fef08a" stroke-width="1.3" stroke-linecap="round"/>
+          <rect x="176" y="42" width="5" height="9" fill="#facc15"/>
+          <rect x="190" y="42" width="5" height="9" fill="#2dd4bf"/>
+        `;
+      }
+
+      let bodyHtml = '';
+
+      if (skinId === 'mythic_angelic') {
+        // Angelic Winged White & Gold Pistol (Image 1)
+        bodyHtml = `
+          <polygon points="75,42 22,22 52,46" fill="#eab308" stroke="#fef08a" stroke-width="1.4"/>
+          <polygon points="82,48 16,44 58,56" fill="#facc15" stroke="#fef08a" stroke-width="1.4"/>
+          <polygon points="88,54 34,68 72,62" fill="#ca8a04" stroke="#fde047" stroke-width="1.3"/>
+          <path d="M92,54 L126,54 L114,92 C110,95 98,94 94,88 L86,74 Z" fill="#f4f4f5" stroke="#d4d4d8" stroke-width="2"/>
+          <path d="M98,64 L116,64 L108,88 L92,85 Z" fill="#d97706" stroke="#fde047" stroke-width="1.2"/>
+          <path d="M124,54 C124,68 145,68 148,54" fill="none" stroke="#d4d4d8" stroke-width="2.5"/>
+          <rect x="102" y="28" width="${isSawed ? 120 : 165}" height="24" rx="4" fill="#ffffff" stroke="#e4e4e7" stroke-width="2"/>
+          <rect x="108" y="36" width="${isSawed ? 110 : 155}" height="7" rx="2" fill="#f59e0b"/>
+          <circle cx="116" cy="40" r="10" fill="#facc15" stroke="#fef08a" stroke-width="2"/>
+          <circle cx="116" cy="40" r="5.5" fill="#1e1b4b" stroke="#38bdf8" stroke-width="1.5"/>
+        `;
+      } else if (skinId === 'mythic_shadow') {
+        // Gothic Shadow Ornate Revolver (Image 2)
+        bodyHtml = `
+          <path d="M84,54 L122,52 L106,90 C98,94 84,92 78,84 L74,70 Z" fill="#18181b" stroke="#71717a" stroke-width="2"/>
+          <path d="M86,66 L108,62 M82,76 L102,72" stroke="#52525b" stroke-width="2"/>
+          <path d="M122,54 C124,70 146,70 148,54" fill="none" stroke="#71717a" stroke-width="2.5"/>
+          <rect x="112" y="34" width="44" height="22" rx="4" fill="#09090b" stroke="#a1a1aa" stroke-width="1.8"/>
+          <line x1="120" y1="36" x2="120" y2="54" stroke="#52525b" stroke-width="2"/>
+          <line x1="134" y1="36" x2="134" y2="54" stroke="#52525b" stroke-width="2"/>
+          <line x1="148" y1="36" x2="148" y2="54" stroke="#52525b" stroke-width="2"/>
+          <path d="M156,34 L${isSawed ? 235 : 280},34 L${isSawed ? 245 : 292},42 L${isSawed ? 230 : 276},50 L${isSawed ? 225 : 270},62 L${isSawed ? 215 : 258},50 L156,52 Z" fill="#09090b" stroke="#d4d4d8" stroke-width="1.8"/>
+          <line x1="162" y1="42" x2="${isSawed ? 228 : 272}" y2="42" stroke="#a855f7" stroke-width="2"/>
+          <polygon points="104,34 114,24 122,34" fill="#27272a" stroke="#a1a1aa" stroke-width="1.2"/>
+        `;
+      } else if (skinId === 'mythic_gold_colt') {
+        // Royal Gold Colt .38 Super with Pearl Grip (Image 3)
+        const slideW = isSawed ? 105 : 155;
+        bodyHtml = `
+          <path d="M88,52 L126,52 L114,92 C110,95 98,95 92,90 L80,84 Z" fill="#eab308" stroke="#fef08a" stroke-width="2"/>
+          <path d="M92,56 L120,56 L110,88 L88,84 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+          <circle cx="104" cy="72" r="5" fill="#eab308" stroke="#fef08a" stroke-width="1.2"/>
+          <path d="M126,53 C128,68 148,68 150,53" fill="none" stroke="#fef08a" stroke-width="2.5"/>
+          <rect x="102" y="28" width="${slideW}" height="24" rx="3" fill="url(#egyptianGold_${uid})" stroke="#fef9c3" stroke-width="2"/>
+          <line x1="112" y1="30" x2="112" y2="50" stroke="#92400e" stroke-width="1.5"/>
+          <line x1="118" y1="30" x2="118" y2="50" stroke="#92400e" stroke-width="1.5"/>
+          <line x1="124" y1="30" x2="124" y2="50" stroke="#92400e" stroke-width="1.5"/>
+          <rect x="152" y="34" width="38" height="6" rx="1" fill="#78350f" fill-opacity="0.45"/>
+          <circle cx="${102 + slideW - 6}" cy="26" r="2.8" fill="#fef08a"/>
+        `;
+      } else if (skinId === 'mythic_glacier') {
+        // Glacier Frost Crystalline Assault Rifle (Image 4)
+        const barrelLen = isSawed ? 95 : 145;
+        bodyHtml = `
+          <polygon points="16,46 80,40 82,62 22,78 10,66" fill="#0c4a6e" stroke="#7dd3fc" stroke-width="2"/>
+          <polygon points="28,54 64,50 62,62 32,68" fill="#082f49"/>
+          <polygon points="80,36 184,32 190,62 82,64" fill="#0284c7" stroke="#bae6fd" stroke-width="2"/>
+          <polygon points="104,64 120,64 112,88 96,86" fill="#0369a1" stroke="#7dd3fc" stroke-width="1.6"/>
+          <polygon points="140,62 162,62 178,94 158,96" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="1.8"/>
+          <polygon points="184,36 ${184 + barrelLen},30 ${184 + barrelLen + 14},46 ${184 + barrelLen},58 184,56" fill="#22d3ee" stroke="#ffffff" stroke-width="2"/>
+          <polygon points="120,34 134,18 148,34 166,16 180,34 202,20 218,36" fill="#e0f2fe" fill-opacity="0.88" stroke="#38bdf8" stroke-width="1.3"/>
+          <polygon points="196,44 238,24 226,44 264,28 248,48 286,44 252,58" fill="#cffafe" fill-opacity="0.9"/>
+        `;
+      } else if (weaponId === 'pistol') {
+        const slideW = isSawed ? 92 : 132;
+        const muzzleX = 112 + slideW;
+        bodyHtml = `
+          <path d="M95,52 L130,52 L118,90 C116,94 108,94 103,91 L88,86 Z" fill="${stockFill}" stroke="${skin.stockStroke}" stroke-width="2"/>
+          <line x1="100" y1="62" x2="118" y2="62" stroke="${skin.receiverStroke}" stroke-width="1.5"/>
+          <line x1="97" y1="71" x2="115" y2="71" stroke="${skin.receiverStroke}" stroke-width="1.5"/>
+          <path d="M128,53 C128,68 148,68 150,53" fill="none" stroke="${skin.receiverStroke}" stroke-width="2.5"/>
+          <path d="M137,54 L134,62" stroke="#d4d4d8" stroke-width="2" stroke-linecap="round"/>
+          <rect x="110" y="44" width="${slideW - 8}" height="10" rx="2" fill="${receiverFill}" stroke="${skin.receiverStroke}" stroke-width="1.5"/>
+          <rect x="108" y="30" width="${slideW}" height="16" rx="3" fill="${barrelFill}" stroke="${skin.barrelStroke}" stroke-width="1.8"/>
+          <rect x="155" y="33" width="24" height="7" rx="1.5" fill="#09090b" stroke="${skin.receiverStroke}" stroke-width="1"/>
+          <rect x="104" y="27" width="6" height="4" rx="1" fill="${pumpFill}"/>
+          <circle cx="${muzzleX - 5}" cy="28" r="2.5" fill="${skin.sight}"/>
+        `;
+      } else if (weaponId === 'ak47') {
+        const barrelW = isSawed ? 70 : 118;
+        const muzzleX = 182 + barrelW;
+        bodyHtml = `
+          <path d="M14,50 L86,44 L90,62 L24,80 C17,82 12,76 12,68 Z" fill="${stockFill}" stroke="${skin.stockStroke}" stroke-width="2"/>
+          <rect x="85" y="38" width="98" height="24" rx="3" fill="${receiverFill}" stroke="${skin.receiverStroke}" stroke-width="2"/>
+          <path d="M102,62 L118,62 L111,86 L96,84 Z" fill="${stockFill}" stroke="${skin.stockStroke}" stroke-width="1.8"/>
+          <path d="M136,62 L158,62 C162,76 168,88 178,94 L161,98 C150,89 142,76 136,62 Z" fill="${pumpFill}" stroke="${skin.barrelStroke}" stroke-width="1.8"/>
+          <rect x="183" y="41" width="54" height="17" rx="2" fill="${pumpFill}" stroke="${skin.stockStroke}" stroke-width="1.5"/>
+          <rect x="183" y="35" width="${barrelW - 18}" height="6" rx="1.5" fill="${receiverFill}" stroke="${skin.receiverStroke}" stroke-width="1.2"/>
+          <rect x="183" y="44" width="${barrelW}" height="8" rx="1.5" fill="${barrelFill}" stroke="${skin.barrelStroke}" stroke-width="1.5"/>
+          <polygon points="${muzzleX - 10},44 ${muzzleX - 10},34 ${muzzleX - 5},34 ${muzzleX - 5},44" fill="${skin.sight}"/>
+        `;
+      } else if (weaponId === 'bazooka') {
+        const tubeW = isSawed ? 175 : 245;
+        const tubeX = 35;
+        bodyHtml = `
+          <polygon points="18,32 36,38 36,62 18,68" fill="${pumpFill}" stroke="${skin.receiverStroke}" stroke-width="2"/>
+          <rect x="${tubeX}" y="38" width="${tubeW}" height="24" rx="4" fill="${barrelFill}" stroke="${skin.barrelStroke}" stroke-width="2"/>
+          <rect x="75" y="36" width="12" height="28" rx="2" fill="${receiverFill}" stroke="${skin.receiverStroke}" stroke-width="1.5"/>
+          <rect x="155" y="36" width="12" height="28" rx="2" fill="${receiverFill}" stroke="${skin.receiverStroke}" stroke-width="1.5"/>
+          <rect x="115" y="62" width="14" height="24" rx="2" fill="${stockFill}" stroke="${skin.stockStroke}" stroke-width="1.8"/>
+          <rect x="142" y="62" width="12" height="20" rx="2" fill="${stockFill}" stroke="${skin.stockStroke}" stroke-width="1.5"/>
+          <rect x="122" y="24" width="26" height="14" rx="2" fill="${receiverFill}" stroke="${skin.sight}" stroke-width="1.5"/>
+          <path d="M${tubeX + tubeW},37 L${tubeX + tubeW + 24},50 L${tubeX + tubeW},63 Z" fill="${skin.sight}" stroke="${skin.barrelStroke}" stroke-width="1.5"/>
+        `;
+      } else if (weaponId === 'cannon') {
+        const barrelLen = isSawed ? 125 : 185;
+        bodyHtml = `
+          <polygon points="65,30 ${65 + barrelLen},35 ${65 + barrelLen},61 65,66" fill="${barrelFill}" stroke="${skin.barrelStroke}" stroke-width="2.2"/>
+          <circle cx="56" cy="48" r="10" fill="${receiverFill}" stroke="${skin.receiverStroke}" stroke-width="2"/>
+          <rect x="95" y="29" width="8" height="38" rx="2" fill="${receiverFill}" stroke="${skin.receiverStroke}" stroke-width="1.5"/>
+          <rect x="145" y="31" width="8" height="34" rx="2" fill="${receiverFill}" stroke="${skin.receiverStroke}" stroke-width="1.5"/>
+          <rect x="${60 + barrelLen}" y="33" width="10" height="30" rx="2" fill="${pumpFill}" stroke="${skin.barrelStroke}" stroke-width="1.8"/>
+          <path d="M52,64 L158,64 L145,84 L42,84 Z" fill="${stockFill}" stroke="${skin.stockStroke}" stroke-width="2"/>
+          <circle cx="118" cy="74" r="18" fill="${pumpFill}" stroke="${skin.barrelStroke}" stroke-width="3"/>
+          <circle cx="118" cy="74" r="6" fill="${skin.sight}"/>
+          <line x1="100" y1="74" x2="136" y2="74" stroke="${skin.barrelStroke}" stroke-width="2"/>
+          <line x1="118" y1="56" x2="118" y2="92" stroke="${skin.barrelStroke}" stroke-width="2"/>
+        `;
+      } else {
+        const barrelW = isSawed ? 82 : 135;
+        const magW = isSawed ? 76 : 122;
+        const sightX = isSawed ? 243 : 296;
+        bodyHtml = `
+          <path d="M15,52 L85,45 L92,65 L28,82 C20,84 12,78 12,70 Z" fill="${stockFill}" stroke="${skin.stockStroke}" stroke-width="2"/>
+          <path d="M12,55 L20,54 L20,80 L12,78 Z" fill="#18181b"/>
+          <rect x="82" y="38" width="85" height="26" rx="4" fill="${receiverFill}" stroke="${skin.receiverStroke}" stroke-width="2"/>
+          <rect x="115" y="42" width="28" height="9" rx="2" fill="#09090b" stroke="#71717a" stroke-width="1"/>
+          <path d="M92,64 C92,76 112,76 112,64" fill="none" stroke="${skin.receiverStroke}" stroke-width="2.5"/>
+          <path d="M102,64 L99,71" stroke="#d4d4d8" stroke-width="2" stroke-linecap="round"/>
+          <rect x="167" y="40" width="${barrelW}" height="11" rx="2" fill="${barrelFill}" stroke="${skin.barrelStroke}" stroke-width="1.5"/>
+          <rect x="167" y="53" width="${magW}" height="8" rx="2" fill="${receiverFill}" stroke="${skin.receiverStroke}" stroke-width="1.2"/>
+          <rect x="182" y="50" width="54" height="15" rx="3" fill="${pumpFill}" stroke="${skin.stockStroke}" stroke-width="1.5"/>
+          <line x1="192" y1="51" x2="192" y2="64" stroke="#18181b" stroke-width="2"/>
+          <line x1="202" y1="51" x2="202" y2="64" stroke="#18181b" stroke-width="2"/>
+          <line x1="212" y1="51" x2="212" y2="64" stroke="#18181b" stroke-width="2"/>
+          <line x1="222" y1="51" x2="222" y2="64" stroke="#18181b" stroke-width="2"/>
+          <circle cx="${sightX}" cy="38" r="2.5" fill="${skin.sight}"/>
+        `;
+      }
+
+      const lightningOverlay = effectId === 'lightning' ? `
+        <g class="weapon-lightning-arc">
+          <polyline points="28,46 64,26 88,42 128,18 164,38 206,20 248,38 292,22" fill="none" stroke="#e0f2fe" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+          <polyline points="42,68 84,54 114,72 158,52 198,68 242,48 286,58" fill="none" stroke="#38bdf8" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>
+          <polyline points="145,28 162,48 152,62" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linejoin="round"/>
+          <polyline points="225,28 240,46 230,60" fill="none" stroke="#bae6fd" stroke-width="1.8" stroke-linejoin="round"/>
+        </g>
+      ` : '';
+      const extraGlow = effectId === 'lightning' ? 'drop-shadow-[0_0_16px_rgba(56,189,248,0.85)]' : skin.glow;
+
+      return `
+        <svg viewBox="0 0 320 100" class="${sizeClass} ${extraGlow}">
+          ${defsHtml}
+          ${bodyHtml}
+          ${civOrnaments}
+          ${lightningOverlay}
+        </svg>
+      `;
+    }
+
+    /**
+     * 5. SERVER-AUTHORITATIVE STATE & PERSISTENT PROFILE
+     */
+    const STORAGE_KEY = 'shawzen_online_profile_v4';
+
+    const AppState = {
+      profileName: 'لاعب',
+      profileAvatar: '😎',
+      profileBio: 'جاهز للتحدي 🔥',
+      googleUser: null,
+      selectedModalAvatar: '😎',
+      tickets: 5,
+      coins: 1000,
+      gems: 15,
+      entryBet: 100,
+      wins: 0,
+      matches: 0,
+      streak: 0,
+      maxStreak: 0,
+      level: 1,
+      xp: 0,
+      streakShields: 1,
+      lastWeeklyShieldAt: 0,
+      pityCounter: 0,
+      consecutiveLosses: 0,
+      antiTiltActive: false,
+      totalItemsUsed: 0,
+      totalClutchSurvivals: 0,
+      equippedTitle: 'منافس جديد',
+      dailyQuests: null,
+      claimedMasteries: [],
+      lastMatchEndedAt: 0,
+      unlockedWeapons: ['shotgun'],
+      equippedWeapon: 'shotgun',
+      unlockedSkins: ['classic'],
+      equippedSkin: 'classic',
+      unlockedSecretEffects: [],
+      equippedEffect: null,
+      armoryActiveTab: 'weapons',
+      lastVictoryReward: 2,
+      isDoubleOrNothingRun: false,
+
+      currentMode: 'bot',
+      roomCode: '',
+      turnDuration: 30,
+      maxRoomPlayers: 6,
+      maxHearts: 5,
+      gameMode: 'ffa',
+      openToGlobalFill: false,
+      pendingRoomCreate: false,
+      selectedBotCount: 1,
+      lobbySeats: [],
+      pendingAdRewardType: 'ticket',
+      adTimerInterval: null,
+      pendingTargetedItem: null,
+
+      match: {
+        active: false,
+        round: 1,
+        maxHp: 5,
+        gameMode: 'ffa',
+        players: [],
+        turnIndex: 0,
+        selectedTargetId: null,
+        chamber: [],
+        timeLeft: 30,
+        turnTimerInterval: null,
+        doubleDamage: false,
+        itemsUsedCount: 0,
+        clutchSurvived: false,
+        lastDecisiveMove: '',
+        isBusy: false,
+        bannerHoldUntil: 0,
+        bannerQueueTimer: null,
+        bleedingTargets: {},
+        shockedTargets: {},
+        activeEmotes: {}
+      }
+    };
+
+    function loadProfile() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (typeof data.profileName === 'string' && data.profileName.trim()) AppState.profileName = data.profileName.trim().slice(0, 14);
+        if (typeof data.profileAvatar === 'string' && data.profileAvatar.trim()) AppState.profileAvatar = data.profileAvatar.trim();
+        if (typeof data.profileBio === 'string') AppState.profileBio = data.profileBio.trim().slice(0, 40);
+        if (typeof data.tickets === 'number') AppState.tickets = data.tickets;
+        if (typeof data.coins === 'number') AppState.coins = Math.max(0, data.coins);
+        if (typeof data.gems === 'number') AppState.gems = Math.max(0, data.gems);
+        if (typeof data.wins === 'number') AppState.wins = data.wins;
+        if (typeof data.matches === 'number') AppState.matches = data.matches;
+        if (typeof data.streak === 'number') AppState.streak = data.streak;
+        if (typeof data.maxStreak === 'number') AppState.maxStreak = data.maxStreak;
+        if (typeof data.level === 'number') AppState.level = Math.max(1, data.level);
+        if (typeof data.xp === 'number') AppState.xp = Math.max(0, data.xp);
+        if (typeof data.streakShields === 'number') AppState.streakShields = Math.max(0, data.streakShields);
+        if (typeof data.lastWeeklyShieldAt === 'number') AppState.lastWeeklyShieldAt = data.lastWeeklyShieldAt;
+        if (typeof data.pityCounter === 'number') AppState.pityCounter = Math.max(0, data.pityCounter);
+        if (typeof data.consecutiveLosses === 'number') AppState.consecutiveLosses = Math.max(0, data.consecutiveLosses);
+        if (typeof data.antiTiltActive === 'boolean') AppState.antiTiltActive = data.antiTiltActive;
+        if (typeof data.totalItemsUsed === 'number') AppState.totalItemsUsed = Math.max(0, data.totalItemsUsed);
+        if (typeof data.totalClutchSurvivals === 'number') AppState.totalClutchSurvivals = Math.max(0, data.totalClutchSurvivals);
+        if (typeof data.equippedTitle === 'string' && data.equippedTitle.trim()) AppState.equippedTitle = data.equippedTitle.trim();
+        if (data.dailyQuests && typeof data.dailyQuests === 'object') AppState.dailyQuests = data.dailyQuests;
+        if (Array.isArray(data.claimedMasteries)) AppState.claimedMasteries = data.claimedMasteries;
+        if (Array.isArray(data.unlockedWeapons) && data.unlockedWeapons.length > 0) {
+          AppState.unlockedWeapons = data.unlockedWeapons;
+        }
+        if (typeof data.equippedWeapon === 'string') {
+          AppState.equippedWeapon = data.equippedWeapon;
+        }
+        if (Array.isArray(data.unlockedSkins) && data.unlockedSkins.length > 0) {
+          AppState.unlockedSkins = data.unlockedSkins;
+        }
+        if (typeof data.equippedSkin === 'string') {
+          AppState.equippedSkin = data.equippedSkin;
+        }
+        if (Array.isArray(data.unlockedSecretEffects)) {
+          AppState.unlockedSecretEffects = data.unlockedSecretEffects;
+        }
+        if (typeof data.equippedEffect === 'string' || data.equippedEffect === null) {
+          AppState.equippedEffect = data.equippedEffect;
+        }
+      } catch (e) {}
+    }
+
+    function buildProfileSnapshot() {
+      return {
+        profileName: AppState.profileName,
+        profileAvatar: AppState.profileAvatar,
+        profileBio: AppState.profileBio,
+        tickets: AppState.tickets,
+        coins: AppState.coins,
+        gems: AppState.gems,
+        wins: AppState.wins,
+        matches: AppState.matches,
+        streak: AppState.streak,
+        maxStreak: AppState.maxStreak,
+        level: AppState.level,
+        xp: AppState.xp,
+        streakShields: AppState.streakShields,
+        lastWeeklyShieldAt: AppState.lastWeeklyShieldAt,
+        pityCounter: AppState.pityCounter,
+        consecutiveLosses: AppState.consecutiveLosses,
+        antiTiltActive: AppState.antiTiltActive,
+        totalItemsUsed: AppState.totalItemsUsed,
+        totalClutchSurvivals: AppState.totalClutchSurvivals,
+        equippedTitle: AppState.equippedTitle,
+        dailyQuests: AppState.dailyQuests,
+        claimedMasteries: AppState.claimedMasteries,
+        unlockedWeapons: AppState.unlockedWeapons,
+        equippedWeapon: AppState.equippedWeapon,
+        unlockedSkins: AppState.unlockedSkins,
+        equippedSkin: AppState.equippedSkin,
+        unlockedSecretEffects: AppState.unlockedSecretEffects,
+        equippedEffect: AppState.equippedEffect
+      };
+    }
+
+    function saveProfile(syncCloud = true) {
+      const snapshot = buildProfileSnapshot();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot));
+      } catch (e) {}
+      if (syncCloud && typeof FirebaseService !== 'undefined' && FirebaseService.saveToCloud) {
+        FirebaseService.saveToCloud(snapshot);
+      }
+    }
+
+    function getWeaponMeta(weaponId) {
+      return WEAPON_TYPES.find(w => w.id === weaponId) || WEAPON_TYPES[0];
+    }
+
+    function getSkinMeta(skinId) {
+      return WEAPON_SKINS.find(s => s.id === skinId) || WEAPON_SKINS[0];
+    }
+
+    function updateTableActiveWeaponVisual() {
+      const mount = document.getElementById('dynamicWeaponMount');
+      const ownerBadge = document.getElementById('activeWeaponOwnerBadge');
+      const m = AppState.match;
+
+      let activePlayer = null;
+      if (m.active && m.players.length > 0) {
+        activePlayer = getCurrentTurnPlayer();
+      }
+
+      const wId = activePlayer ? activePlayer.weaponId : AppState.equippedWeapon;
+      const sId = activePlayer ? activePlayer.skinId : AppState.equippedSkin;
+      const eId = activePlayer ? (activePlayer.isSelf ? AppState.equippedEffect : activePlayer.effectId) : AppState.equippedEffect;
+      const wMeta = getWeaponMeta(wId);
+      const sMeta = getSkinMeta(sId);
+
+      if (mount) {
+        mount.innerHTML = renderWeaponSVG(wId, sId, m.doubleDamage, 'w-full h-full', eId);
+      }
+      const menuPrev = document.getElementById('menuWeaponPreviewStage');
+      if (menuPrev) {
+        menuPrev.innerHTML = renderWeaponSVG(AppState.equippedWeapon, AppState.equippedSkin, false, 'w-full h-full', AppState.equippedEffect);
+      }
+
+      if (ownerBadge && activePlayer) {
+        const ownerLabel = activePlayer.isSelf ? 'سلاحك' : `سلاح ${activePlayer.name}`;
+        ownerBadge.textContent = `${ownerLabel}: ${wMeta.name} • ${sMeta.name}`;
+      }
+    }
+
+    function showFloatingHpChange(text, isDamage = true, position = 'center') {
+      const el = document.getElementById('floatingHpIndicator');
+      if (!el) return;
+      el.textContent = text;
+      el.className = isDamage
+        ? 'hp-float-badge absolute z-30 pointer-events-none left-1/2 px-3.5 py-1 rounded-full font-black text-sm shadow-xl bg-red-600/95 border border-red-300 text-white'
+        : 'hp-float-badge absolute z-30 pointer-events-none left-1/2 px-3.5 py-1 rounded-full font-black text-sm shadow-xl bg-emerald-600/95 border border-emerald-300 text-white';
+
+      if (position === 'top') {
+        el.style.top = '18%';
+      } else if (position === 'bottom') {
+        el.style.top = '72%';
+      } else {
+        el.style.top = '45%';
+      }
+
+      el.classList.remove('hidden');
+      void el.offsetWidth;
+      setTimeout(() => {
+        el.classList.add('hidden');
+      }, 1150);
+    }
+
+    function triggerBloodEffect(targetPlayer, damageAmount) {
+      const m = AppState.match;
+      const intensity = damageAmount >= 2 ? 2 : 1;
+      m.bleedingTargets[targetPlayer.id] = {
+        intensity,
+        expiresAt: Date.now() + 1250
+      };
+
+      AudioEngine.bloodHit();
+
+      if (targetPlayer.isSelf) {
+        const vignette = document.getElementById('selfBloodVignette');
+        if (vignette) {
+          vignette.classList.remove('hidden', 'blood-overlay-active');
+          void vignette.offsetWidth;
+          vignette.classList.add('blood-overlay-active');
+          setTimeout(() => vignette.classList.add('hidden'), 1180);
+        }
+      } else {
+        renderGameUI();
+        setTimeout(() => {
+          delete m.bleedingTargets[targetPlayer.id];
+          renderGameUI();
+        }, 1250);
+      }
+    }
+
+    const ENTRY_BET_TIERS = [0, 100, 250, 500, 1000, 2500, 5000, 10000];
+
+    function updateEntryBetUI() {
+      const bet = typeof AppState.entryBet === 'number' ? AppState.entryBet : 100;
+      const label = bet === 0 ? 'مجاني (0 🪙)' : `${bet.toLocaleString()} 🪙`;
+      const lEl = document.getElementById('lobbyBetDisplay');
+      const bEl = document.getElementById('botBetDisplay');
+      const potEl = document.getElementById('botBetPotHint');
+      if (lEl) lEl.textContent = label;
+      if (bEl) bEl.textContent = label;
+      if (potEl) {
+        const playersCnt = AppState.gameMode === '2v2' ? 4 : ((AppState.selectedBotCount || 1) + 1);
+        potEl.textContent = bet === 0 ? 'لعب ودي مجاني' : `الجائزة للفائز: ${(bet * playersCnt).toLocaleString()} 🪙`;
+      }
+      const minusBtn = document.getElementById('lobbyBetMinusBtn');
+      const plusBtn = document.getElementById('lobbyBetPlusBtn');
+      const canEdit = !OnlineSession.roomId || OnlineSession.isHost;
+      if (minusBtn) minusBtn.disabled = !canEdit;
+      if (plusBtn) plusBtn.disabled = !canEdit;
+    }
+
+    function stepEntryBet(delta) {
+      if (OnlineSession.roomId && !OnlineSession.isHost) return;
+      const curIdx = Math.max(0, ENTRY_BET_TIERS.indexOf(AppState.entryBet));
+      const nextIdx = Math.max(0, Math.min(ENTRY_BET_TIERS.length - 1, curIdx + delta));
+      AppState.entryBet = ENTRY_BET_TIERS[nextIdx];
+      updateEntryBetUI();
+      AudioEngine.itemUse();
+      if (socket && OnlineSession.connected && OnlineSession.roomId && OnlineSession.isHost) {
+        socket.emit('update_settings', {
+          roomId: OnlineSession.roomId,
+          code: OnlineSession.roomId,
+          playerToken: OnlineSession.playerToken,
+          turnDuration: AppState.turnDuration,
+          maxPlayers: AppState.maxRoomPlayers,
+          maxHearts: AppState.maxHearts || 5,
+          gameMode: AppState.gameMode,
+          entryBet: AppState.entryBet
+        });
+      }
+    }
+
+    function getSkinFiringEffect(skinId, explicitEffect) {
+      if (explicitEffect === 'lightning') return 'lightning';
+      const s = WEAPON_SKINS.find(x => x.id === skinId);
+      return (s && s.effect) ? s.effect : null;
+    }
+
+    function triggerWeaponHitEffect(effectType, targetPlayer, damage) {
+      if (effectType === 'lightning') {
+        triggerLightningShockEffect(targetPlayer);
+        return `⚡ -${damage} ❤️`;
+      }
+      if (effectType === 'fire') {
+        AudioEngine.liveBlast();
+        const ov = document.getElementById('selfFireOverlay');
+        if (ov) {
+          ov.classList.remove('hidden', 'fire-overlay-active');
+          void ov.offsetWidth;
+          ov.classList.add('fire-overlay-active');
+          setTimeout(() => ov.classList.add('hidden'), 1080);
+        }
+        triggerBloodEffect(targetPlayer, damage);
+        return `🔥 -${damage} ❤️`;
+      }
+      if (effectType === 'gold') {
+        AudioEngine.win();
+        const ov = document.getElementById('selfGoldOverlay');
+        if (ov) {
+          ov.classList.remove('hidden', 'gold-overlay-active');
+          void ov.offsetWidth;
+          ov.classList.add('gold-overlay-active');
+          setTimeout(() => ov.classList.add('hidden'), 1080);
+        }
+        triggerBloodEffect(targetPlayer, damage);
+        return `✨ -${damage} ❤️`;
+      }
+      if (effectType === 'ice') {
+        AudioEngine.shieldBlock();
+        const ov = document.getElementById('selfIceOverlay');
+        if (ov) {
+          ov.classList.remove('hidden', 'ice-overlay-active');
+          void ov.offsetWidth;
+          ov.classList.add('ice-overlay-active');
+          setTimeout(() => ov.classList.add('hidden'), 1180);
+        }
+        triggerBloodEffect(targetPlayer, damage);
+        return `❄️ -${damage} ❤️`;
+      }
+      if (effectType === 'shadow') {
+        AudioEngine.lose();
+        const ov = document.getElementById('selfShadowOverlay');
+        if (ov) {
+          ov.classList.remove('hidden', 'shadow-overlay-active');
+          void ov.offsetWidth;
+          ov.classList.add('shadow-overlay-active');
+          setTimeout(() => ov.classList.add('hidden'), 1120);
+        }
+        triggerBloodEffect(targetPlayer, damage);
+        return `🦇 -${damage} ❤️`;
+      }
+      triggerBloodEffect(targetPlayer, damage);
+      return `-${damage} ❤️`;
+    }
+
+    function triggerLightningShockEffect(targetPlayer) {
+      const m = AppState.match;
+      if (!m.shockedTargets) m.shockedTargets = {};
+      m.shockedTargets[targetPlayer.id] = {
+        expiresAt: Date.now() + 1200
+      };
+
+      AudioEngine.lightningZap();
+
+      if (targetPlayer.isSelf) {
+        const overlay = document.getElementById('selfLightningOverlay');
+        if (overlay) {
+          overlay.classList.remove('hidden', 'shock-overlay-active');
+          void overlay.offsetWidth;
+          overlay.classList.add('shock-overlay-active');
+          setTimeout(() => overlay.classList.add('hidden'), 1100);
+        }
+      } else {
+        renderGameUI();
+        setTimeout(() => {
+          if (m.shockedTargets) delete m.shockedTargets[targetPlayer.id];
+          renderGameUI();
+        }, 1200);
+      }
+    }
+
+    function aimShotgunAtTarget(targetPlayer, recoilKick = false) {
+      const gunEl = document.getElementById('shotgunContainer');
+      if (!gunEl) return;
+
+      if (!targetPlayer) {
+        gunEl.style.transform = 'translate(0px, 0px) rotate(-15deg) scale(1.08)';
+        return;
+      }
+
+      if (AppState.match.gameMode === '2v2') {
+        const enemies = AppState.match.players.filter(p => !p.isSelf && !isTeammatePlayer(p));
+        const kick = recoilKick ? 0.85 : 1;
+        if (targetPlayer.isSelf) {
+          // Bottom-Left
+          gunEl.style.transform = `translate(${-42 * kick}px, ${18 * kick}px) rotate(138deg) scale(1.14)`;
+          return;
+        }
+        if (isTeammatePlayer(targetPlayer)) {
+          // Top-Right
+          gunEl.style.transform = `translate(${42 * kick}px, ${-18 * kick}px) rotate(-42deg) scale(1.14)`;
+          return;
+        }
+        if (enemies[0] && targetPlayer.id === enemies[0].id) {
+          // Bottom-Right
+          gunEl.style.transform = `translate(${42 * kick}px, ${18 * kick}px) rotate(42deg) scale(1.14)`;
+          return;
+        }
+        // Top-Left (Enemy 2)
+        gunEl.style.transform = `translate(${-42 * kick}px, ${-18 * kick}px) rotate(-138deg) scale(1.14)`;
+        return;
+      }
+
+      if (targetPlayer.isSelf) {
+        const kickY = recoilKick ? -10 : 8;
+        gunEl.style.transform = `translate(0px, ${kickY}px) rotate(90deg) scale(1.14)`;
+        return;
+      }
+
+      const opps = AppState.match.players.filter(p => !p.isSelf);
+      const oppIdx = opps.findIndex(p => p.id === targetPlayer.id);
+      const cols = opps.length <= 2 ? Math.max(1, opps.length) : 3;
+      const colIndex = oppIdx >= 0 ? (oppIdx % cols) : 1;
+      const rowIndex = oppIdx >= 0 ? Math.floor(oppIdx / cols) : 0;
+
+      let tx = 0;
+      if (cols === 2) {
+        tx = colIndex === 0 ? 52 : -52;
+      } else if (cols === 3) {
+        tx = colIndex === 0 ? 74 : (colIndex === 2 ? -74 : 0);
+      }
+
+      const ty = recoilKick ? 10 : -14 - (rowIndex * 4);
+      const tiltAngle = -90 + (tx * 0.24);
+      gunEl.style.transform = `translate(${tx}px, ${ty}px) rotate(${tiltAngle}deg) scale(1.14)`;
+    }
+
+    function resetShotgunAim() {
+      const gunEl = document.getElementById('shotgunContainer');
+      if (!gunEl) return;
+      gunEl.style.transform = 'translate(0px, 0px) rotate(-15deg) scale(1.08)';
+    }
+
+    /**
+     * 6. NAVIGATION, STATS & ARMORY (5 WEAPONS + 6 SKINS)
+     */
+    function showScreen(screenId) {
+      ['screen-menu', 'screen-profile', 'screen-lobby', 'screen-game'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+      const target = document.getElementById(screenId);
+      if (target) target.classList.remove('hidden');
+
+      const nav = document.getElementById('bottomNavBar');
+      if (nav) {
+        if (screenId === 'screen-menu' || screenId === 'screen-profile') {
+          nav.classList.remove('hidden');
+        } else {
+          nav.classList.add('hidden');
+        }
+      }
+      updateBottomNavStyles(screenId);
+    }
+
+    function openPlayModesModal() {
+      AudioEngine.itemUse();
+      toggleModal('playModesModal', true);
+    }
+
+    function updateBottomNavStyles(activeScreenId) {
+      const tabPlay = document.getElementById('navTabPlay');
+      const tabProf = document.getElementById('navTabProfile');
+      if (!tabPlay || !tabProf) return;
+      const activeCls = 'nav-active-glow relative py-1.5 px-1 rounded-2xl text-white font-black text-[10px] flex flex-col items-center justify-center gap-0.5 transition cursor-pointer';
+      const idleCls = 'relative py-1.5 px-1 rounded-2xl text-purple-200/70 hover:text-white font-bold text-[10px] flex flex-col items-center justify-center gap-0.5 transition cursor-pointer';
+      if (activeScreenId === 'screen-profile') {
+        tabPlay.className = idleCls;
+        tabProf.className = activeCls;
+      } else {
+        tabPlay.className = activeCls;
+        tabProf.className = idleCls;
+      }
+    }
+
+    function switchMainTab(tab) {
+      AudioEngine.blankClick();
+      if (tab === 'profile') {
+        openProfileModal();
+      } else {
+        showScreen('screen-menu');
+      }
+    }
+
+    function switchProfileSubTab(subTab) {
+      const btnEdit = document.getElementById('profileSubTabEdit');
+      const btnFriends = document.getElementById('profileSubTabFriends');
+      const panelEdit = document.getElementById('profilePanelEdit');
+      const panelFriends = document.getElementById('profilePanelFriends');
+      if (!btnEdit || !btnFriends || !panelEdit || !panelFriends) return;
+
+      if (subTab === 'friends') {
+        btnFriends.className = 'relative py-2 rounded-xl bg-emerald-600 text-white font-black text-xs transition cursor-pointer flex items-center justify-center gap-1.5';
+        btnEdit.className = 'py-2 rounded-xl bg-transparent text-zinc-400 hover:text-white font-bold text-xs transition cursor-pointer';
+        panelEdit.classList.add('hidden');
+        panelFriends.classList.remove('hidden');
+        refreshOnlineFriendsStatus();
+      } else {
+        btnEdit.className = 'py-2 rounded-xl bg-emerald-600 text-white font-black text-xs transition cursor-pointer';
+        btnFriends.className = 'relative py-2 rounded-xl bg-transparent text-zinc-400 hover:text-white font-bold text-xs transition cursor-pointer flex items-center justify-center gap-1.5';
+        panelFriends.classList.add('hidden');
+        panelEdit.classList.remove('hidden');
+      }
+    }
+
+    function toggleModal(modalId, show) {
+      const el = document.getElementById(modalId);
+      if (!el) return;
+      if (show) {
+        el.classList.remove('hidden');
+      } else {
+        el.classList.add('hidden');
+      }
+    }
+
+    function updateTicketsAndStatsUI() {
+      const cEl = document.getElementById('coinCount');
+      const gEl = document.getElementById('gemCount');
+      if (cEl) cEl.textContent = (AppState.coins || 0).toLocaleString();
+      if (gEl) gEl.textContent = (AppState.gems || 0).toLocaleString();
+
+      const scEl = document.getElementById('storeCoinDisplay');
+      const sgEl = document.getElementById('storeGemDisplay');
+      if (scEl) scEl.textContent = (AppState.coins || 0).toLocaleString();
+      if (sgEl) sgEl.textContent = (AppState.gems || 0).toLocaleString();
+      updateEntryBetUI();
 
       const wMeta = getWeaponMeta(AppState.equippedWeapon);
       const sMeta = getSkinMeta(AppState.equippedSkin);
@@ -3542,7 +5411,7 @@
       if (!w || AppState.unlockedWeapons.includes(weaponId)) return;
       if (AppState.tickets < w.price) {
         toggleModal('armoryModal', false);
-        openRewardModal('ticket');
+        openRewardModal('gems');
         return;
       }
       AppState.tickets -= w.price;
@@ -3570,7 +5439,7 @@
       if (!skin || AppState.unlockedSkins.includes(skinId)) return;
       if (AppState.tickets < skin.price) {
         toggleModal('armoryModal', false);
-        openRewardModal('ticket');
+        openRewardModal('gems');
         return;
       }
       AppState.tickets -= skin.price;
@@ -3736,6 +5605,17 @@
     }
 
     function confirmStartBotMatch() {
+      const bet = typeof AppState.entryBet === 'number' ? AppState.entryBet : 100;
+      if (bet > 0 && (AppState.coins || 0) < bet) {
+        AudioEngine.blankClick();
+        alert(`رصيدك الحالي (${AppState.coins || 0} 🪙) لا يكفي لهذا الرهان (${bet} 🪙). قلّل مبلغ الدخول أو اشترِ نقوداً من المتجر.`);
+        return;
+      }
+      if (bet > 0) {
+        AppState.coins -= bet;
+        saveProfile(true);
+        updateTicketsAndStatsUI();
+      }
       toggleModal('botSetupModal', false);
       OnlineSession.isOnlineMatch = false;
       AppState.currentMode = 'bot';
@@ -4523,8 +6403,8 @@
       const bar = document.getElementById('adProgressBar');
       const timerTxt = document.getElementById('adTimerText');
 
-      document.getElementById('adTitle').textContent = type === 'ticket'
-        ? 'إعلان مكافأة التذاكر (+3 🎟️)'
+      document.getElementById('adTitle').textContent = (type === 'gems' || type === 'ticket')
+        ? 'إعلان الجواهر المجانية (+5 💎)'
         : 'إعلان أداة مساعدة إضافية (+1 🧰)';
 
       claimBtn.disabled = true;
@@ -4553,9 +6433,9 @@
       toggleModal('rewardAdModal', false);
       AudioEngine.healSound();
 
-      if (AppState.pendingAdRewardType === 'ticket') {
-        AppState.tickets += 3;
-        saveProfile();
+      if (AppState.pendingAdRewardType === 'gems' || AppState.pendingAdRewardType === 'ticket') {
+        AppState.gems = (AppState.gems || 0) + 5;
+        saveProfile(true);
         updateTicketsAndStatsUI();
       } else if (AppState.pendingAdRewardType === 'item' && AppState.match.active) {
         if (OnlineSession.isOnlineMatch && socket && OnlineSession.connected) {
@@ -5870,18 +7750,9 @@
               target.eliminated = true;
             }
             m.lastDecisiveMove = `${shooter.name} أصاب ${targetNameText} بطلقة حية (-${damage} ❤️)`;
-            const isShock = shooter.effectId === 'lightning';
-            if (isShock) {
-              triggerLightningShockEffect(target);
-              showFloatingHpChange(`⚡ -${damage} ❤️`, true, target.isSelf ? 'bottom' : 'top');
-              const elimText = target.hp === 0 ? ` (تم إقصاء ${target.name} 💀)` : '';
-              setActionBanner(`⚡ صعقة برق! ${shooter.name} صعق ${targetNameText} (-${damage} ❤️)${elimText}`, 'safe', true);
-            } else {
-              triggerBloodEffect(target, damage);
-              showFloatingHpChange(`-${damage} ❤️`, true, target.isSelf ? 'bottom' : 'top');
-              const elimText = target.hp === 0 ? ` (تم إقصاء ${target.name} 💀)` : '';
-              setActionBanner(`💥 طلق حي! دماء تسيل من ${targetNameText} (-${damage} ❤️)${elimText}`, 'danger', true);
-            }
+            const fxType = getSkinFiringEffect(shooter.skinId, shooter.effectId);
+            const fxLabel = triggerWeaponHitEffect(fxType, target, damage);
+            showFloatingHpChange(fxLabel, true, target.isSelf ? 'bottom' : 'top');
           }
         } else {
           AudioEngine.blankClick();
@@ -6134,7 +8005,7 @@
       while (AppState.xp >= xpRequiredForLevel(AppState.level)) {
         AppState.xp -= xpRequiredForLevel(AppState.level);
         AppState.level += 1;
-        AppState.tickets += 2; // Level-up bonus!
+        AppState.coins = (AppState.coins || 0) + 200; AppState.gems = (AppState.gems || 0) + 3;
         leveledUp = true;
       }
       return leveledUp;
@@ -6240,15 +8111,16 @@
       // 4. Update Daily Quests Progress
       updateDailyQuestsProgress({ won: playerWon, itemsUsed, hadHumanFriend });
 
-      // 5. Base Ticket Reward
-      let ticketReward = rareChestTickets;
+      // 5. Coin Pot Reward (Dual Currency)
+      const betAmt = typeof serverMeta.entryBet === 'number' ? serverMeta.entryBet : (AppState.entryBet || 100);
+      const potWon = typeof serverMeta.potAmount === 'number' ? serverMeta.potAmount : (betAmt * Math.max(2, m.players.length || 2));
+      let coinReward = 0;
+      if (rareChestTickets > 0) {
+        AppState.gems = (AppState.gems || 0) + 3;
+      }
       if (playerWon) {
-        const winTickets = AppState.isDoubleOrNothingRun
-          ? AppState.lastVictoryReward * 2
-          : (2 + Math.min(3, Math.floor(AppState.streak / 2)));
-        AppState.lastVictoryReward = winTickets;
-        AppState.tickets += winTickets;
-        ticketReward += winTickets;
+        coinReward = Math.max(150, potWon);
+        AppState.coins = (AppState.coins || 0) + coinReward;
 
         document.getElementById('endIcon').textContent = '🏆';
         document.getElementById('endTitle').textContent = AppState.isDoubleOrNothingRun ? 'مضاعفة أسطورية!' : 'انتصار ساحق!';
@@ -6272,7 +8144,7 @@
       document.getElementById('statItems').textContent = itemsUsed;
       const xpEl = document.getElementById('statXpEarned');
       if (xpEl) xpEl.textContent = `+${totalXpEarned} XP ${streakMult > 1 ? `(${streakMult}x)` : ''}`;
-      document.getElementById('statReward').textContent = ticketReward > 0 ? `+${ticketReward} تذاكر 🎟️` : '0 تذاكر';
+      document.getElementById('statReward').textContent = coinReward > 0 ? `+${coinReward.toLocaleString()} 🪙` : '0 🪙';
 
       const nextPityPct = Math.min(100, 5 + (AppState.pityCounter || 0) * 2.5);
       const pityPctEl = document.getElementById('statPityPct');
@@ -8163,7 +10035,7 @@
       const q = (AppState.dailyQuests.items || []).find(x => x.id === questId);
       if (!q || q.claimed || q.progress < q.goal) return;
       q.claimed = true;
-      AppState.tickets += q.tickets;
+      AppState.coins = (AppState.coins || 0) + (q.tickets * 150); AppState.gems = (AppState.gems || 0) + q.tickets;
       addPlayerXp(q.xp);
       AudioEngine.win();
       saveProfile(true);
