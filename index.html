@@ -14,13 +14,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --royal-bg: radial-gradient(ellipse at 50% 18%, #240c59 0%, #120630 52%, #070214 100%);
-      --royal-felt: radial-gradient(ellipse at 50% 45%, #1d0c47 0%, #11062b 65%, #080217 100%);
-      --royal-glass: linear-gradient(160deg, rgba(33, 16, 74, 0.86) 0%, rgba(15, 7, 36, 0.95) 100%);
-      --royal-border: rgba(168, 85, 247, 0.36);
-      --royal-gold: #fbbf24;
-      --royal-gold-bright: #fde047;
-      --royal-gold-dark: #d97706;
+      --slate-bg: radial-gradient(ellipse at 50% 24%, #1e2431 0%, #131720 55%, #0b0e14 100%);
+      --cyber-arena-bg: radial-gradient(ellipse at 50% 42%, #132559 0%, #0d163b 48%, #210b3a 85%, #120826 100%);
+      --slate-glass: linear-gradient(160deg, rgba(28, 33, 45, 0.9) 0%, rgba(16, 20, 28, 0.96) 100%);
+      --cyber-glass: linear-gradient(160deg, rgba(18, 32, 74, 0.78) 0%, rgba(14, 18, 46, 0.88) 100%);
+      --royal-bg: var(--slate-bg);
+      --royal-felt: var(--cyber-arena-bg);
+      --royal-glass: var(--slate-glass);
+      --royal-border: rgba(148, 163, 184, 0.22);
+      --royal-gold: #e2a83c;
+      --royal-gold-bright: #f5c451;
+      --royal-gold-dark: #b87e1e;
     }
 
     * {
@@ -35,8 +39,8 @@
     }
 
     body {
-      background: radial-gradient(circle at center, #1a0942 0%, #060211 100%);
-      color: #f8f5ff;
+      background: radial-gradient(circle at center, #141926 0%, #07090f 100%);
+      color: #f1f5f9;
       margin: 0;
       min-height: 100vh;
       display: flex;
@@ -50,85 +54,175 @@
       max-width: 430px;
       height: 100vh;
       max-height: 880px;
-      background: var(--royal-bg);
+      background: var(--slate-bg);
       position: relative;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 28px 80px -15px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(168, 85, 247, 0.32);
+      transition: background 0.35s ease;
+      box-shadow: 0 28px 80px -15px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(148, 163, 184, 0.18);
+    }
+
+    .phone-frame.theme-arena {
+      background: var(--cyber-arena-bg);
     }
 
     @media (min-width: 480px) {
       .phone-frame {
         height: 92vh;
         border-radius: 38px;
-        border: 5px solid #1e1042;
-        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.95), 0 0 45px rgba(168, 85, 247, 0.22);
+        border: 5px solid #1b202c;
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.95), 0 0 40px rgba(30, 58, 138, 0.22);
       }
     }
 
     .royal-panel {
-      background: var(--royal-glass);
+      background: var(--slate-glass);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--royal-border);
-      box-shadow: 0 10px 28px rgba(4, 1, 14, 0.72), inset 0 1px 0 rgba(216, 180, 254, 0.16);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .cyber-panel {
+      background: var(--cyber-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(96, 165, 250, 0.32);
+      box-shadow: 0 10px 28px rgba(4, 9, 28, 0.65), inset 0 1px 0 rgba(147, 197, 253, 0.16);
+    }
+
+    /* Matte Warm Amber Chamfered PLAY Button (Image 1) */
+    .btn-play-chamfer {
+      background: linear-gradient(180deg, #ebb64e 0%, #d49a2f 55%, #b77e1d 100%);
+      color: #151921;
+      clip-path: polygon(5% 0%, 95% 0%, 100% 50%, 95% 100%, 5% 100%, 0% 50%);
+      box-shadow: inset 0 2px 1px rgba(255, 245, 210, 0.55), inset 0 -3px 6px rgba(92, 55, 5, 0.4);
+      transition: transform 0.15s ease, filter 0.18s ease;
+    }
+    .btn-play-chamfer:hover { filter: brightness(1.06); }
+    .btn-play-chamfer:active { transform: scale(0.98); }
+
+    .btn-play-chamfer-wrap {
+      filter: drop-shadow(0 10px 22px rgba(212, 154, 47, 0.28));
     }
 
     .btn-royal-gold, .btn-neon-gold {
-      background: linear-gradient(180deg, #fde047 0%, #f59e0b 65%, #d97706 100%);
-      border: 2px solid #fef08a;
-      color: #120726;
-      box-shadow: 0 8px 28px rgba(245, 158, 11, 0.55), 0 0 18px rgba(253, 224, 71, 0.45), inset 0 2px 2px rgba(255, 255, 255, 0.65);
+      background: linear-gradient(180deg, #ebb64e 0%, #d49a2f 65%, #b77e1d 100%);
+      border: 1px solid rgba(254, 240, 138, 0.45);
+      color: #141821;
+      box-shadow: 0 8px 22px rgba(212, 154, 47, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.55);
     }
 
-    .neon-play-halo {
+    /* Menu Cards (Image 1 Matte Slate with Subtle Color Rim) */
+    .card-slate-cyan {
+      background: linear-gradient(145deg, rgba(18, 42, 58, 0.85) 0%, rgba(16, 22, 32, 0.94) 70%);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(125, 211, 252, 0.18);
+    }
+    .card-slate-purple {
+      background: linear-gradient(145deg, rgba(40, 26, 62, 0.85) 0%, rgba(18, 20, 32, 0.94) 70%);
+      border: 1px solid rgba(168, 85, 247, 0.38);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(216, 180, 254, 0.18);
+    }
+    .card-slate-bot {
+      background: linear-gradient(135deg, rgba(24, 29, 41, 0.95) 0%, rgba(14, 17, 24, 0.98) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* 3-Tier Dark Metal Pedestal for Main Menu (Image 1) */
+    .menu-pedestal {
       position: relative;
+      width: 100%;
+      height: 54px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
     }
-    .neon-play-halo::before {
-      content: '';
-      position: absolute;
-      inset: -6px -14px;
-      border-radius: 999px;
-      border: 2px solid rgba(251, 191, 36, 0.55);
-      box-shadow: 0 0 22px rgba(245, 158, 11, 0.45), inset 0 0 14px rgba(253, 224, 71, 0.25);
-      pointer-events: none;
+    .pedestal-tier-1 {
+      width: 66%;
+      height: 16px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #323948 0%, #1b202b 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.8);
+      z-index: 3;
+      margin-bottom: -8px;
+    }
+    .pedestal-tier-2 {
+      width: 82%;
+      height: 20px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #252b37 0%, #131720 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.85);
+      z-index: 2;
+      margin-bottom: -10px;
+    }
+    .pedestal-tier-3 {
+      width: 96%;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #1b202b 0%, #0d1017 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.92);
+      z-index: 1;
     }
 
-    .card-neon-blue {
-      background: linear-gradient(145deg, #0ea5e9 0%, #1d4ed8 58%, #1e1b4b 100%);
-      border: 1.5px solid rgba(125, 211, 252, 0.55);
-      box-shadow: 0 10px 26px rgba(14, 165, 233, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    /* Borderless Heavily Rounded Capsule Decision Buttons (Image 2) */
+    .btn-capsule-crimson {
+      background: radial-gradient(ellipse at 50% 15%, #e13b54 0%, #9f1b32 62%, #5e0d1d 100%);
+      border: none;
+      border-radius: 9999px;
+      box-shadow: 0 10px 26px rgba(205, 34, 62, 0.45), inset 0 2px 6px rgba(255, 190, 200, 0.38), inset 0 -4px 10px rgba(60, 4, 15, 0.55);
+      transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .btn-capsule-crimson:hover:not(:disabled) {
+      filter: brightness(1.08);
+      box-shadow: 0 12px 30px rgba(225, 45, 75, 0.58), inset 0 2px 6px rgba(255, 210, 218, 0.48);
     }
 
-    .card-neon-purple {
-      background: linear-gradient(145deg, #a855f7 0%, #7e22ce 55%, #2e1065 100%);
-      border: 1.5px solid rgba(216, 180, 254, 0.55);
-      box-shadow: 0 10px 26px rgba(168, 85, 247, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    .btn-capsule-sapphire {
+      background: radial-gradient(ellipse at 50% 15%, #329df7 0%, #1463b8 62%, #0a346e 100%);
+      border: none;
+      border-radius: 9999px;
+      box-shadow: 0 10px 26px rgba(29, 128, 224, 0.45), inset 0 2px 6px rgba(186, 230, 253, 0.42), inset 0 -4px 10px rgba(7, 30, 68, 0.55);
+      transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
-
-    .card-neon-bot {
-      background: linear-gradient(135deg, rgba(38, 18, 84, 0.92) 0%, rgba(19, 9, 44, 0.95) 60%, rgba(88, 28, 135, 0.65) 100%);
-      border: 1.5px solid rgba(192, 132, 252, 0.42);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(216, 180, 254, 0.18);
+    .btn-capsule-sapphire:hover:not(:disabled) {
+      filter: brightness(1.08);
+      box-shadow: 0 12px 30px rgba(56, 159, 255, 0.58), inset 0 2px 6px rgba(224, 242, 254, 0.5);
     }
 
     .btn-royal-crimson {
-      background: linear-gradient(145deg, #e11d48 0%, #9f1239 60%, #4c0519 100%);
-      border: 1.5px solid rgba(253, 164, 175, 0.48);
-      box-shadow: 0 6px 22px rgba(225, 29, 72, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      background: radial-gradient(ellipse at 50% 15%, #e13b54 0%, #9f1b32 62%, #5e0d1d 100%);
+      border: none;
+      box-shadow: 0 8px 22px rgba(205, 34, 62, 0.45), inset 0 2px 4px rgba(255, 200, 210, 0.35);
     }
 
     .btn-royal-sapphire {
-      background: linear-gradient(145deg, #06b6d4 0%, #0284c7 60%, #082f49 100%);
-      border: 1.5px solid rgba(165, 243, 252, 0.48);
-      box-shadow: 0 6px 22px rgba(6, 182, 212, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      background: radial-gradient(ellipse at 50% 15%, #329df7 0%, #1463b8 62%, #0a346e 100%);
+      border: none;
+      box-shadow: 0 8px 22px rgba(29, 128, 224, 0.45), inset 0 2px 4px rgba(186, 230, 253, 0.35);
     }
 
-    .nav-active-glow {
-      background: radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.48) 0%, rgba(88, 28, 135, 0.18) 70%, transparent 100%);
-      border-top: 2px solid #c084fc;
-      color: #ffffff !important;
+    .nav-active-slate {
+      color: #f0b949 !important;
+      position: relative;
+    }
+    .nav-active-slate::after {
+      content: '';
+      position: absolute;
+      bottom: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 28px;
+      height: 2.5px;
+      border-radius: 99px;
+      background: #f0b949;
+      box-shadow: 0 0 8px rgba(240, 185, 73, 0.65);
     }
 
     .streak-fire-aura {
@@ -149,7 +243,7 @@
       width: 4px;
     }
     ::-webkit-scrollbar-thumb {
-      background: #3f3f46;
+      background: #334155;
       border-radius: 99px;
     }
 
@@ -212,26 +306,18 @@
     }
 
     .tactical-card {
-      background: var(--royal-glass);
-      border: 1px solid var(--royal-border);
+      background: var(--slate-glass);
+      border: 1px solid rgba(148, 163, 184, 0.22);
       backdrop-filter: blur(14px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 232, 179, 0.12);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
     .btn-3d {
-      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
-      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.6);
+      transition: all 0.16s cubic-bezier(0.22, 1, 0.36, 1);
       cursor: pointer;
     }
     .btn-3d:active:not(:disabled) {
-      transform: translateY(2px) scale(0.98);
-      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
-    }
-
-    .table-felt {
-      background: var(--royal-felt);
-      border: 2px solid rgba(207, 163, 73, 0.45);
-      box-shadow: inset 0 0 55px rgba(0, 0, 0, 0.88), 0 0 28px rgba(207, 163, 73, 0.15);
+      transform: translateY(1.5px) scale(0.98);
     }
 
     @keyframes floatHpPopup {
@@ -337,33 +423,12 @@
       box-shadow: 0 0 20px rgba(56, 189, 248, 0.85), inset 0 0 12px rgba(186, 230, 253, 0.5) !important;
     }
 
-    /* Royal Oval High-Table (Matching Reference Screenshot) */
-    .royal-oval-rim {
-      border-radius: 999px;
-      padding: 6px;
-      background: linear-gradient(145deg, #6d28d9 0%, #1e1042 50%, #0284c7 100%);
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.9), 0 0 38px rgba(168, 85, 247, 0.35), inset 0 2px 3px rgba(233, 213, 255, 0.3);
-    }
-    .royal-oval-felt {
-      border-radius: 999px;
-      background: radial-gradient(ellipse at 50% 45%, #1e0b4b 0%, #100529 65%, #070214 100%);
-      border: 1.5px solid rgba(251, 191, 36, 0.55);
-      box-shadow: inset 0 0 48px rgba(0, 0, 0, 0.88), inset 0 0 18px rgba(168, 85, 247, 0.25);
-    }
-    .royal-weapon-pedestal {
-      width: 146px;
-      height: 146px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(212, 175, 55, 0.18) 0%, rgba(0, 0, 0, 0.45) 68%, transparent 74%);
-      border: 1px solid rgba(212, 175, 55, 0.26);
-      box-shadow: 0 0 32px rgba(0, 0, 0, 0.65);
-    }
     .shell-pip-3d {
       width: 11px;
-      height: 22px;
-      border-radius: 2px 2px 1.5px 1.5px;
-      background: linear-gradient(90deg, #1e1b24 0%, #3f3a4d 45%, #121016 100%);
-      border: 1px solid rgba(212, 175, 55, 0.4);
+      height: 24px;
+      border-radius: 3px 3px 2px 2px;
+      background: linear-gradient(90deg, #1b2234 0%, #3d4b6a 45%, #121826 100%);
+      border: 1px solid rgba(148, 163, 184, 0.38);
       position: relative;
       display: inline-block;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
@@ -374,9 +439,30 @@
       bottom: 0;
       left: -0.5px;
       right: -0.5px;
-      height: 7px;
-      background: linear-gradient(90deg, #78350f 0%, #f5d77f 45%, #451a03 100%);
-      border-radius: 0 0 1.5px 1.5px;
+      height: 8px;
+      background: linear-gradient(90deg, #854d0e 0%, #f5d77f 45%, #713f12 100%);
+      border-radius: 0 0 2px 2px;
+    }
+
+    /* Target Reticle Ring for Selected Opponent (Image 2) */
+    .cyber-opp-card {
+      background: linear-gradient(155deg, rgba(20, 34, 78, 0.78) 0%, rgba(16, 20, 50, 0.88) 100%);
+      border: 1px solid rgba(99, 152, 246, 0.42);
+      box-shadow: 0 6px 16px rgba(4, 10, 30, 0.5), inset 0 1px 0 rgba(191, 219, 254, 0.14);
+    }
+    .cyber-opp-target {
+      background: linear-gradient(155deg, rgba(64, 20, 44, 0.82) 0%, rgba(28, 14, 38, 0.9) 100%);
+      border: 1.5px solid rgba(248, 113, 113, 0.88);
+      box-shadow: 0 0 18px rgba(239, 68, 68, 0.42), inset 0 0 12px rgba(239, 68, 68, 0.18);
+    }
+    .cyber-item-filled {
+      background: linear-gradient(155deg, rgba(29, 53, 116, 0.82) 0%, rgba(28, 22, 76, 0.9) 100%);
+      border: 1px solid rgba(96, 165, 250, 0.55);
+      box-shadow: 0 4px 12px rgba(7, 15, 42, 0.5), inset 0 1px 0 rgba(191, 219, 254, 0.25);
+    }
+    .cyber-item-filled:hover:not(:disabled) {
+      border-color: rgba(251, 191, 36, 0.85);
+      filter: brightness(1.12);
     }
   </style>
 </head>
@@ -449,153 +535,173 @@
     </div>
 
     <!-- Top Status Bar (Neon Purple Gaming Style) -->
-    <header class="px-3.5 pt-3 pb-2 flex items-center justify-between bg-[#0c0521]/85 backdrop-blur-md z-30 border-b border-purple-500/20">
-      <!-- Player Avatar + Name + Coins Pill -->
+    <header id="mainAppHeader" class="px-3.5 pt-3 pb-2 flex items-center justify-between bg-[#10131b]/85 backdrop-blur-md z-30 border-b border-slate-700/30">
+      <!-- Player Avatar + Level Bar -->
       <div class="flex items-center gap-2 min-w-0">
-        <button type="button" onclick="switchMainTab('profile')" class="relative w-11 h-11 rounded-full bg-gradient-to-br from-purple-500 via-indigo-700 to-cyan-500 p-[2px] shrink-0 cursor-pointer shadow-[0_0_14px_rgba(168,85,247,0.55)]">
-          <div id="headerProfileAvatar" class="w-full h-full rounded-full bg-[#150833] flex items-center justify-center text-xl">😎</div>
-          <span class="absolute -bottom-1 -left-1 text-xs drop-shadow-[0_0_6px_rgba(250,204,21,0.9)]">👑</span>
+        <button type="button" onclick="switchMainTab('profile')" class="relative w-10 h-10 rounded-full bg-gradient-to-br from-amber-400/80 via-slate-500 to-slate-800 p-[1.5px] shrink-0 cursor-pointer shadow-lg">
+          <div id="headerProfileAvatar" class="w-full h-full rounded-full bg-[#151923] flex items-center justify-center text-lg">😎</div>
+          <span id="onlineStatusDot" class="absolute -bottom-0.5 -left-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#10131b]"></span>
         </button>
 
         <div class="min-w-0 text-right">
-          <div class="flex items-center gap-1.5">
-            <span id="headerProfileName" class="text-xs font-black text-white truncate max-w-[95px]">لاعب</span>
-            <span id="onlineStatusDot" class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] shrink-0"></span>
+          <div class="flex items-center gap-1">
+            <span id="headerProfileName" class="text-[11px] font-extrabold text-slate-100 truncate max-w-[74px]">لاعب</span>
+            <span id="headerLevelTiny" class="text-[9px] font-mono font-bold text-amber-300/90">Lv.1</span>
           </div>
-          <div class="mt-0.5 flex items-center gap-1">
-            <button type="button" onclick="openArmoryModal('currency')" class="inline-flex items-center gap-1 bg-[#1b0c42] hover:bg-[#27125c] border border-amber-400/45 px-2 py-0.5 rounded-full transition cursor-pointer" title="النقود — لشراء الدخول والمباريات">
-              <span class="text-amber-400 text-[10px]">🪙</span>
-              <span id="coinCount" class="text-[10px] font-black text-amber-200">1000</span>
-              <span class="w-3.5 h-3.5 rounded-full bg-amber-400 text-zinc-950 text-[10px] font-black flex items-center justify-center leading-none">+</span>
-            </button>
-            <button type="button" onclick="openArmoryModal('currency')" class="inline-flex items-center gap-1 bg-[#1b0c42] hover:bg-[#27125c] border border-cyan-400/45 px-2 py-0.5 rounded-full transition cursor-pointer" title="الجواهر — للسكنات الأسطورية">
-              <span class="text-cyan-300 text-[10px]">💎</span>
-              <span id="gemCount" class="text-[10px] font-black text-cyan-200">15</span>
-              <span class="w-3.5 h-3.5 rounded-full bg-cyan-400 text-zinc-950 text-[10px] font-black flex items-center justify-center leading-none">+</span>
-            </button>
+          <div class="w-16 h-1 rounded-full bg-slate-800 overflow-hidden mt-1">
+            <div id="headerXpTinyFill" class="h-full bg-amber-400 rounded-full transition-all duration-500" style="width: 35%"></div>
           </div>
         </div>
       </div>
 
-      <!-- Notification Bell & Audio/Rules Controls -->
-      <div class="flex items-center gap-1.5 shrink-0">
-        <button type="button" onclick="openQuestsModal()" class="relative w-9 h-9 rounded-full bg-[#180a3d] hover:bg-[#241059] border border-purple-500/35 flex items-center justify-center text-white transition cursor-pointer shadow-md" title="الإشعارات والمهام">
-          <span class="text-sm">🔔</span>
-          <span id="headerNotifBadge" class="hidden absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-red-600 text-white text-[9px] font-black flex items-center justify-center shadow">1</span>
+      <!-- Dual Currency Matte Slate Pills -->
+      <div class="flex items-center gap-1.5">
+        <button type="button" onclick="openArmoryModal('currency')" class="inline-flex items-center gap-1 bg-[#181d28] hover:bg-[#212836] border border-slate-600/40 px-2 py-1 rounded-full transition cursor-pointer shadow-inner" title="النقود">
+          <span class="w-4 h-4 rounded-full bg-amber-500/20 text-amber-400 text-[10px] flex items-center justify-center">🪙</span>
+          <span id="coinCount" class="text-[10px] font-black text-slate-100 font-mono">1000</span>
+          <span class="w-4 h-4 rounded-full bg-slate-700/80 text-slate-200 text-[10px] font-black flex items-center justify-center leading-none">+</span>
         </button>
 
-        <button type="button" id="muteBtn" onclick="toggleMute()" class="w-9 h-9 rounded-full bg-[#180a3d] hover:bg-[#241059] border border-purple-500/35 flex items-center justify-center text-purple-200 hover:text-white transition cursor-pointer text-sm shadow-md" title="كتم / تشغيل الصوت">
+        <button type="button" onclick="openArmoryModal('currency')" class="inline-flex items-center gap-1 bg-[#181d28] hover:bg-[#212836] border border-slate-600/40 px-2 py-1 rounded-full transition cursor-pointer shadow-inner" title="الجواهر">
+          <span class="w-4 h-4 rounded-full bg-sky-500/20 text-sky-400 text-[10px] flex items-center justify-center">💎</span>
+          <span id="gemCount" class="text-[10px] font-black text-slate-100 font-mono">15</span>
+          <span class="w-4 h-4 rounded-full bg-slate-700/80 text-slate-200 text-[10px] font-black flex items-center justify-center leading-none">+</span>
+        </button>
+      </div>
+
+      <!-- Notification Bell, Sound & Settings Gear -->
+      <div class="flex items-center gap-1 shrink-0">
+        <button type="button" onclick="openQuestsModal()" class="relative w-8 h-8 rounded-xl bg-[#181d28] hover:bg-[#232a3a] border border-slate-700/60 flex items-center justify-center text-amber-400 transition cursor-pointer" title="المهام والإشعارات">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22Zm6-6v-5a6 6 0 0 0-5-5.91V4a1 1 0 1 0-2 0v1.09A6 6 0 0 0 6 11v5l-2 2v1h16v-1l-2-2Z"/></svg>
+          <span id="headerNotifBadge" class="hidden absolute -top-1 -right-1 min-w-[15px] h-[15px] px-1 rounded-full bg-red-600 text-white text-[8px] font-black flex items-center justify-center">1</span>
+        </button>
+
+        <button type="button" id="muteBtn" onclick="toggleMute()" class="w-8 h-8 rounded-xl bg-[#181d28] hover:bg-[#232a3a] border border-slate-700/60 flex items-center justify-center text-slate-300 hover:text-white transition cursor-pointer text-xs" title="الصوت">
           🔊
         </button>
 
-        <button type="button" onclick="toggleModal('rulesModal', true)" class="w-9 h-9 rounded-full bg-[#180a3d] hover:bg-[#241059] border border-purple-500/35 flex items-center justify-center text-purple-200 hover:text-white transition cursor-pointer text-sm shadow-md" title="القوانين والأدوات">
-          ⚙️
+        <button type="button" onclick="toggleModal('rulesModal', true)" class="w-8 h-8 rounded-xl bg-[#181d28] hover:bg-[#232a3a] border border-slate-700/60 flex items-center justify-center text-slate-300 hover:text-white transition cursor-pointer" title="القوانين والإعدادات">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
         </button>
       </div>
     </header>
 
-    <!-- ==================== SCREEN 1: NEON GAMING MAIN MENU ==================== -->
-    <main id="screen-menu" class="flex-1 flex flex-col justify-between px-4 py-3 overflow-y-auto relative z-10">
-      <!-- Hero Showcase: Controller/Weapon + Shawzen Online Logo -->
-      <div class="relative flex items-center justify-between gap-2 pt-1 pb-2">
-        <!-- Brand Title (Right in RTL) -->
-        <div class="flex-1 text-right z-10">
-          <h2 class="text-[28px] font-black italic tracking-tight text-white leading-none drop-shadow-[0_4px_14px_rgba(168,85,247,0.6)]">
-            Shawzen
-          </h2>
-          <div class="text-[26px] font-black italic text-amber-400 leading-none mt-0.5 drop-shadow-[0_3px_12px_rgba(245,158,11,0.5)]">
-            Online
-          </div>
-          <div class="h-[2px] w-28 bg-gradient-to-l from-amber-400 via-yellow-200 to-transparent rounded-full mt-1"></div>
-          <p class="text-[11px] font-bold text-purple-100/90 mt-1.5">العب .. تواصل .. استمتع</p>
-          <p id="serverStatusText" class="text-[9px] text-emerald-400 font-bold mt-0.5">متصل بالسيرفر الأونلاين ✓</p>
+    <!-- ==================== SCREEN 1: CALM TACTICAL SLATE MAIN MENU (IMAGE 1) ==================== -->
+    <main id="screen-menu" class="flex-1 flex flex-col justify-between px-4 py-2.5 overflow-y-auto relative z-10">
+      <!-- Top Title & Subtle Side Slogans -->
+      <div class="relative flex items-center justify-between pt-0.5">
+        <div class="text-[8px] leading-tight text-slate-500 font-bold text-right w-16">
+          عتاد أقوى<br>شجاعة أكبر
+          <div class="w-5 h-[1px] bg-amber-500/40 mt-1"></div>
         </div>
 
-        <!-- Glowing Neon Weapon/Controller Stage with Crown (Left in RTL) -->
-        <div class="relative w-36 h-28 flex flex-col items-center justify-center shrink-0">
-          <div class="absolute inset-0 rounded-full bg-purple-600/25 blur-2xl pointer-events-none"></div>
-          <div class="text-2xl -mb-2 z-20 drop-shadow-[0_0_12px_rgba(250,204,21,0.85)] animate-bounce" style="animation-duration: 2.8s;">👑</div>
-          <div class="relative w-36 h-16 rounded-2xl bg-gradient-to-br from-[#230e57]/80 to-[#0e0526]/90 border border-purple-400/50 shadow-[0_0_24px_rgba(168,85,247,0.45)] flex items-center justify-center p-1.5">
-            <div id="menuWeaponPreviewStage" class="w-full h-full flex items-center justify-center"></div>
-          </div>
-          <span id="menuEquippedBadge" class="mt-1 px-2 py-0.5 rounded-full bg-black/50 border border-purple-400/35 text-[8px] font-bold text-purple-200 truncate max-w-[140px]">شوتكن • كلاسيكي</span>
+        <div class="text-center flex-1">
+          <h2 class="text-[24px] font-black tracking-[0.16em] text-slate-100 leading-none">SHAWZEN</h2>
+          <div class="text-[11px] font-extrabold tracking-[0.34em] text-slate-300 mt-1">ROULETTE</div>
+          <div class="text-[9px] font-bold text-slate-400 mt-1">مخاطرة • تكتيك • هيمنة</div>
+        </div>
+
+        <div class="text-[8px] leading-tight text-slate-500 font-bold text-left w-16">
+          أكثر من<br>مجرد لعبة
+          <div class="w-5 h-[1px] bg-amber-500/40 mt-1 mr-auto"></div>
+        </div>
+      </div>
+
+      <!-- Center Hero: Upgraded Tactical Shotgun on 3-Tier Matte Metal Pedestal -->
+      <div class="relative flex flex-col items-center justify-center my-1">
+        <div class="relative z-10 w-64 h-28 flex items-center justify-center -mb-5" style="transform: rotate(-8deg);">
+          <div id="menuWeaponPreviewStage" class="w-full h-full flex items-center justify-center drop-shadow-[0_14px_18px_rgba(0,0,0,0.85)]"></div>
+        </div>
+
+        <!-- 3-Tier Circular Matte Slate Pedestal -->
+        <div class="menu-pedestal">
+          <div class="pedestal-tier-1"></div>
+          <div class="pedestal-tier-2"></div>
+          <div class="pedestal-tier-3"></div>
+        </div>
+
+        <div class="flex items-center justify-center gap-2 -mt-1 z-10">
+          <span id="menuEquippedBadge" class="text-[9px] font-bold tracking-wider text-slate-400">شوتكن • كلاسيكي</span>
+          <span class="text-slate-700">•</span>
+          <span id="serverStatusText" class="text-[9px] text-emerald-400 font-bold">متصل بالسيرفر ✓</span>
           <span id="onlineStatusLabel" class="hidden"></span>
         </div>
       </div>
 
       <!-- Anti-Tilt Compensation Banner (Hidden unless triggered) -->
-      <div id="antiTiltMenuBanner" class="hidden mb-2 p-2 rounded-2xl bg-amber-500/15 border border-amber-400/60 text-[10px] font-bold text-amber-200 text-center">
+      <div id="antiTiltMenuBanner" class="hidden my-1 p-2 rounded-xl bg-amber-500/15 border border-amber-400/50 text-[10px] font-bold text-amber-200 text-center">
         ⚡ مهمة تعويضية نشطة: استخدم أداتين في مباراتك القادمة لربح <b class="text-emerald-300">+70 XP</b>!
       </div>
 
-      <!-- MAIN GLOWING GOLDEN PLAY CTA -->
-      <div class="px-3 my-1.5">
-        <button type="button" onclick="startQuickMatch()" class="btn-3d btn-neon-gold neon-play-halo w-full py-3.5 px-6 rounded-full flex items-center justify-center gap-3 text-lg font-black tracking-wide">
-          <span class="text-base">‹</span>
+      <!-- GIANT CHAMFERED MATTE WARM AMBER PLAY CTA (IMAGE 1) -->
+      <div class="px-5 my-1.5 btn-play-chamfer-wrap">
+        <button type="button" onclick="startQuickMatch()" class="btn-play-chamfer w-full py-3.5 px-6 flex items-center justify-center gap-2.5 text-xl font-black tracking-wide cursor-pointer">
           <span>العب الآن</span>
-          <span class="text-xl">⚡</span>
+          <span class="text-lg font-black">‹</span>
         </button>
       </div>
 
-      <!-- TWO VIBRANT SIDE-BY-SIDE CARDS: CREATE ROOM (BLUE) & JOIN BY CODE (PURPLE) -->
-      <div class="grid grid-cols-2 gap-3 my-2">
-        <button type="button" onclick="openCreateRoom()" class="btn-3d card-neon-blue rounded-3xl p-3.5 text-center flex flex-col items-center justify-between min-h-[126px] relative overflow-hidden">
-          <div class="w-12 h-12 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-2xl mb-1.5 shadow-inner relative">
-            <span>👥</span>
-            <span class="absolute -bottom-1 -left-1 w-5 h-5 rounded-full bg-amber-400 text-zinc-950 text-xs font-black flex items-center justify-center shadow">+</span>
+      <!-- TWO SIDE-BY-SIDE MATTE SLATE MODE CARDS (CREATE ROOM CYAN & JOIN ROOM PURPLE) -->
+      <div class="grid grid-cols-2 gap-2.5 my-1.5">
+        <button type="button" onclick="openCreateRoom()" class="btn-3d card-slate-cyan rounded-2xl p-3 text-right flex items-center justify-between gap-2 min-h-[78px]">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3Zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3Zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5Zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5Z"/></svg>
+            </div>
+            <div class="min-w-0">
+              <div class="text-xs font-black text-white leading-tight truncate">إنشاء غرفة</div>
+              <div class="text-[9px] text-slate-400 font-semibold mt-0.5 leading-tight">ادعُ أصدقاءك<br>مباراة خاصة</div>
+            </div>
           </div>
-          <div>
-            <div class="text-xs font-black text-white leading-tight">إنشاء غرفة خاصة</div>
-            <div class="text-[10px] text-sky-100/85 font-semibold mt-0.5">مع أصدقائك</div>
-          </div>
-          <span class="absolute bottom-2.5 left-2.5 w-5 h-5 rounded-full bg-white/15 flex items-center justify-center text-xs text-white font-black">‹</span>
+          <span class="text-sky-400 text-sm font-black shrink-0">‹</span>
         </button>
 
-        <button type="button" onclick="openJoinRoom()" class="btn-3d card-neon-purple rounded-3xl p-3.5 text-center flex flex-col items-center justify-between min-h-[126px] relative overflow-hidden">
-          <div class="w-12 h-12 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-2xl mb-1.5 shadow-inner">
-            <span>🚪</span>
+        <button type="button" onclick="openJoinRoom()" class="btn-3d card-slate-purple rounded-2xl p-3 text-right flex items-center justify-between gap-2 min-h-[78px]">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-purple-500/15 border border-purple-400/30 flex items-center justify-center text-purple-400 shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+            </div>
+            <div class="min-w-0">
+              <div class="text-xs font-black text-white leading-tight truncate">دخول غرفة</div>
+              <div class="text-[9px] text-slate-400 font-semibold mt-0.5 leading-tight">أدخل الكود<br>العب معاً</div>
+            </div>
           </div>
-          <div>
-            <div class="text-xs font-black text-white leading-tight">الانضمام إلى غرفة</div>
-            <div class="text-[10px] text-purple-100/85 font-semibold mt-0.5">باستخدام الكود</div>
-          </div>
-          <span class="absolute bottom-2.5 left-2.5 w-5 h-5 rounded-full bg-white/15 flex items-center justify-center text-xs text-white font-black">‹</span>
+          <span class="text-purple-400 text-sm font-black shrink-0">‹</span>
         </button>
       </div>
 
-      <!-- FULL-WIDTH PLAY VS COMPUTER (BOT) CARD -->
-      <button type="button" onclick="openBotSetupModal()" class="btn-3d card-neon-bot w-full rounded-3xl p-3 flex items-center justify-between text-right my-1">
-        <div class="flex items-center gap-3">
-          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-400/20 to-purple-600/30 border border-cyan-300/40 flex items-center justify-center text-3xl shadow-[0_0_16px_rgba(34,211,238,0.28)]">
-            🤖
+      <!-- FULL-WIDTH VS BOT TACTICAL CARD WITH CYBER SOLDIER & CROSSHAIR (IMAGE 1) -->
+      <button type="button" onclick="openBotSetupModal()" class="btn-3d card-slate-bot w-full rounded-2xl p-3 flex items-center justify-between text-right my-1 relative overflow-hidden">
+        <div class="flex items-center gap-3 z-10">
+          <!-- Stylized Dark Tactical Cyborg Emblem -->
+          <div class="w-12 h-12 rounded-xl bg-[#0e121a] border border-slate-700/70 flex items-center justify-center shrink-0 relative overflow-hidden">
+            <svg class="w-11 h-11" viewBox="0 0 64 64" fill="none">
+              <path d="M14 58 C14 44 21 38 32 38 C43 38 50 44 50 58 Z" fill="#1e2432" stroke="#334155" stroke-width="1.5"/>
+              <path d="M20 26 C20 15 25 10 32 10 C39 10 44 15 44 26 L42 36 C39 39 25 39 22 36 Z" fill="#171c28" stroke="#475569" stroke-width="1.6"/>
+              <path d="M23 23 L30 25 L24 27 Z" fill="#ef4444" filter="drop-shadow(0 0 4px #ef4444)"/>
+              <path d="M41 23 L34 25 L40 27 Z" fill="#ef4444" filter="drop-shadow(0 0 4px #ef4444)"/>
+              <path d="M26 32 L38 32" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <!-- Crosshair Icon -->
+          <div class="w-8 h-8 flex items-center justify-center text-slate-300 shrink-0">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="7"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
           </div>
           <div>
-            <div class="text-sm font-black text-white">اللعب ضد الكمبيوتر</div>
-            <div class="text-[10px] text-purple-200/80 font-semibold mt-0.5">اختبر مهاراتك (1 إلى 5 بوتات)</div>
+            <div class="text-sm font-black text-white leading-tight">اللعب ضد البوت</div>
+            <div class="text-[10px] text-slate-400 font-semibold mt-0.5">طوّر مهاراتك في أي وقت (1 إلى 5 بوتات)</div>
           </div>
         </div>
-        <span class="w-8 h-8 rounded-full bg-purple-600/80 border border-purple-300/40 flex items-center justify-center text-white text-sm font-black shadow">‹</span>
+        <span class="text-slate-300 text-base font-black z-10">‹</span>
       </button>
 
-      <!-- QUICK SUMMARY STRIP: DAILY REWARDS | YOUR LEVEL | YOUR STATS -->
-      <div class="mt-2 rounded-2xl royal-panel p-2.5 grid grid-cols-3 gap-1.5 items-center text-center">
-        <button type="button" onclick="openRewardModal('gems')" class="flex flex-col items-center justify-center gap-0.5 hover:opacity-90 transition cursor-pointer">
-          <span class="text-xl leading-none">🎁</span>
-          <span class="text-[10px] font-black text-white mt-0.5">مكافآت يومية</span>
-          <span class="text-[9px] text-purple-200/75 font-semibold">لا تفوتها</span>
-        </button>
-
-        <button type="button" onclick="openQuestsModal()" class="flex flex-col items-center justify-center gap-0.5 border-x border-purple-500/25 px-1 hover:opacity-90 transition cursor-pointer">
-          <span class="text-xl leading-none">⭐</span>
-          <span class="text-[10px] font-black text-white mt-0.5">مستواك</span>
-          <span id="quickStripLevelText" class="text-[9px] text-amber-300 font-bold truncate max-w-[95px]">المستوى 1</span>
-        </button>
-
-        <button type="button" onclick="switchMainTab('profile')" class="flex flex-col items-center justify-center gap-0.5 hover:opacity-90 transition cursor-pointer">
-          <span class="text-xl leading-none">🏆</span>
-          <span class="text-[10px] font-black text-white mt-0.5">إحصائياتك</span>
-          <span id="quickStripStatsText" class="text-[9px] text-purple-200/80 font-semibold">0 فوز • 0 خسارة</span>
-        </button>
+      <!-- Footer Slogan + Hidden Stats Holders for JS Compatibility -->
+      <div class="mt-1.5 pt-1 flex items-center justify-center gap-3 text-[9px] font-bold text-slate-500">
+        <span class="h-[1px] w-10 bg-gradient-to-l from-amber-500/40 to-transparent"></span>
+        <span>مهارة اليوم • انتصار الغد</span>
+        <span class="h-[1px] w-10 bg-gradient-to-r from-amber-500/40 to-transparent"></span>
+        <span id="quickStripLevelText" class="hidden"></span>
+        <span id="quickStripStatsText" class="hidden"></span>
       </div>
     </main>
 
@@ -916,45 +1022,46 @@
       </div>
     </section>
 
-    <!-- ==================== SCREEN 3: ROYAL HIGH-TABLE GAMEPLAY ==================== -->
+    <!-- ==================== SCREEN 3: MIDNIGHT CYBER BLUE ARENA (IMAGE 2) ==================== -->
     <section id="screen-game" class="hidden flex-1 flex flex-col justify-between p-2.5 relative overflow-hidden z-10">
 
-      <!-- TOP BAR: CIRCULAR TIMER | 3D SHELL CHAMBER RACK | LEAVE & +ITEM -->
-      <div class="flex items-center justify-between gap-1.5 z-20">
-        <!-- Circular Countdown Timer + Round -->
-        <div id="turnTimerBox" class="royal-panel px-2 py-1 rounded-2xl flex items-center gap-1.5">
-          <div class="relative w-8 h-8 flex items-center justify-center">
-            <svg class="w-8 h-8 -rotate-90" viewBox="0 0 40 40">
-              <circle cx="20" cy="20" r="16" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="3"/>
-              <circle id="turnTimerArc" cx="20" cy="20" r="16" fill="none" stroke="#f5d77f" stroke-width="3"
-                stroke-dasharray="100.5" stroke-dashoffset="0" stroke-linecap="round" style="transition: stroke-dashoffset 0.9s linear, stroke 0.3s ease;"/>
+      <!-- TOP 3-PART CYBER-BLUE HUD (IMAGE 2) -->
+      <div class="flex items-stretch justify-between gap-1.5 z-20">
+        <!-- Round & Circular Amber Countdown Timer -->
+        <div id="turnTimerBox" class="cyber-panel px-2.5 py-1.5 rounded-2xl flex items-center gap-2">
+          <div class="relative w-10 h-10 flex items-center justify-center shrink-0">
+            <svg class="w-10 h-10 -rotate-90" viewBox="0 0 40 40">
+              <circle cx="20" cy="20" r="16" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="2.8"/>
+              <circle id="turnTimerArc" cx="20" cy="20" r="16" fill="none" stroke="#f5c451" stroke-width="2.8"
+                stroke-dasharray="100.5" stroke-dashoffset="0" stroke-linecap="round" style="transition: stroke-dashoffset 0.9s linear, stroke 0.3s ease; filter: drop-shadow(0 0 5px rgba(245,196,81,0.7));"/>
             </svg>
-            <span id="turnTimerDisplay" class="absolute text-[10px] font-mono font-black text-amber-200">30s</span>
+            <span id="turnTimerDisplay" class="absolute text-[11px] font-mono font-black text-white">30s</span>
           </div>
           <div class="text-right leading-tight">
-            <div class="text-[9px] text-amber-200/70 font-bold">جولة <span id="roundNumberDisplay" class="text-amber-300 font-black">1</span></div>
-            <div id="playerTurnIndicator" class="text-[9px] font-black text-emerald-400">دورك ●</div>
+            <div class="text-[10px] font-black text-slate-100">جولة <span id="roundNumberDisplay" class="text-amber-300">1</span></div>
+            <div id="playerTurnIndicator" class="text-[9px] font-bold text-sky-300 mt-0.5">دورك الآن</div>
           </div>
         </div>
 
-        <!-- Physical 3D Shell Chamber Rack (Center) -->
-        <div class="royal-panel px-2.5 py-1 rounded-2xl flex flex-col items-center">
-          <div class="flex items-center gap-1.5 text-[9px] font-bold text-amber-200">
-            <span class="font-royal text-[11px] text-amber-300">مخزن الجولة</span>
-            <span class="opacity-30">|</span>
-            <span>الذخيرة: <b id="remainingShellsCount" class="text-white">5</b></span>
+        <!-- Center Magazine Rack -->
+        <div class="cyber-panel flex-1 px-2 py-1.5 rounded-2xl flex flex-col items-center justify-center">
+          <div class="flex items-center gap-1.5 text-[9px] font-extrabold text-sky-100/90">
+            <span>مخزن الجولة</span>
+            <span class="opacity-35">|</span>
+            <span>الذخيرة: <b id="remainingShellsCount" class="text-amber-300">5</b></span>
           </div>
-          <div id="shellsVisualPips" class="flex items-center justify-center gap-1 mt-0.5 px-1.5 py-0.5 rounded-lg bg-black/50 border border-amber-500/20 min-h-[26px]"></div>
+          <div id="shellsVisualPips" class="flex items-center justify-center gap-1 mt-1 px-1.5 py-0.5 rounded-xl bg-[#070f28]/70 border border-sky-400/20 min-h-[28px]"></div>
         </div>
 
-        <!-- Quick Controls: +Item & Leave -->
-        <div class="flex flex-col items-end gap-1">
-          <button type="button" onclick="confirmLeaveGame()" class="px-2 py-1 rounded-xl bg-black/60 hover:bg-red-950/70 border border-amber-500/25 text-[10px] font-bold text-amber-200/80 hover:text-red-300 transition cursor-pointer">
-            انسحاب 🏳️
+        <!-- Leave + Golden +Item Pill -->
+        <div class="flex flex-col justify-between gap-1 shrink-0 w-[68px]">
+          <button type="button" onclick="confirmLeaveGame()" class="flex-1 px-2 py-1 rounded-xl bg-slate-700/45 hover:bg-red-950/80 border border-slate-400/35 text-[10px] font-bold text-slate-100 hover:text-red-200 transition cursor-pointer flex items-center justify-center gap-1">
+            <span>انسحاب</span>
+            <span class="text-[9px]">🏳️</span>
           </button>
-          <button type="button" id="inGameAdItemBtn" onclick="openRewardModal('item')" class="flex items-center gap-1 bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/45 px-2 py-0.5 rounded-full transition cursor-pointer">
+          <button type="button" id="inGameAdItemBtn" onclick="openRewardModal('item')" class="px-2 py-1 rounded-xl bg-gradient-to-l from-amber-500 to-yellow-400 hover:brightness-110 text-zinc-950 text-[10px] font-black transition cursor-pointer flex items-center justify-center gap-1 shadow-[0_4px_12px_rgba(245,158,11,0.35)]">
+            <span>+أداة</span>
             <span class="text-[10px]">🎁</span>
-            <span class="text-[9px] font-bold text-amber-200">+أداة</span>
           </button>
         </div>
       </div>
@@ -965,7 +1072,7 @@
       </div>
 
       <!-- FFA/CHAOS OPPONENTS ROW -->
-      <div id="opponentsStandardWrap" class="mt-1.5 z-20">
+      <div id="opponentsStandardWrap" class="mt-2 z-20">
         <div id="opponentsGridContainer" class="grid grid-cols-3 gap-1.5"></div>
       </div>
 
@@ -975,12 +1082,15 @@
         <div id="slot2v2TopRight" dir="rtl"></div>
       </div>
 
-      <!-- CENTER OPEN ARENA: ENLARGED WEAPON & OPPONENT ITEM NOTIFICATIONS ONLY -->
+      <!-- CENTER OPEN CYBER ARENA: ENLARGED CYBER-TACTICAL WEAPON -->
       <div id="arenaContainer" class="flex-1 my-1 flex flex-col items-center justify-center relative">
-        <!-- Saw Double Damage Indicator (Only visible when active) -->
-        <div id="doubleDamageBadge" class="hidden absolute top-1 z-20 items-center gap-1 bg-red-600/25 border border-red-500 px-2.5 py-0.5 rounded-full animate-pulse">
+        <!-- Subtle Center Starlight Glow behind Weapon -->
+        <div class="pointer-events-none absolute w-56 h-32 rounded-full bg-sky-500/15 blur-3xl"></div>
+
+        <!-- Saw Double Damage Indicator -->
+        <div id="doubleDamageBadge" class="hidden absolute top-1 z-20 items-center gap-1 bg-rose-600/30 border border-rose-400 px-3 py-0.5 rounded-full animate-pulse">
           <span class="text-[10px]">🪚</span>
-          <span class="text-[10px] font-black text-red-300">ضرر x2</span>
+          <span class="text-[10px] font-black text-rose-200">ضرر x2</span>
         </div>
 
         <!-- Floating Damage / Heal Indicator -->
@@ -991,109 +1101,108 @@
           <div id="ejectedShellBody" class="w-6 h-11"></div>
         </div>
 
-        <!-- Enlarged Weapon Stage (No Oval Table / No Pedestal) -->
+        <!-- Enlarged Weapon Stage -->
         <div id="shotgunStage" class="relative flex-1 w-full flex items-center justify-center">
-          <div id="shotgunContainer" class="shotgun-wrapper relative w-64 h-24 flex items-center justify-center" style="transform: translate(0px, 0px) rotate(-15deg) scale(1.08);">
+          <div id="shotgunContainer" class="shotgun-wrapper relative w-72 h-28 flex items-center justify-center" style="transform: translate(0px, 0px) rotate(-18deg) scale(1.06);">
             <div id="muzzleFlash" class="opacity-0 pointer-events-none absolute -right-10 w-24 h-24 rounded-full bg-radial from-amber-200 via-orange-500 to-transparent blur-sm"></div>
             <div id="dynamicWeaponMount" class="w-full h-full flex items-center justify-center"></div>
           </div>
         </div>
 
-        <!-- Opponent Item Notification Banner (Hidden unless an opponent uses an item) -->
-        <div id="actionBanner" class="hidden absolute bottom-1 max-w-[94%] text-center py-1 px-3.5 rounded-full bg-black/75 border border-purple-400/50 text-[11px] font-bold text-amber-200 z-20 shadow-lg backdrop-blur-md"></div>
+        <!-- Opponent Item Notification Banner -->
+        <div id="actionBanner" class="hidden absolute bottom-1 max-w-[94%] text-center py-1 px-3.5 rounded-full bg-[#091230]/90 border border-sky-400/50 text-[11px] font-bold text-amber-200 z-20 shadow-lg backdrop-blur-md"></div>
       </div>
 
-      <!-- 2v2 BOTTOM CORNERS: BOTTOM-LEFT (You) & BOTTOM-RIGHT (Enemy 1) -->
+      <!-- 2v2 BOTTOM CORNERS -->
       <div id="arena2v2BottomRow" dir="ltr" class="hidden mb-1.5 grid grid-cols-2 gap-2 z-20">
         <div id="slot2v2BottomLeft" dir="rtl"></div>
         <div id="slot2v2BottomRight" dir="rtl"></div>
       </div>
 
-      <!-- DECISION BUTTONS (CRIMSON vs SAPPHIRE) -->
-      <div id="shootControls" class="w-full grid grid-cols-2 gap-2 z-20 mb-1.5">
+      <!-- BORDERLESS HEAVILY ROUNDED CAPSULE DECISION BUTTONS (IMAGE 2) -->
+      <div id="shootControls" class="w-full grid grid-cols-2 gap-3 z-20 mb-2 px-0.5">
         <button type="button" id="btnShootOpponent" onclick="handlePlayerShoot('opponent')" disabled
-          class="btn-3d btn-royal-crimson py-2.5 px-2.5 rounded-2xl disabled:opacity-40 disabled:pointer-events-none text-white font-black text-xs flex items-center justify-center gap-1.5">
-          <span>⌖</span>
-          <span id="btnShootOpponentText">إطلاق على الخصم</span>
+          class="btn-3d btn-capsule-crimson py-3.5 px-3 disabled:opacity-40 disabled:pointer-events-none text-white font-black text-xs flex items-center justify-center gap-1.5 tracking-wide">
+          <span id="btnShootOpponentText">أطلق على الخصم</span>
         </button>
 
         <button type="button" id="btnShootSelf" onclick="handlePlayerShoot('self')" disabled
-          class="btn-3d btn-royal-sapphire py-2.5 px-2.5 rounded-2xl disabled:opacity-40 disabled:pointer-events-none text-sky-100 font-black text-xs flex items-center justify-center gap-1.5">
-          <span>⚡</span>
+          class="btn-3d btn-capsule-sapphire py-3.5 px-3 disabled:opacity-40 disabled:pointer-events-none text-white font-black text-xs flex items-center justify-center gap-1.5 tracking-wide">
           <span>إطلاق على نفسك</span>
         </button>
       </div>
 
-      <!-- SELF GOLDEN-AURA BAR + 7-ITEM RELIC DOCK -->
-      <div class="royal-panel rounded-2xl p-2 z-20 space-y-1.5">
+      <!-- SELF CYBER-BLUE GLASS DOCK + 10-SLOT TACTICAL GRID (IMAGE 2) -->
+      <div class="cyber-panel rounded-3xl p-2.5 z-20 space-y-2">
         <!-- Player Self Row -->
-        <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-amber-500/20">
-          <div class="flex items-center gap-2 relative">
-            <div id="emotePickerBar" class="hidden absolute bottom-11 right-0 z-40 flex items-center gap-1.5 px-2.5 py-1.5 rounded-2xl bg-[#07110d]/95 border border-amber-500/50 shadow-2xl">
-              <button type="button" onclick="sendPlayerEmote('bomb')" title="تفجير!" class="w-8 h-8 rounded-xl bg-black/60 hover:bg-zinc-800 active:scale-90 text-base flex items-center justify-center cursor-pointer transition"><span class="anim-emote-bomb">💥</span></button>
-              <button type="button" onclick="sendPlayerEmote('gg')" title="GG" class="w-9 h-8 rounded-xl bg-black/60 hover:bg-zinc-800 active:scale-90 text-xs flex items-center justify-center cursor-pointer transition"><span class="anim-emote-gg">GG</span></button>
-              <button type="button" onclick="sendPlayerEmote('skull')" title="نهايتك!" class="w-8 h-8 rounded-xl bg-black/60 hover:bg-zinc-800 active:scale-90 text-base flex items-center justify-center cursor-pointer transition"><span class="anim-emote-skull">💀</span></button>
-              <button type="button" onclick="sendPlayerEmote('target')" title="في المرمى!" class="w-8 h-8 rounded-xl bg-black/60 hover:bg-zinc-800 active:scale-90 text-base flex items-center justify-center cursor-pointer transition"><span class="anim-emote-target">🎯</span></button>
-              <button type="button" onclick="sendPlayerEmote('fire')" title="ناري!" class="w-8 h-8 rounded-xl bg-black/60 hover:bg-zinc-800 active:scale-90 text-base flex items-center justify-center cursor-pointer transition"><span class="anim-emote-fire">🔥</span></button>
+        <div class="flex items-center justify-between gap-2 pb-2 border-b border-sky-400/20">
+          <div class="flex items-center gap-2.5 relative">
+            <div id="emotePickerBar" class="hidden absolute bottom-12 right-0 z-40 flex items-center gap-1.5 px-2.5 py-1.5 rounded-2xl bg-[#091230]/95 border border-sky-400/50 shadow-2xl">
+              <button type="button" onclick="sendPlayerEmote('bomb')" title="تفجير!" class="w-8 h-8 rounded-xl bg-black/50 hover:bg-sky-900/60 active:scale-90 text-base flex items-center justify-center cursor-pointer transition"><span class="anim-emote-bomb">💥</span></button>
+              <button type="button" onclick="sendPlayerEmote('gg')" title="GG" class="w-9 h-8 rounded-xl bg-black/50 hover:bg-sky-900/60 active:scale-90 text-xs flex items-center justify-center cursor-pointer transition"><span class="anim-emote-gg">GG</span></button>
+              <button type="button" onclick="sendPlayerEmote('skull')" title="نهايتك!" class="w-8 h-8 rounded-xl bg-black/50 hover:bg-sky-900/60 active:scale-90 text-base flex items-center justify-center cursor-pointer transition"><span class="anim-emote-skull">💀</span></button>
+              <button type="button" onclick="sendPlayerEmote('target')" title="في المرمى!" class="w-8 h-8 rounded-xl bg-black/50 hover:bg-sky-900/60 active:scale-90 text-base flex items-center justify-center cursor-pointer transition"><span class="anim-emote-target">🎯</span></button>
+              <button type="button" onclick="sendPlayerEmote('fire')" title="ناري!" class="w-8 h-8 rounded-xl bg-black/50 hover:bg-sky-900/60 active:scale-90 text-base flex items-center justify-center cursor-pointer transition"><span class="anim-emote-fire">🔥</span></button>
             </div>
-            <div id="selfEmoteBubble" class="hidden pointer-events-none absolute -top-7 right-4 left-auto z-40 px-2 py-0.5 rounded-full bg-black/90 border border-amber-400/70 text-lg shadow-xl"></div>
-            <div id="playerAvatarBtn" title="اضغط مطولاً نصف ثانية لإرسال سمايل تفاعلي" class="relative w-9 h-9 rounded-full bg-amber-500/15 border-2 border-amber-400/70 flex items-center justify-center text-base cursor-pointer active:scale-95 transition">
+            <div id="selfEmoteBubble" class="hidden pointer-events-none absolute -top-7 right-4 left-auto z-40 px-2 py-0.5 rounded-full bg-[#091230]/95 border border-sky-400/70 text-lg shadow-xl"></div>
+            <div id="playerAvatarBtn" title="اضغط مطولاً نصف ثانية لإرسال سمايل تفاعلي" class="relative w-10 h-10 rounded-full bg-[#0a183d] border-2 border-cyan-400 shadow-[0_0_12px_rgba(34,211,238,0.55)] flex items-center justify-center text-lg cursor-pointer active:scale-95 transition">
               <span id="gameSelfAvatarIcon">😎</span>
               <span id="playerCuffedBadge" class="hidden absolute -top-1 -right-1 bg-amber-500 text-zinc-950 text-[9px] font-black px-1 rounded">⛓️</span>
             </div>
             <div>
-              <div class="flex items-center gap-1 flex-wrap">
-                <span id="gameSelfNameText" class="text-xs font-extrabold text-amber-50">أنت</span>
-                <span id="playerHpNumeric" class="text-[10px] font-mono font-bold text-amber-200/70">(5/5)</span>
-                <span id="playerShieldBadge" class="hidden px-1.5 py-0.2 rounded bg-sky-500/20 border border-sky-400/50 text-sky-300 text-[9px] font-black">🛡️ درع</span>
-                <span id="playerPillowBadge" class="hidden px-1.5 py-0.2 rounded bg-purple-500/20 border border-purple-400/50 text-purple-300 text-[9px] font-black">🛏️ وسادة</span>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span id="gameSelfNameText" class="text-xs font-black text-white">أنت</span>
+                <span id="playerHpNumeric" class="text-[10px] font-mono font-bold text-sky-200/80">(5/5)</span>
+                <span id="playerShieldBadge" class="hidden px-1.5 py-0.2 rounded-full bg-sky-500/25 border border-sky-400/50 text-sky-200 text-[9px] font-black">🛡️ درع</span>
+                <span id="playerPillowBadge" class="hidden px-1.5 py-0.2 rounded-full bg-purple-500/25 border border-purple-400/50 text-purple-200 text-[9px] font-black">🛏️ وسادة</span>
               </div>
               <div id="playerHearts" class="flex items-center gap-0.5 mt-0.5"></div>
             </div>
           </div>
 
           <div class="flex items-center gap-1.5">
-            <button type="button" id="gameVoiceMicBtn" onclick="toggleVoiceMicButton()" class="relative w-8 h-8 rounded-full bg-black/50 hover:bg-black/70 border border-amber-500/35 flex items-center justify-center text-sm transition cursor-pointer" title="الدردشة الصوتية / كتم المايك">
-              <span id="gameVoiceMicIcon">🎙️</span>
-              <span id="gameVoiceMicStatusDot" class="hidden absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border border-black"></span>
-            </button>
-            <button type="button" id="openChatBtn" onclick="openChatModal()" class="relative px-2.5 h-8 rounded-full bg-black/50 hover:bg-black/70 border border-amber-500/35 flex items-center justify-center gap-1 text-[11px] font-bold text-amber-200 transition cursor-pointer" title="محادثة الغرفة">
-              <span>💬</span>
-              <span class="text-[10px]">الدردشة</span>
+            <button type="button" id="openChatBtn" onclick="openChatModal()" class="relative px-3.5 h-9 rounded-full bg-[#0c1a42]/85 hover:bg-[#142862] border border-sky-400/35 flex items-center justify-center gap-1.5 text-[11px] font-bold text-slate-100 transition cursor-pointer" title="محادثة الغرفة">
+              <span>الدردشة</span>
+              <span class="text-xs">💬</span>
               <span id="chatUnreadBadge" class="hidden absolute -top-1.5 -left-1.5 min-w-[16px] h-4 px-1 rounded-full bg-red-600 text-white text-[9px] font-black flex items-center justify-center shadow">0</span>
+            </button>
+            <button type="button" id="gameVoiceMicBtn" onclick="toggleVoiceMicButton()" class="relative w-9 h-9 rounded-full bg-[#0c1a42]/85 hover:bg-[#142862] border border-sky-400/35 flex items-center justify-center text-sm transition cursor-pointer" title="الدردشة الصوتية / كتم المايك">
+              <span id="gameVoiceMicIcon">🎙️</span>
+              <span id="gameVoiceMicStatusDot" class="hidden absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border border-[#0c1a42]"></span>
             </button>
           </div>
         </div>
 
-        <!-- 10-Slot Tactile Relic Dock (2 rows x 5 columns) -->
+        <!-- 10-Slot Cyber-Blue Tactical Relic Dock (2 rows x 5 columns) -->
         <div>
           <div class="flex items-center justify-between mb-1 px-0.5">
-            <span class="text-[9px] text-amber-200/70 font-bold">أدواتك (<span id="playerItemSlotCount">0</span>/10) • اضغط مطولاً للشرح</span>
+            <span class="text-[9px] text-sky-200/70 font-bold">أدواتك (<span id="playerItemSlotCount">0</span>/10) • اضغط مطولاً للشرح</span>
           </div>
-          <div id="playerItemsContainer" class="grid grid-cols-5 gap-1.5 min-h-[82px]"></div>
+          <div id="playerItemsContainer" class="grid grid-cols-5 gap-1.5 min-h-[88px]"></div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== BOTTOM NAVIGATION BAR (NEON PURPLE 4 TABS) ==================== -->
-    <nav id="bottomNavBar" class="grid grid-cols-4 gap-1 px-2 py-1.5 border-t border-purple-500/25 bg-[#0c0521]/95 backdrop-blur-md z-30">
-      <button type="button" id="navTabPlay" onclick="switchMainTab('play')" class="nav-active-glow py-1.5 px-1 rounded-2xl text-white font-black text-[10px] flex flex-col items-center justify-center gap-0.5 transition cursor-pointer">
-        <span class="text-base leading-none">🏠</span>
+    <!-- ==================== BOTTOM NAVIGATION BAR (MATTE SLATE 4 TABS — IMAGE 1) ==================== -->
+    <nav id="bottomNavBar" class="grid grid-cols-4 gap-1 px-3 py-2 border-t border-slate-700/40 bg-[#0d1018]/95 backdrop-blur-md z-30 rounded-t-3xl">
+      <button type="button" id="navTabPlay" onclick="switchMainTab('play')" class="nav-active-slate py-1.5 px-1 rounded-xl font-black text-[10px] flex flex-col items-center justify-center gap-1 transition cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 3 10.5V21h6v-6h6v6h6V10.5L12 3Z"/></svg>
         <span>الرئيسية</span>
       </button>
-      <button type="button" id="navTabQuests" onclick="openQuestsModal()" class="relative py-1.5 px-1 rounded-2xl text-purple-200/70 hover:text-white font-bold text-[10px] flex flex-col items-center justify-center gap-0.5 transition cursor-pointer">
-        <span class="text-base leading-none">🏆</span>
+      <button type="button" id="navTabQuests" onclick="openQuestsModal()" class="relative py-1.5 px-1 rounded-xl text-slate-400 hover:text-white font-bold text-[10px] flex flex-col items-center justify-center gap-1 transition cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>
         <span>المهام</span>
-        <span id="questsReadyDot" class="hidden absolute top-1 left-3 w-2.5 h-2.5 rounded-full bg-red-500 border border-black animate-pulse"></span>
+        <span id="questsReadyDot" class="hidden absolute top-1 left-4 w-2.5 h-2.5 rounded-full bg-red-500 border border-[#0d1018] animate-pulse"></span>
       </button>
-      <button type="button" id="navTabArmory" onclick="openArmoryModal('mythic')" class="py-1.5 px-1 rounded-2xl text-purple-200/70 hover:text-white font-bold text-[10px] flex flex-col items-center justify-center gap-0.5 transition cursor-pointer">
-        <span class="text-base leading-none">🛒</span>
+      <button type="button" id="navTabArmory" onclick="openArmoryModal('mythic')" class="py-1.5 px-1 rounded-xl text-slate-400 hover:text-white font-bold text-[10px] flex flex-col items-center justify-center gap-1 transition cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L21 8H6"/></svg>
         <span>المتجر</span>
       </button>
-      <button type="button" id="navTabProfile" onclick="switchMainTab('profile')" class="relative py-1.5 px-1 rounded-2xl text-purple-200/70 hover:text-white font-bold text-[10px] flex flex-col items-center justify-center gap-0.5 transition cursor-pointer">
-        <span id="navProfileAvatar" class="text-base leading-none">👤</span>
+      <button type="button" id="navTabProfile" onclick="switchMainTab('profile')" class="relative py-1.5 px-1 rounded-xl text-slate-400 hover:text-white font-bold text-[10px] flex flex-col items-center justify-center gap-1 transition cursor-pointer">
+        <span id="navProfileAvatar" class="hidden"></span>
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
         <span id="navProfileName" class="truncate max-w-[68px]">ملفي</span>
-        <span id="navFriendReqBadge" class="hidden absolute top-0.5 left-2 min-w-[15px] h-3.5 px-1 rounded-full bg-red-600 text-white text-[8px] font-black flex items-center justify-center shadow">0</span>
+        <span id="navFriendReqBadge" class="hidden absolute top-0.5 left-3 min-w-[15px] h-3.5 px-1 rounded-full bg-red-600 text-white text-[8px] font-black flex items-center justify-center shadow">0</span>
       </button>
     </nav>
 
@@ -3110,24 +3219,72 @@
           <line x1="118" y1="56" x2="118" y2="92" stroke="${skin.barrelStroke}" stroke-width="2"/>
         `;
       } else {
-        const barrelW = isSawed ? 82 : 135;
-        const magW = isSawed ? 76 : 122;
-        const sightX = isSawed ? 243 : 296;
+        // High-Detail Cyber-Tactical Shotgun (Inspired by Images 1 & 2)
+        const isClassic = (skinId === 'classic' || !skinId);
+        const barrelLen = isSawed ? 86 : 134;
+        const barrelEnd = 166 + barrelLen;
+        const bodyMetal = isClassic ? '#1d273b' : receiverFill;
+        const upperShroud = isClassic ? 'url(#cyberGoldPlate_' + uid + ')' : barrelFill;
+        const stockDark = isClassic ? '#151c2b' : stockFill;
+        const accentCore = isClassic ? '#38bdf8' : skin.sight;
+        const accentWarm = isClassic ? '#f59e0b' : skin.barrelStroke;
         bodyHtml = `
-          <path d="M15,52 L85,45 L92,65 L28,82 C20,84 12,78 12,70 Z" fill="${stockFill}" stroke="${skin.stockStroke}" stroke-width="2"/>
-          <path d="M12,55 L20,54 L20,80 L12,78 Z" fill="#18181b"/>
-          <rect x="82" y="38" width="85" height="26" rx="4" fill="${receiverFill}" stroke="${skin.receiverStroke}" stroke-width="2"/>
-          <rect x="115" y="42" width="28" height="9" rx="2" fill="#09090b" stroke="#71717a" stroke-width="1"/>
-          <path d="M92,64 C92,76 112,76 112,64" fill="none" stroke="${skin.receiverStroke}" stroke-width="2.5"/>
-          <path d="M102,64 L99,71" stroke="#d4d4d8" stroke-width="2" stroke-linecap="round"/>
-          <rect x="167" y="40" width="${barrelW}" height="11" rx="2" fill="${barrelFill}" stroke="${skin.barrelStroke}" stroke-width="1.5"/>
-          <rect x="167" y="53" width="${magW}" height="8" rx="2" fill="${receiverFill}" stroke="${skin.receiverStroke}" stroke-width="1.2"/>
-          <rect x="182" y="50" width="54" height="15" rx="3" fill="${pumpFill}" stroke="${skin.stockStroke}" stroke-width="1.5"/>
-          <line x1="192" y1="51" x2="192" y2="64" stroke="#18181b" stroke-width="2"/>
-          <line x1="202" y1="51" x2="202" y2="64" stroke="#18181b" stroke-width="2"/>
-          <line x1="212" y1="51" x2="212" y2="64" stroke="#18181b" stroke-width="2"/>
-          <line x1="222" y1="51" x2="222" y2="64" stroke="#18181b" stroke-width="2"/>
-          <circle cx="${sightX}" cy="38" r="2.5" fill="${skin.sight}"/>
+          <defs>
+            <linearGradient id="cyberGoldPlate_${uid}" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#c9902d"/>
+              <stop offset="50%" stop-color="#f6cc68"/>
+              <stop offset="100%" stop-color="#9e6d1c"/>
+            </linearGradient>
+            <linearGradient id="cyberMetal_${uid}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#334155"/>
+              <stop offset="45%" stop-color="#1e293b"/>
+              <stop offset="100%" stop-color="#0f172a"/>
+            </linearGradient>
+          </defs>
+          <!-- Tactical Skeleton Stock -->
+          <path d="M12,46 L86,40 L90,58 L24,84 C16,86 10,80 10,72 Z" fill="${stockDark}" stroke="#475569" stroke-width="1.6"/>
+          <polygon points="24,54 66,49 62,62 28,72" fill="#0b1020" stroke="#334155" stroke-width="1.2"/>
+          <rect x="8" y="48" width="6" height="32" rx="2" fill="#090d16"/>
+          <!-- Ergonomic Pistol Grip -->
+          <path d="M88,58 L108,58 L100,88 C98,92 88,92 84,88 L80,74 Z" fill="#131926" stroke="#475569" stroke-width="1.5"/>
+          <line x1="86" y1="66" x2="102" y2="66" stroke="#334155" stroke-width="1.2"/>
+          <line x1="84" y1="73" x2="100" y2="73" stroke="#334155" stroke-width="1.2"/>
+          <!-- Trigger Guard & Trigger -->
+          <path d="M106,58 L130,58 C132,70 112,72 106,66 Z" fill="none" stroke="#64748b" stroke-width="2"/>
+          <path d="M118,59 L114,66" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+          <!-- Main Receiver Chassis -->
+          <path d="M84,32 L176,30 L182,58 L86,60 Z" fill="url(#cyberMetal_${uid})" stroke="#64748b" stroke-width="1.6"/>
+          <!-- Illuminated Energy Core & Side Shell Rack -->
+          <rect x="112" y="38" width="38" height="10" rx="2.5" fill="#091224" stroke="${accentCore}" stroke-width="1.2"/>
+          <rect x="116" y="40.5" width="14" height="5" rx="1.5" fill="${accentCore}" opacity="0.92"/>
+          <rect x="133" y="40.5" width="13" height="5" rx="1.5" fill="${accentWarm}" opacity="0.92"/>
+          <!-- Side 3 Red-Brass Tactical Shells -->
+          <rect x="152" y="37" width="4.5" height="16" rx="1" fill="#dc2626"/>
+          <rect x="152" y="49" width="4.5" height="4" fill="#facc15"/>
+          <rect x="158.5" y="37" width="4.5" height="16" rx="1" fill="#dc2626"/>
+          <rect x="158.5" y="49" width="4.5" height="4" fill="#facc15"/>
+          <rect x="165" y="37" width="4.5" height="16" rx="1" fill="#dc2626"/>
+          <rect x="165" y="49" width="4.5" height="4" fill="#facc15"/>
+          <!-- Top Picatinny Rail -->
+          <rect x="92" y="27" width="${isSawed ? 120 : 165}" height="4" rx="1" fill="#334155"/>
+          <!-- Upper Armored Barrel Shroud (Cyber Gold / Skin Plate) -->
+          <path d="M174,30 L${barrelEnd - 6},31 L${barrelEnd},38 L${barrelEnd - 4},46 L176,47 Z" fill="${upperShroud}" stroke="#fef08a" stroke-opacity="0.45" stroke-width="1.3"/>
+          <!-- Cooling Vents on Shroud -->
+          <rect x="190" y="35" width="14" height="3.5" rx="1.5" fill="#0f172a"/>
+          <rect x="210" y="35" width="14" height="3.5" rx="1.5" fill="#0f172a"/>
+          ${!isSawed ? '<rect x="230" y="35" width="14" height="3.5" rx="1.5" fill="#0f172a"/>' : ''}
+          <!-- Twin Heavy Muzzle Barrels -->
+          <rect x="${barrelEnd - 4}" y="33" width="12" height="9" rx="1.5" fill="#1e293b" stroke="#94a3b8" stroke-width="1.2"/>
+          <rect x="176" y="47" width="${barrelLen - 12}" height="9" rx="2" fill="#0f172a" stroke="#475569" stroke-width="1.2"/>
+          <!-- Ribbed Tactical Pump Forend -->
+          <rect x="184" y="46" width="60" height="14" rx="3" fill="#111827" stroke="#64748b" stroke-width="1.4"/>
+          <line x1="194" y1="47" x2="194" y2="59" stroke="#334155" stroke-width="2"/>
+          <line x1="204" y1="47" x2="204" y2="59" stroke="#334155" stroke-width="2"/>
+          <line x1="214" y1="47" x2="214" y2="59" stroke="#334155" stroke-width="2"/>
+          <line x1="224" y1="47" x2="224" y2="59" stroke="#334155" stroke-width="2"/>
+          <line x1="234" y1="47" x2="234" y2="59" stroke="#334155" stroke-width="2"/>
+          <!-- Front Glowing Sight -->
+          <circle cx="${barrelEnd}" cy="31" r="2.6" fill="${accentCore}"/>
         `;
       }
 
@@ -3614,6 +3771,18 @@
       const target = document.getElementById(screenId);
       if (target) target.classList.remove('hidden');
 
+      const frame = document.getElementById('appFrame');
+      if (frame) {
+        if (screenId === 'screen-game') frame.classList.add('theme-arena');
+        else frame.classList.remove('theme-arena');
+      }
+
+      const hdr = document.getElementById('mainAppHeader');
+      if (hdr) {
+        if (screenId === 'screen-game') hdr.classList.add('hidden');
+        else hdr.classList.remove('hidden');
+      }
+
       const nav = document.getElementById('bottomNavBar');
       if (nav) {
         if (screenId === 'screen-menu' || screenId === 'screen-profile') {
@@ -3634,8 +3803,8 @@
       const tabPlay = document.getElementById('navTabPlay');
       const tabProf = document.getElementById('navTabProfile');
       if (!tabPlay || !tabProf) return;
-      const activeCls = 'nav-active-glow relative py-1.5 px-1 rounded-2xl text-white font-black text-[10px] flex flex-col items-center justify-center gap-0.5 transition cursor-pointer';
-      const idleCls = 'relative py-1.5 px-1 rounded-2xl text-purple-200/70 hover:text-white font-bold text-[10px] flex flex-col items-center justify-center gap-0.5 transition cursor-pointer';
+      const activeCls = 'nav-active-slate relative py-1.5 px-1 rounded-xl font-black text-[10px] flex flex-col items-center justify-center gap-1 transition cursor-pointer';
+      const idleCls = 'relative py-1.5 px-1 rounded-xl text-slate-400 hover:text-white font-bold text-[10px] flex flex-col items-center justify-center gap-1 transition cursor-pointer';
       if (activeScreenId === 'screen-profile') {
         tabPlay.className = idleCls;
         tabProf.className = activeCls;
@@ -3725,6 +3894,10 @@
       const antiTiltEl = document.getElementById('antiTiltMenuBanner');
 
       if (lvlEl) lvlEl.textContent = `المستوى ${AppState.level}`;
+      const hdrLvl = document.getElementById('headerLevelTiny');
+      const hdrXpFill = document.getElementById('headerXpTinyFill');
+      if (hdrLvl) hdrLvl.textContent = `Lv.${AppState.level}`;
+      if (hdrXpFill) hdrXpFill.style.width = `${Math.max(8, Math.min(100, Math.round((AppState.xp / Math.max(1, reqXp)) * 100)))}%`;
       const qLvlEl = document.getElementById('quickStripLevelText');
       if (qLvlEl) qLvlEl.textContent = `Lv.${AppState.level} • ${AppState.equippedTitle || 'مبتدئ'}`;
       const qStatsEl = document.getElementById('quickStripStatsText');
@@ -5414,13 +5587,13 @@
       }
       const vig = document.getElementById('urgencyVignette');
       if (t <= 10 && t > 0 && AppState.match.active) {
-        el.className = 'text-[11px] font-mono font-black text-red-400 animate-pulse';
-        box.className = 'px-2 py-0.5 rounded-lg bg-red-950/70 border border-red-500/70 flex items-center gap-1';
+        el.className = 'absolute text-[11px] font-mono font-black text-red-400 animate-pulse';
+        box.className = 'cyber-panel px-2.5 py-1.5 rounded-2xl border-red-500/80 flex items-center gap-2';
         if (vig) { vig.classList.remove('hidden'); vig.classList.add('urgency-vignette-active'); }
         if (AudioEngine && AudioEngine.heartbeat) AudioEngine.heartbeat();
       } else {
-        el.className = 'text-[11px] font-mono font-black text-amber-300';
-        box.className = 'px-2 py-0.5 rounded-lg bg-black/60 border border-amber-500/35 flex items-center gap-1';
+        el.className = 'absolute text-[11px] font-mono font-black text-white';
+        box.className = 'cyber-panel px-2.5 py-1.5 rounded-2xl flex items-center gap-2';
         if (vig) { vig.classList.add('hidden'); vig.classList.remove('urgency-vignette-active'); }
       }
     }
@@ -5598,23 +5771,23 @@
         const isMate = isTeammatePlayer(opp);
         const isDowned = Boolean(opp.downed && opp.hp <= 0);
         let borderClass = isMate
-          ? 'border-cyan-400/80 bg-cyan-950/35 shadow-[0_0_14px_rgba(34,211,238,0.28)]'
-          : 'border-zinc-800 bg-zinc-950/70';
+          ? 'cyber-opp-card border-cyan-400/85 shadow-[0_0_14px_rgba(34,211,238,0.3)]'
+          : 'cyber-opp-card';
         if (isDowned) {
-          borderClass = 'border-amber-400 bg-amber-950/45 animate-pulse';
+          borderClass = 'cyber-opp-card border-amber-400 animate-pulse';
         } else if (isDead) {
-          borderClass = 'border-zinc-900 bg-zinc-950/40 opacity-45 grayscale';
+          borderClass = 'cyber-opp-card opacity-40 grayscale';
         } else if (isShocked) {
           borderClass = 'card-shocked border-sky-400 bg-sky-950/70';
         } else if (isBleeding) {
-          borderClass = 'border-red-500 bg-red-950/60 shadow-[0_0_16px_rgba(220,38,38,0.65)]';
+          borderClass = 'cyber-opp-target shadow-[0_0_18px_rgba(220,38,38,0.75)]';
         } else if (isTurn) {
-          borderClass = 'border-amber-400 bg-amber-950/25 shadow-[0_0_12px_rgba(251,191,36,0.25)]';
+          borderClass = 'cyber-opp-card border-amber-400 shadow-[0_0_14px_rgba(251,191,36,0.35)]';
         } else if (isTarget && !isMate) {
-          borderClass = 'border-red-500 bg-red-950/25';
+          borderClass = 'cyber-opp-target';
         }
 
-        card.className = `relative overflow-visible rounded-xl p-1.5 border transition cursor-pointer select-none ${borderClass}`;
+        card.className = `relative overflow-visible rounded-2xl p-1.5 transition cursor-pointer select-none ${borderClass}`;
 
         const oppMaxHp = opp.maxHp || m.maxHp || 5;
         let heartsHtml = '';
@@ -5799,10 +5972,10 @@
         if (key && ITEMS_DB[key]) {
           const item = ITEMS_DB[key];
           btn.disabled = !isPlayerTurn;
-          btn.className = 'relative flex flex-col items-center justify-center p-1 rounded-xl bg-zinc-900 hover:bg-zinc-800 active:scale-95 disabled:opacity-50 border border-zinc-700 hover:border-amber-500/60 transition select-none cursor-pointer';
+          btn.className = 'cyber-item-filled relative flex flex-col items-center justify-center p-1 rounded-2xl active:scale-95 disabled:opacity-50 transition select-none cursor-pointer min-h-[42px]';
           btn.innerHTML = `
-            <span class="text-sm leading-none pointer-events-none">${item.icon}</span>
-            <span class="text-[8px] font-bold text-zinc-300 mt-0.5 truncate w-full text-center pointer-events-none">${item.name.split(' ')[0]}</span>
+            <span class="pointer-events-none drop-shadow-[0_0_6px_rgba(56,189,248,0.65)]">${getItemVectorIconSVG(key, item.icon)}</span>
+            <span class="text-[8px] font-extrabold text-sky-100 mt-0.5 truncate w-full text-center pointer-events-none">${item.name.split(' ')[0]}</span>
           `;
 
           let pressTimer = null;
@@ -5838,8 +6011,8 @@
           };
         } else {
           btn.disabled = true;
-          btn.className = 'rounded-xl bg-zinc-950/50 border border-dashed border-zinc-800/80 flex items-center justify-center text-zinc-700 text-xs';
-          btn.textContent = '•';
+          btn.className = 'rounded-2xl bg-[#091538]/40 border border-dashed border-sky-400/25 flex items-center justify-center text-sky-300/20 text-xs min-h-[42px]';
+          btn.textContent = '';
         }
         pItemsEl.appendChild(btn);
       }
@@ -5847,6 +6020,22 @@
       document.getElementById('inGameAdItemBtn').style.display =
         (me.items.length < MAX_ITEM_SLOTS && isPlayerTurn) ? 'flex' : 'none';
       VoiceManager.updateVoiceButtonsUI();
+    }
+
+    function getItemVectorIconSVG(key, fallbackEmoji) {
+      const svgs = {
+        glass: '<svg class="w-4 h-4 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><line x1="20" y1="20" x2="15.8" y2="15.8"/></svg>',
+        saw: '<svg class="w-4 h-4 text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16 17 4l4 4-2 2-1-1-2 2-1-1-2 2-1-1-2 2-1-1-3 3-3 1Z"/></svg>',
+        drink: '<svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="4" width="10" height="16" rx="2.5"/><path d="M13 8 10 12h4l-3 4" stroke="#38bdf8"/></svg>',
+        cuffs: '<svg class="w-4 h-4 text-slate-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7.5" cy="14.5" r="4"/><circle cx="16.5" cy="9.5" r="4"/><line x1="10.8" y1="12.5" x2="13.2" y2="11.5"/></svg>',
+        smoke: '<svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="8" width="16" height="8" rx="4" transform="rotate(-35 12 12)"/><line x1="9.5" y1="9.5" x2="14.5" y2="14.5"/></svg>',
+        thief: '<svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12c2-4 6-6 9-6s7 2 9 6c-2 4-6 6-9 6s-7-2-9-6Z"/><circle cx="9" cy="12" r="1.5" fill="currentColor"/><circle cx="15" cy="12" r="1.5" fill="currentColor"/></svg>',
+        swapper: '<svg class="w-4 h-4 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h11l-3-3"/><path d="M17 16H6l3 3"/></svg>',
+        flipper: '<svg class="w-4 h-4 text-purple-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 9"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15"/></svg>',
+        shield: '<svg class="w-4 h-4 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3Z"/></svg>',
+        pillow: '<svg class="w-4 h-4 text-indigo-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="7" width="16" height="10" rx="4"/><path d="M8 12h8" stroke-dasharray="2 2"/></svg>'
+      };
+      return svgs[key] || `<span class="text-sm leading-none">${fallbackEmoji}</span>`;
     }
 
     function showItemTooltip(item) {
@@ -8656,7 +8845,7 @@
       function loop() {
         ctx.clearRect(0, 0, w, h);
         const spot = ctx.createRadialGradient(w * 0.5, h * 0.12, 10, w * 0.5, h * 0.45, Math.max(w, h) * 0.65);
-        spot.addColorStop(0, 'rgba(168, 85, 247, 0.16)');
+        spot.addColorStop(0, 'rgba(56, 189, 248, 0.12)');
         spot.addColorStop(0.5, 'rgba(56, 189, 248, 0.05)');
         spot.addColorStop(1, 'rgba(0, 0, 0, 0)');
         ctx.fillStyle = spot;
@@ -8671,7 +8860,7 @@
           if (m.x > w + 6) m.x = -6;
           ctx.beginPath();
           ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(216, 180, 254, ${m.alpha * (0.65 + 0.35 * Math.sin(m.phase))})`;
+          ctx.fillStyle = `rgba(186, 230, 253, ${m.alpha * (0.65 + 0.35 * Math.sin(m.phase))})`;
           ctx.fill();
         }
         requestAnimationFrame(loop);
