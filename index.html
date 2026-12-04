@@ -482,6 +482,14 @@
       filter: brightness(1.12);
     }
   </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+    }
+  }
+  </script>
 </head>
 <body>
 
@@ -624,15 +632,21 @@
         </div>
       </div>
 
-      <!-- Center Hero: Real Photorealistic Weapon Floating Above the Real 3-Tier Metal Pedestal in bg_menu -->
-      <div class="relative flex flex-col items-center justify-end flex-1 min-h-[190px] pb-1">
-        <div class="relative z-10 w-[88%] max-w-[330px] h-[130px] flex items-center justify-center mb-3" style="transform: scaleX(-1) rotate(-14deg);">
+      <!-- Center Hero: Real 3D PBR Weapon (with instant WebP fallback) Floating Above the 3-Tier Metal Pedestal -->
+      <div class="relative flex flex-col items-center justify-end flex-1 min-h-[196px] pb-1">
+        <div id="menuWeapon2DWrap" class="relative z-10 w-[88%] max-w-[330px] h-[130px] flex items-center justify-center mb-3" style="transform: scaleX(-1) rotate(-14deg);">
           <div id="menuWeaponPreviewStage" class="w-full h-full flex items-center justify-center drop-shadow-[0_18px_22px_rgba(0,0,0,0.92)]"></div>
+        </div>
+        <!-- Interactive 3D Canvas (Drag to Rotate 360°) -->
+        <div id="menuWeapon3DWrap" class="hidden relative z-10 w-full h-[170px] -mb-2 flex items-center justify-center cursor-grab active:cursor-grabbing touch-none">
+          <canvas id="menuWeapon3DCanvas" class="w-full h-full"></canvas>
+          <span class="pointer-events-none absolute top-1 left-2 px-2 py-0.5 rounded-full bg-black/55 border border-amber-400/40 text-[8px] font-black text-amber-300 tracking-wider">3D • اسحب للتدوير ↻</span>
         </div>
 
         <!-- Subtle Pedestal Rim Caption (Aligned on the Real Metal Pedestal) -->
         <div class="flex items-center justify-center gap-2 z-10 px-3 py-0.5 rounded-full bg-black/45 backdrop-blur-sm border border-white/5">
           <span id="menuEquippedBadge" class="text-[9px] font-bold tracking-wider text-slate-300">شوتكن • كلاسيكي</span>
+          <button type="button" id="btnPreview3DClassic" onclick="preview3DShotgunNow()" class="hidden px-1.5 py-0.2 rounded-full bg-amber-500/20 border border-amber-400/50 text-[8px] font-black text-amber-300 hover:bg-amber-500/35 cursor-pointer transition">عرض 3D</button>
           <span class="text-slate-600">•</span>
           <span id="serverStatusText" class="text-[9px] text-emerald-400 font-bold">متصل بالسيرفر ✓</span>
           <span id="onlineStatusLabel" class="hidden"></span>
@@ -1102,9 +1116,10 @@
           <div id="ejectedShellBody" class="w-6 h-11"></div>
         </div>
 
-        <!-- Enlarged Weapon Stage -->
+        <!-- Enlarged Weapon Stage (Supports True 3D PBR & Hybrid 2D Fallback) -->
         <div id="shotgunStage" class="relative flex-1 w-full flex items-center justify-center">
-          <div id="shotgunContainer" class="shotgun-wrapper relative w-72 h-28 flex items-center justify-center" style="transform: translate(0px, 0px) rotate(-18deg) scale(1.06);">
+          <canvas id="arenaWeapon3DCanvas" class="hidden pointer-events-none absolute inset-0 w-full h-full z-10"></canvas>
+          <div id="shotgunContainer" class="shotgun-wrapper relative w-72 h-28 flex items-center justify-center z-10" style="transform: translate(0px, 0px) rotate(-18deg) scale(1.06);">
             <div id="muzzleFlash" class="opacity-0 pointer-events-none absolute -right-10 w-24 h-24 rounded-full bg-radial from-amber-200 via-orange-500 to-transparent blur-sm"></div>
             <div id="dynamicWeaponMount" class="w-full h-full flex items-center justify-center"></div>
           </div>
@@ -3561,6 +3576,28 @@
         const ownerLabel = activePlayer.isSelf ? 'سلاحك' : `سلاح ${activePlayer.name}`;
         ownerBadge.textContent = `${ownerLabel}: ${wMeta.name} • ${sMeta.name}`;
       }
+
+      if (window.Weapon3D && window.Weapon3D.syncVisuals) {
+        window.Weapon3D.syncVisuals({
+          menuWeaponId: AppState.equippedWeapon,
+          menuSkinId: AppState.equippedSkin,
+          menuEffectId: AppState.equippedEffect,
+          arenaWeaponId: wId,
+          arenaSkinId: sId,
+          arenaEffectId: eId,
+          isSawed: Boolean(m.doubleDamage),
+          matchActive: Boolean(m.active)
+        });
+      }
+    }
+
+    function preview3DShotgunNow() {
+      AppState.equippedWeapon = 'shotgun';
+      AppState.equippedSkin = 'classic';
+      saveProfile();
+      updateTicketsAndStatsUI();
+      updateTableActiveWeaponVisual();
+      AudioEngine.itemUse();
     }
 
     function showFloatingHpChange(text, isDamage = true, position = 'center') {
@@ -3745,6 +3782,9 @@
     }
 
     function aimShotgunAtTarget(targetPlayer, recoilKick = false) {
+      if (window.Weapon3D && window.Weapon3D.aimAt) {
+        window.Weapon3D.aimAt(targetPlayer, recoilKick, AppState.match);
+      }
       const gunEl = document.getElementById('shotgunContainer');
       if (!gunEl) return;
 
@@ -3801,6 +3841,9 @@
     }
 
     function resetShotgunAim() {
+      if (window.Weapon3D && window.Weapon3D.resetAim) {
+        window.Weapon3D.resetAim();
+      }
       const gunEl = document.getElementById('shotgunContainer');
       if (!gunEl) return;
       gunEl.style.transform = 'translate(0px, 0px) rotate(-15deg) scale(1.08)';
@@ -3839,6 +3882,9 @@
         }
       }
       updateBottomNavStyles(screenId);
+      if (window.Weapon3D && window.Weapon3D.onScreenChange) {
+        window.Weapon3D.onScreenChange(screenId);
+      }
     }
 
     function openPlayModesModal() {
@@ -8932,6 +8978,394 @@
       FirebaseService.init();
       initServerConnection();
     })();
+  </script>
+
+  <!-- ==================== THREE.JS TRUE 3D PBR WEAPON ENGINE ==================== -->
+  <script type="module">
+    import * as THREE from 'three';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    const MODEL_PATH = './models/shotgun_pbr.glb';
+
+    const Weapon3D = {
+      ready: false,
+      loading: false,
+      activeScreen: 'screen-menu',
+      baseTemplate: null,
+      menuCtx: null,
+      arenaCtx: null,
+      lastState: {
+        menuWeaponId: 'shotgun',
+        menuSkinId: 'classic',
+        menuEffectId: null,
+        arenaWeaponId: 'shotgun',
+        arenaSkinId: 'classic',
+        arenaEffectId: null,
+        isSawed: false,
+        matchActive: false
+      },
+      // Menu drag rotation state
+      menuYaw: -0.35,
+      menuTargetYaw: -0.35,
+      menuPitch: 0.08,
+      menuTargetPitch: 0.08,
+      menuDragging: false,
+      menuLastX: 0,
+      menuLastY: 0,
+      // Arena aiming interpolation state
+      arenaTargetRot: { x: 0.14, y: -0.22, z: 0.22 },
+      arenaCurRot: { x: 0.14, y: -0.22, z: 0.22 },
+      arenaTargetPos: { x: 0, y: 0, z: 0 },
+      arenaCurPos: { x: 0, y: 0, z: 0 },
+      arenaRecoil: 0,
+      arenaFlashPower: 0,
+      rafId: null,
+      clock: new THREE.Clock()
+    };
+
+    function is3DShotgunEligible(weaponId, skinId) {
+      return weaponId === 'shotgun' && (!skinId || skinId === 'classic');
+    }
+
+    function createStage(canvasId, isArena) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return null;
+
+      const renderer = new THREE.WebGLRenderer({
+        canvas,
+        alpha: true,
+        antialias: true,
+        powerPreference: 'high-performance'
+      });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = isArena ? 1.38 : 1.28;
+
+      const scene = new THREE.Scene();
+
+      // Studio PBR Environment reflections (zero external HDR file needed!)
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+      pmrem.dispose();
+
+      const camera = new THREE.PerspectiveCamera(34, 1.6, 0.1, 30);
+      camera.position.set(0, isArena ? 0.24 : 0.18, isArena ? 3.55 : 3.15);
+      camera.lookAt(0, 0, 0);
+
+      // Dramatic 3-Point Studio Lighting matching each screen's palette
+      const hemi = new THREE.HemisphereLight(isArena ? 0x93c5fd : 0xe2e8f0, isArena ? 0x3b0764 : 0x0f172a, 0.9);
+      scene.add(hemi);
+
+      const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
+      keyLight.position.set(2.5, 4.0, 3.2);
+      scene.add(keyLight);
+
+      const rimLight = new THREE.DirectionalLight(isArena ? 0x38bdf8 : 0xf5c451, isArena ? 2.4 : 1.45);
+      rimLight.position.set(-3.2, 1.6, -2.5);
+      scene.add(rimLight);
+
+      const fillLight = new THREE.PointLight(isArena ? 0xa855f7 : 0x64748b, isArena ? 2.2 : 1.1, 10);
+      fillLight.position.set(0, -1.8, 2.0);
+      scene.add(fillLight);
+
+      // Muzzle Flash & Sawed/Lightning Dynamic Light (Arena)
+      const fxLight = new THREE.PointLight(0xffaa33, 0, 6);
+      fxLight.position.set(1.1, 0.1, 0.4);
+      scene.add(fxLight);
+
+      const pivot = new THREE.Group();
+      scene.add(pivot);
+
+      return { canvas, renderer, scene, camera, pivot, fxLight, isArena, model: null };
+    }
+
+    function resizeStage(ctx) {
+      if (!ctx || !ctx.canvas) return;
+      const rect = ctx.canvas.getBoundingClientRect();
+      const w = Math.max(10, Math.round(rect.width));
+      const h = Math.max(10, Math.round(rect.height));
+      if (ctx.lastW !== w || ctx.lastH !== h) {
+        ctx.lastW = w;
+        ctx.lastH = h;
+        ctx.renderer.setSize(w, h, false);
+        ctx.camera.aspect = w / h;
+        ctx.camera.updateProjectionMatrix();
+      }
+    }
+
+    function attachMenuDragControls() {
+      const wrap = document.getElementById('menuWeapon3DWrap');
+      if (!wrap) return;
+
+      wrap.addEventListener('pointerdown', (e) => {
+        Weapon3D.menuDragging = true;
+        Weapon3D.menuLastX = e.clientX;
+        Weapon3D.menuLastY = e.clientY;
+        try { wrap.setPointerCapture(e.pointerId); } catch (_) {}
+      });
+      wrap.addEventListener('pointermove', (e) => {
+        if (!Weapon3D.menuDragging) return;
+        const dx = e.clientX - Weapon3D.menuLastX;
+        const dy = e.clientY - Weapon3D.menuLastY;
+        Weapon3D.menuLastX = e.clientX;
+        Weapon3D.menuLastY = e.clientY;
+        Weapon3D.menuTargetYaw += dx * 0.012;
+        Weapon3D.menuTargetPitch = Math.max(-0.45, Math.min(0.45, Weapon3D.menuTargetPitch + dy * 0.008));
+      });
+      const stopDrag = () => { Weapon3D.menuDragging = false; };
+      wrap.addEventListener('pointerup', stopDrag);
+      wrap.addEventListener('pointercancel', stopDrag);
+      wrap.addEventListener('pointerleave', stopDrag);
+    }
+
+    function applyDOMVisibility() {
+      const st = Weapon3D.lastState;
+      const menu2D = document.getElementById('menuWeapon2DWrap');
+      const menu3D = document.getElementById('menuWeapon3DWrap');
+      const btn3D = document.getElementById('btnPreview3DClassic');
+      const arenaCanvas = document.getElementById('arenaWeapon3DCanvas');
+      const arena2D = document.getElementById('shotgunContainer');
+
+      const showMenu3D = Weapon3D.ready && Weapon3D.activeScreen === 'screen-menu' && is3DShotgunEligible(st.menuWeaponId, st.menuSkinId);
+      const showArena3D = Weapon3D.ready && Weapon3D.activeScreen === 'screen-game' && is3DShotgunEligible(st.arenaWeaponId, st.arenaSkinId);
+
+      if (menu2D && menu3D) {
+        if (showMenu3D) {
+          menu2D.classList.add('hidden');
+          menu3D.classList.remove('hidden');
+          if (Weapon3D.menuCtx) resizeStage(Weapon3D.menuCtx);
+        } else {
+          menu3D.classList.add('hidden');
+          menu2D.classList.remove('hidden');
+        }
+      }
+
+      if (btn3D) {
+        if (Weapon3D.ready && !is3DShotgunEligible(st.menuWeaponId, st.menuSkinId)) {
+          btn3D.classList.remove('hidden');
+        } else {
+          btn3D.classList.add('hidden');
+        }
+      }
+
+      if (arenaCanvas && arena2D) {
+        if (showArena3D) {
+          arenaCanvas.classList.remove('hidden');
+          arena2D.style.opacity = '0';
+          arena2D.style.pointerEvents = 'none';
+          if (Weapon3D.arenaCtx) resizeStage(Weapon3D.arenaCtx);
+        } else {
+          arenaCanvas.classList.add('hidden');
+          arena2D.style.opacity = '1';
+          arena2D.style.pointerEvents = '';
+        }
+      }
+
+      if ((showMenu3D || showArena3D) && !Weapon3D.rafId) {
+        Weapon3D.clock.start();
+        animateLoop();
+      }
+    }
+
+    function animateLoop() {
+      const st = Weapon3D.lastState;
+      const showMenu3D = Weapon3D.ready && Weapon3D.activeScreen === 'screen-menu' && is3DShotgunEligible(st.menuWeaponId, st.menuSkinId);
+      const showArena3D = Weapon3D.ready && Weapon3D.activeScreen === 'screen-game' && is3DShotgunEligible(st.arenaWeaponId, st.arenaSkinId);
+
+      if (!showMenu3D && !showArena3D) {
+        Weapon3D.rafId = null;
+        return;
+      }
+
+      Weapon3D.rafId = requestAnimationFrame(animateLoop);
+      const dt = Math.min(0.05, Weapon3D.clock.getDelta());
+      const t = Weapon3D.clock.elapsedTime;
+
+      if (showMenu3D && Weapon3D.menuCtx && Weapon3D.menuCtx.model) {
+        const ctx = Weapon3D.menuCtx;
+        resizeStage(ctx);
+        if (!Weapon3D.menuDragging) {
+          Weapon3D.menuTargetYaw += dt * 0.28;
+          Weapon3D.menuTargetPitch += (0.08 - Weapon3D.menuTargetPitch) * dt * 2.5;
+        }
+        Weapon3D.menuYaw += (Weapon3D.menuTargetYaw - Weapon3D.menuYaw) * Math.min(1, dt * 8);
+        Weapon3D.menuPitch += (Weapon3D.menuTargetPitch - Weapon3D.menuPitch) * Math.min(1, dt * 8);
+
+        ctx.pivot.rotation.y = Weapon3D.menuYaw;
+        ctx.pivot.rotation.x = Weapon3D.menuPitch;
+        ctx.pivot.rotation.z = 0.14 + Math.sin(t * 1.4) * 0.025;
+        ctx.pivot.position.y = Math.sin(t * 2.0) * 0.045;
+        ctx.renderer.render(ctx.scene, ctx.camera);
+      }
+
+      if (showArena3D && Weapon3D.arenaCtx && Weapon3D.arenaCtx.model) {
+        const ctx = Weapon3D.arenaCtx;
+        resizeStage(ctx);
+        const lerpK = Math.min(1, dt * 9.5);
+        Weapon3D.arenaCurRot.x += (Weapon3D.arenaTargetRot.x - Weapon3D.arenaCurRot.x) * lerpK;
+        Weapon3D.arenaCurRot.y += (Weapon3D.arenaTargetRot.y - Weapon3D.arenaCurRot.y) * lerpK;
+        Weapon3D.arenaCurRot.z += (Weapon3D.arenaTargetRot.z - Weapon3D.arenaCurRot.z) * lerpK;
+
+        Weapon3D.arenaCurPos.x += (Weapon3D.arenaTargetPos.x - Weapon3D.arenaCurPos.x) * lerpK;
+        Weapon3D.arenaCurPos.y += (Weapon3D.arenaTargetPos.y - Weapon3D.arenaCurPos.y) * lerpK;
+        Weapon3D.arenaCurPos.z += (Weapon3D.arenaTargetPos.z - Weapon3D.arenaCurPos.z) * lerpK;
+
+        // Smooth recoil recovery
+        Weapon3D.arenaRecoil *= Math.pow(0.002, dt);
+        Weapon3D.arenaFlashPower *= Math.pow(0.0004, dt);
+
+        ctx.pivot.rotation.x = Weapon3D.arenaCurRot.x + Math.sin(t * 1.8) * 0.03;
+        ctx.pivot.rotation.y = Weapon3D.arenaCurRot.y + Math.cos(t * 1.3) * 0.04;
+        ctx.pivot.rotation.z = Weapon3D.arenaCurRot.z + Weapon3D.arenaRecoil * 0.28;
+        ctx.pivot.position.set(
+          Weapon3D.arenaCurPos.x - Weapon3D.arenaRecoil * 0.22,
+          Weapon3D.arenaCurPos.y + Math.sin(t * 2.1) * 0.035 + Weapon3D.arenaRecoil * 0.12,
+          Weapon3D.arenaCurPos.z - Weapon3D.arenaRecoil * 0.28
+        );
+
+        // Dynamic FX Light: Muzzle Flash > Sawed x2 Glow > Lightning Flicker
+        if (Weapon3D.arenaFlashPower > 0.15) {
+          ctx.fxLight.color.setHex(0xffae33);
+          ctx.fxLight.intensity = Weapon3D.arenaFlashPower * 8.0;
+        } else if (st.isSawed) {
+          ctx.fxLight.color.setHex(0xef4444);
+          ctx.fxLight.intensity = 2.4 + Math.sin(t * 12) * 1.1;
+        } else if (st.arenaEffectId === 'lightning') {
+          ctx.fxLight.color.setHex(0x38bdf8);
+          ctx.fxLight.intensity = 1.8 + Math.random() * 2.2;
+        } else {
+          ctx.fxLight.intensity = 0;
+        }
+
+        ctx.renderer.render(ctx.scene, ctx.camera);
+      }
+    }
+
+    function init3D() {
+      if (Weapon3D.loading || Weapon3D.ready) return;
+      Weapon3D.loading = true;
+      Weapon3D.menuCtx = createStage('menuWeapon3DCanvas', false);
+      Weapon3D.arenaCtx = createStage('arenaWeapon3DCanvas', true);
+      attachMenuDragControls();
+
+      const loader = new GLTFLoader();
+      loader.load(
+        MODEL_PATH,
+        (gltf) => {
+          const root = gltf.scene;
+          // Normalize model scale cleanly to fit stage
+          const box = new THREE.Box3().setFromObject(root);
+          const size = new THREE.Vector3();
+          const center = new THREE.Vector3();
+          box.getSize(size);
+          box.getCenter(center);
+          root.position.sub(center);
+          const maxDim = Math.max(size.x, size.y, size.z) || 1;
+          const normScale = 2.25 / maxDim;
+          root.scale.setScalar(normScale);
+
+          // Enhance metallic/roughness response for dark tactical finish
+          root.traverse((obj) => {
+            if (obj.isMesh && obj.material) {
+              obj.material.envMapIntensity = 1.35;
+              obj.material.needsUpdate = true;
+            }
+          });
+
+          Weapon3D.baseTemplate = root;
+
+          if (Weapon3D.menuCtx) {
+            const mClone = root.clone(true);
+            // Flip on Y so barrel points up-left like the hero menu design!
+            mClone.rotation.y = Math.PI;
+            Weapon3D.menuCtx.pivot.add(mClone);
+            Weapon3D.menuCtx.model = mClone;
+          }
+          if (Weapon3D.arenaCtx) {
+            const aClone = root.clone(true);
+            Weapon3D.arenaCtx.pivot.add(aClone);
+            Weapon3D.arenaCtx.model = aClone;
+          }
+
+          Weapon3D.ready = true;
+          Weapon3D.loading = false;
+          applyDOMVisibility();
+        },
+        undefined,
+        (err) => {
+          // Graceful silent fallback to 2D WebP if models/shotgun_pbr.glb is not uploaded yet
+          Weapon3D.loading = false;
+          console.info('[Shawzen 3D] Fallback to 2D WebP (models/shotgun_pbr.glb not found yet):', err && err.message ? err.message : '');
+        }
+      );
+    }
+
+    window.Weapon3D = {
+      syncVisuals(st) {
+        Object.assign(Weapon3D.lastState, st || {});
+        applyDOMVisibility();
+      },
+      onScreenChange(screenId) {
+        Weapon3D.activeScreen = screenId || 'screen-menu';
+        applyDOMVisibility();
+      },
+      aimAt(targetPlayer, recoilKick, matchState) {
+        if (!targetPlayer) {
+          Weapon3D.arenaTargetRot = { x: 0.14, y: -0.22, z: 0.24 };
+          Weapon3D.arenaTargetPos = { x: 0, y: 0, z: 0 };
+          return;
+        }
+        if (recoilKick) {
+          Weapon3D.arenaRecoil = 1.0;
+          Weapon3D.arenaFlashPower = 1.0;
+        }
+        if (targetPlayer.isSelf) {
+          // Dramatic 3D barrel turn toward the player (bottom-center / camera)!
+          Weapon3D.arenaTargetRot = { x: 0.25, y: -1.32, z: -0.45 };
+          Weapon3D.arenaTargetPos = { x: 0, y: -0.14, z: 0.25 };
+          return;
+        }
+        const opps = (matchState && Array.isArray(matchState.players))
+          ? matchState.players.filter(p => !p.isSelf)
+          : [];
+        const oppIdx = opps.findIndex(p => p.id === targetPlayer.id);
+        const cols = opps.length <= 2 ? Math.max(1, opps.length) : 3;
+        const colIndex = oppIdx >= 0 ? (oppIdx % cols) : 1;
+
+        // In RTL grid: colIndex 0 is Right, colIndex 1 is Center, colIndex 2 is Left
+        let yaw = 0.0;
+        let rollZ = 0.65;
+        let offsetX = 0;
+        if (cols === 2) {
+          yaw = colIndex === 0 ? -0.35 : -2.75;
+          rollZ = colIndex === 0 ? 0.55 : -0.55;
+          offsetX = colIndex === 0 ? 0.22 : -0.22;
+        } else if (cols === 3) {
+          if (colIndex === 0) { yaw = -0.38; rollZ = 0.55; offsetX = 0.26; }
+          else if (colIndex === 2) { yaw = -2.75; rollZ = -0.55; offsetX = -0.26; }
+          else { yaw = -1.55; rollZ = 0.85; offsetX = 0; }
+        }
+        Weapon3D.arenaTargetRot = { x: -0.18, y: yaw, z: rollZ };
+        Weapon3D.arenaTargetPos = { x: offsetX, y: 0.14, z: -0.15 };
+      },
+      resetAim() {
+        Weapon3D.arenaTargetRot = { x: 0.14, y: -0.22, z: 0.24 };
+        Weapon3D.arenaTargetPos = { x: 0, y: 0, z: 0 };
+      }
+    };
+
+    window.addEventListener('resize', () => {
+      if (Weapon3D.menuCtx) resizeStage(Weapon3D.menuCtx);
+      if (Weapon3D.arenaCtx) resizeStage(Weapon3D.arenaCtx);
+    });
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init3D);
+    } else {
+      init3D();
+    }
   </script>
 </body>
 </html>
